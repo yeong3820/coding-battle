@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rocky PRACTICE MODE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/neodunggeunmo/neodunggeunmo@latest/style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --px-bg: #212529;
+            --px-surface: #2C3E50;
+            --px-surface-light: #34495E;
+            --px-border: #000000;
+            --px-text: #F7F7F7;
+            --px-text-muted: #B2BEC3;
+            --px-primary: #209CEE;
+            --px-success: #92CC41;
+            --px-warning: #F7D51D;
+            --px-danger: #E76E55;
+            --px-shadow-hard: 4px 4px 0px #000;
+            --px-inset-light: inset -3px -3px 0px rgba(0,0,0,0.4);
+            --px-inset-pressed: inset 3px 3px 0px rgba(0,0,0,0.4);
+            --font-pixel: 'NeoDunggeunmo', 'Galmuri9', 'Press Start 2P', monospace;
+        }
+        * { box-sizing: border-box; image-rendering: pixelated; border-radius: 0 !important; }
+        html, body { margin:0; padding:0; background: var(--px-bg); font-family: var(--font-pixel); color: var(--px-text); line-height:1.4; height:100vh; overflow:hidden; font-size: 20px; }
+        body { background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 16px 16px; }
+        body::after { content:""; position:fixed; inset:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 2px); pointer-events:none; z-index:9999; }
+        .page-container { display:flex; flex-direction:column; height:100vh; padding:20px 24px 24px; gap:12px; position:relative; z-index:10; }
+        .pixel-card { background: var(--px-surface); border:4px solid var(--px-border); box-shadow: var(--px-shadow-hard); display:flex; flex-direction:column; }
+        .pixel-card-header { background: var(--px-surface-light); border:4px solid var(--px-border); border-bottom:none; padding:6px 12px; font-size:20px; display:flex; align-items:center; justify-content:space-between; }
+        .pixel-btn { display:inline-flex; align-items:center; justify-content:center; font-family:var(--font-pixel); font-size:18px; color:#fff; border:4px solid var(--px-border); outline:none; cursor:pointer; padding:8px 16px; position:relative; user-select:none; box-shadow: var(--px-shadow-hard); transition: transform 0.06s, box-shadow 0.06s; text-decoration:none; }
+        .pixel-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000; }
+        .pixel-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
+        .pixel-btn:disabled { opacity:0.45; cursor:not-allowed; transform:none; box-shadow: var(--px-shadow-hard); }
+        .pixel-btn-primary { background: var(--px-primary); text-shadow: 2px 2px 0 rgba(0,0,0,0.4); }
+        .pixel-btn-success { background: var(--px-success); color: #000; text-shadow: none; }
+        .pixel-btn-secondary { background: #636e72; text-shadow: 2px 2px 0 rgba(0,0,0,0.3); }
+        .pixel-btn-danger { background: var(--px-danger); }
+        .pixel-input { background: #1a1e21; border:3px solid var(--px-border); color: var(--px-text); font-family: var(--font-pixel); font-size: 18px; padding: 8px 12px; outline:none; box-shadow: var(--px-inset-light); width: 100%; }
+        .pixel-input:focus { border-color: var(--px-primary); }
+        .pixel-input::placeholder { color: #636e72; }
+        .problem-title { color: var(--px-warning); font-size:22px; text-shadow:2px 2px 0 #000; margin-bottom:10px; }
+        .problem-desc { font-size:18px; line-height:1.7; color:#ddd; white-space:pre-wrap; }
+        .blank-box { display:inline-block; background:#1a1e21; border:3px solid var(--px-border); padding:2px 8px; margin:0 4px; color:var(--px-primary); font-weight:bold; min-width:60px; text-align:center; box-shadow:var(--px-inset-light); }
+        .result-correct { color: var(--px-success); text-shadow: 2px 2px 0 #000; }
+        .result-wrong { color: var(--px-danger); text-shadow: 2px 2px 0 #000; }
+        .hint-box { background: rgba(247, 213, 29, 0.1); border: 3px solid var(--px-warning); padding: 10px; margin-top: 10px; }
+        .explain-box { background: rgba(146, 204, 65, 0.1); border: 3px solid var(--px-success); padding: 10px; margin-top: 10px; }
+        .answer-box { background: #1a1e21; border: 3px solid var(--px-border); padding: 10px; margin-top: 10px; box-shadow: var(--px-inset-light); }
+        .user-list { padding:8px; display:flex; flex-direction:column; gap:6px; overflow-y:auto; flex-grow:1; }
+        .user-item { background: #252f3f; border:3px solid var(--px-border); padding:6px; display:flex; align-items:center; gap:6px; box-shadow: var(--px-shadow-hard); cursor:pointer; }
+        .user-item.me { border-color: var(--px-primary); }
+        .user-item.solved { border-color: var(--px-success); }
+        .user-item.wrong { border-color: var(--px-danger); }
+        .user-avatar { font-size:1.6rem; }
+        .user-info { flex-grow:1; display:flex; flex-direction:column; gap:2px; font-size:16px; }
+        .user-score { text-align:right; font-size:14px; }
+        .progress-track { background: #1a1e21; border:3px solid var(--px-border); height:16px; width:100%; position:relative; box-shadow: var(--px-inset-light); }
+        .progress-fill { background: var(--px-success); height:100%; box-shadow: inset -2px -2px 0 rgba(0,0,0,0.2); transition: width 0.3s; }
+        ::-webkit-scrollbar { width: 14px; }
+        ::-webkit-scrollbar-track { background: var(--px-surface); border-left: 2px solid #000; }
+        ::-webkit-scrollbar-thumb { background: var(--px-primary); border: 2px solid #000; }
+        @media (max-width: 768px) {
+            .page-container { padding:16px; }
+        }
+    </style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="js/practice-exercises.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+    const PRACTICE_STATE_KEY = 'practiceState_rocky_user';
+
+    function shuffleArray(items) {
+        return [...items].sort(() => Math.random() - 0.5);
+    }
+
+    function createExercisePool(diff, count) {
+        const bank = (typeof practiceExercises !== 'undefined' ? practiceExercises : {});
+        const source = bank[diff] || bank['보통'] || [];
+        const shuffled = shuffleArray(source);
+        return shuffled.slice(0, Math.max(3, Math.min(20, count)));
+    }
+
+    function getAnswer(exercise, lang) {
+        if (!exercise || !exercise.answer) return '';
+        const key = (lang || 'JAVA').toUpperCase();
+        if (key === 'C++') return exercise.answer.CPP || exercise.answer['C++'] || '';
+        return exercise.answer[key] || exercise.answer.JAVA || '';
+    }
+
+    function PracticeApp() {
+        const params = new URLSearchParams(window.location.search);
+        const lang = (params.get('lang') || 'JAVA').toUpperCase();
+        const diff = params.get('diff') || '보통';
+        const requestedCount = Math.max(3, Math.min(20, parseInt(params.get('count')) || 5));
+
+        const [exercises, setExercises] = useState([]);
+        const [currentIndex, setCurrentIndex] = useState(0);
+        const [userAnswers, setUserAnswers] = useState([]);
+        const [checked, setChecked] = useState(new Set());
+        const [hints, setHints] = useState(new Set());
+
+        useEffect(() => {
+            const pool = createExercisePool(diff, requestedCount);
+            setExercises(pool);
+
+            // restore state
+            try {
+                const saved = localStorage.getItem(PRACTICE_STATE_KEY);
+                if (saved) {
+                    const st = JSON.parse(saved);
+                    if (st.diff === diff && st.lang === lang && String(st.count) === String(requestedCount) && Array.isArray(st.answers)) {
+                        setUserAnswers(st.answers);
+                        setChecked(new Set(st.checked || []));
+                        setHints(new Set(st.hints || []));
+                        setCurrentIndex(Math.min(Math.max(st.currentIndex || 0, 0), pool.length - 1));
+                        return;
+                    }
+                }
+            } catch (e) {}
+            setUserAnswers(Array(pool.length).fill(''));
+        }, [diff, lang, requestedCount]);
+
+        useEffect(() => {
+            if (exercises.length === 0) return;
+            localStorage.setItem(PRACTICE_STATE_KEY, JSON.stringify({
+                diff, lang, count: requestedCount,
+                currentIndex, answers: userAnswers,
+                checked: Array.from(checked), hints: Array.from(hints)
+            }));
+        }, [exercises, currentIndex, userAnswers, checked, hints, diff, lang, requestedCount]);
+
+        const currentEx = exercises[currentIndex] || {};
+        const currentAnswer = getAnswer(currentEx, lang);
+        const isChecked = checked.has(currentIndex);
+        const isHintShown = hints.has(currentIndex);
+        const userAnswer = userAnswers[currentIndex] || '';
+        const isCorrect = isChecked && userAnswer.trim().toLowerCase() === currentAnswer.trim().toLowerCase();
+
+        const handleCheck = () => {
+            if (!userAnswer.trim()) return;
+            setChecked(prev => new Set(prev).add(currentIndex));
+        };
+
+        const handleHint = () => {
+            setHints(prev => new Set(prev).add(currentIndex));
+        };
+
+        const updateAnswer = (val) => {
+            setUserAnswers(prev => {
+                const next = [...prev];
+                next[currentIndex] = val;
+                return next;
+            });
+            setChecked(prev => {
+                const n = new Set(prev);
+                n.delete(currentIndex);
+                return n;
+            });
+        };
+
+        const handlePrev = () => setCurrentIndex(i => Math.max(0, i - 1));
+        const handleNext = () => setCurrentIndex(i => Math.min(exercises.length - 1, i + 1));
+        const handleExit = () => {
+            if (window.confirm('연습을 종료하고 로비로 돌아가시겠습니까?')) {
+                localStorage.removeItem(PRACTICE_STATE_KEY);
+                window.location.href = 'lobby.html';
+            }
+        };
+
+        const formatDesc = (desc) => {
+            if (!desc) return '';
+            const parts = desc.split(/(\[\d+\])/g);
+            return parts.map((part, idx) => {
+                const match = part.match(/^\[(\d+)\]$/);
+                if (match) return <span key={idx} className="blank-box">[{match[1]}]</span>;
+                return <span key={idx}>{part}</span>;
+            });
+        };
+
+        const solvedCount = useMemo(() => {
+            let count = 0;
+            for (let i = 0; i < exercises.length; i++) {
+                if (checked.has(i) && (userAnswers[i] || '').trim().toLowerCase() === getAnswer(exercises[i], lang).trim().toLowerCase()) count++;
+            }
+            return count;
+        }, [checked, userAnswers, exercises, lang]);
+
+        const progressPct = exercises.length > 0 ? (solvedCount / exercises.length) * 100 : 0;
+
+        return (
+            <div className="page-container">
+                <div className="pixel-card" style={{ flexShrink: 0, padding: '8px 12px', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', boxShadow: 'none', borderWidth: '3px' }}>
+                    <span style={{ color: 'var(--px-warning)', fontSize: '18px' }}>PRACTICE MODE</span>
+                    <div style={{ display: 'flex', gap: '8px', fontSize: '14px' }}>
+                        <span style={{ background: '#1a1e21', border: '2px solid #000', padding: '2px 8px' }}>LANG {lang}</span>
+                        <span style={{ background: '#1a1e21', border: '2px solid #000', padding: '2px 8px' }}>DIFF {diff}</span>
+                        <span style={{ background: '#1a1e21', border: '2px solid #000', padding: '2px 8px', color: 'var(--px-success)' }}>{solvedCount}/{exercises.length} SOLVED</span>
+                    </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: '12px', flexGrow: 1, minHeight: 0 }}>
+                    {/* Problem panel */}
+                    <div className="pixel-card" style={{ flex: '2', minHeight: 0, overflow: 'auto' }}>
+                        <div className="pixel-card-header">
+                            <span style={{ color: 'var(--px-warning)' }}>QUESTION {currentIndex + 1}/{exercises.length}</span>
+                            <span style={{ fontSize: '16px', color: '#aaa' }}>{currentEx.title || 'Loading...'}</span>
+                        </div>
+                        <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                            <div className="problem-desc">{formatDesc(currentEx.desc)}</div>
+
+                            <div style={{ marginTop: '6px' }}>
+                                <div style={{ fontSize: '14px', color: '#aaa', marginBottom: '6px' }}>정답 입력:</div>
+                                <input
+                                    className="pixel-input"
+                                    value={userAnswer}
+                                    onChange={(e) => updateAnswer(e.target.value)}
+                                    placeholder="빈칸에 들어갈 정답을 입력하세요"
+                                    spellCheck={false}
+                                    autoComplete="off"
+                                    onKeyDown={(e) => { if (e.key === 'Enter') handleCheck(); }}
+                                />
+                            </div>
+
+                            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                                <button className="pixel-btn pixel-btn-primary" onClick={handleCheck} disabled={!userAnswer.trim()}>
+                                    정답 확인
+                                </button>
+                                <button className="pixel-btn pixel-btn-secondary" onClick={handleHint} disabled={isHintShown}>
+                                    힌트 보기
+                                </button>
+                            </div>
+
+                            {isChecked && (
+                                <div>
+                                    <div style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '8px' }} className={isCorrect ? 'result-correct' : 'result-wrong'}>
+                                        {isCorrect ? '정답입니다!' : '틀렸습니다!'}
+                                    </div>
+                                    <div className="answer-box">
+                                        <div style={{ fontSize: '14px', color: '#aaa', marginBottom: '4px' }}>정답:</div>
+                                        <div style={{ color: 'var(--px-success)', fontSize: '18px' }}>{currentAnswer}</div>
+                                    </div>
+                                    <div className="explain-box">
+                                        <div style={{ fontSize: '14px', color: '#aaa', marginBottom: '4px' }}>해설:</div>
+                                        <div style={{ fontSize: '16px', lineHeight: '1.5' }}>{currentEx.explanation}</div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {isHintShown && !isChecked && (
+                                <div className="hint-box">
+                                    <div style={{ fontSize: '14px', color: 'var(--px-warning)', marginBottom: '4px' }}>힌트:</div>
+                                    <div style={{ fontSize: '16px', lineHeight: '1.5' }}>{currentEx.hint}</div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Sidebar */}
+                    <div className="pixel-card" style={{ width: '300px', minHeight: 0, flexShrink: 0 }}>
+                        <div className="pixel-card-header" style={{ justifyContent: 'center' }}>
+                            <span>PROBLEM SET</span>
+                        </div>
+                        <div style={{ padding: '8px 10px' }}>
+                            <div style={{ fontSize: '12px', color: '#aaa', marginBottom: '6px' }}>진행도</div>
+                            <div className="progress-track">
+                                <div className="progress-fill" style={{ width: `${progressPct}%` }}></div>
+                            </div>
+                        </div>
+                        <div className="user-list">
+                            {exercises.map((ex, idx) => {
+                                const cls = checked.has(idx)
+                                    ? ((userAnswers[idx] || '').trim().toLowerCase() === getAnswer(ex, lang).trim().toLowerCase() ? 'solved' : 'wrong')
+                                    : idx === currentIndex ? 'me' : '';
+                                return (
+                                    <div className={`user-item ${cls}`} key={ex.id || idx} onClick={() => setCurrentIndex(idx)}>
+                                        <div className="user-avatar" style={{ fontSize: '1.2rem' }}>
+                                            {checked.has(idx)
+                                                ? ((userAnswers[idx] || '').trim().toLowerCase() === getAnswer(ex, lang).trim().toLowerCase() ? 'O' : 'X')
+                                                : idx === currentIndex ? '▶' : '□'}
+                                        </div>
+                                        <div className="user-info">
+                                            <div>문제 {idx + 1}</div>
+                                            <div style={{ fontSize: '13px', color: '#aaa' }}>{ex.title || ''}</div>
+                                        </div>
+                                        <div className="user-score" style={{
+                                            color: checked.has(idx)
+                                                ? ((userAnswers[idx] || '').trim().toLowerCase() === getAnswer(ex, lang).trim().toLowerCase() ? 'var(--px-success)' : 'var(--px-danger)')
+                                                : '#777'
+                                        }}>
+                                            {checked.has(idx)
+                                                ? ((userAnswers[idx] || '').trim().toLowerCase() === getAnswer(ex, lang).trim().toLowerCase() ? '정답' : '오답')
+                                                : '미풀이'}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
+
+                <div className="pixel-card" style={{ flexShrink: 0, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', boxShadow: 'none', borderWidth: '3px' }}>
+                    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                        <button className="pixel-btn pixel-btn-secondary" onClick={handlePrev} disabled={currentIndex <= 0} style={{ padding: '4px 14px', fontSize: '16px' }}>&lt;</button>
+                        <span style={{ fontSize: '18px', minWidth: '80px', textAlign: 'center' }}>{currentIndex + 1}/{exercises.length}</span>
+                        <button className="pixel-btn pixel-btn-secondary" onClick={handleNext} disabled={currentIndex >= exercises.length - 1} style={{ padding: '4px 14px', fontSize: '16px' }}>&gt;</button>
+                    </div>
+                    <button className="pixel-btn pixel-btn-danger" onClick={handleExit} style={{ padding: '6px 18px' }}>EXIT</button>
+                </div>
+            </div>
+        );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<PracticeApp />);
+</script>
+</body>
+</html>
