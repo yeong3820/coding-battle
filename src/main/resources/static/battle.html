@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rocky CODING BATTLE</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/gh/neodunggeunmo/neodunggeunmo@latest/style.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
@@ -28,16 +27,16 @@
 
         * { box-sizing: border-box; image-rendering: pixelated; border-radius: 0 !important; }
         ::selection { background: var(--px-primary); color: var(--px-text); }
-        html, body { margin:0; padding:0; background: var(--px-bg); font-family: var(--font-pixel); color: var(--px-text); line-height:1.4; height:100vh; overflow:hidden; font-size: 20px; }
+        html, body { margin:0; padding:0; background: var(--px-bg); font-family: var(--font-pixel); color: var(--px-text); line-height:1.4; height:100vh; overflow:hidden; font-size: 22px; }
         body { background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 16px 16px; }
         body::after { content:""; position:fixed; inset:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 2px); pointer-events:none; z-index:9999; }
 
         .page-container { display:flex; flex-direction:column; height:100vh; padding:20px 24px 24px; gap:12px; position:relative; z-index:10; }
 
         .pixel-card { background: var(--px-surface); border:4px solid var(--px-border); box-shadow: var(--px-shadow-hard); display:flex; flex-direction:column; }
-        .pixel-card-header { background: var(--px-surface-light); border:4px solid var(--px-border); border-bottom:none; padding:6px 12px; font-size:20px; display:flex; align-items:center; justify-content:space-between; }
+        .pixel-card-header { background: var(--px-surface-light); border:4px solid var(--px-border); border-bottom:none; padding:6px 12px; font-size:22px; display:flex; align-items:center; justify-content:space-between; }
 
-        .pixel-btn { display:inline-flex; align-items:center; justify-content:center; font-family:var(--font-pixel); font-size:18px; color:#fff; border:4px solid var(--px-border); outline:none; cursor:pointer; padding:6px 12px; position:relative; user-select:none; box-shadow: var(--px-shadow-hard); transition: transform 0.06s, box-shadow 0.06s; }
+        .pixel-btn { display:inline-flex; align-items:center; justify-content:center; font-family:var(--font-pixel); font-size:20px; color:#fff; border:4px solid var(--px-border); outline:none; cursor:pointer; padding:6px 12px; position:relative; user-select:none; box-shadow: var(--px-shadow-hard); transition: transform 0.06s, box-shadow 0.06s; background: var(--px-surface); }
         .pixel-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000; }
         .pixel-btn-primary { background: var(--px-primary); text-shadow: 2px 2px 0 rgba(0,0,0,0.4); }
         .pixel-btn-primary:hover { background: #4DAEF4; }
@@ -45,58 +44,62 @@
         .pixel-btn-success:hover { background: #B0E05D; }
         .pixel-btn-danger { background: var(--px-danger); }
         .pixel-btn-danger:hover { background: #EE8C78; }
-        .pixel-btn-secondary { background: #636e72; text-shadow: 2px 2px 0 rgba(0,0,0,0.3); }
-        .pixel-btn-secondary:hover { background: #7f8c8d; }
+        .pixel-btn-secondary { background: #4a5568; text-shadow: 2px 2px 0 rgba(0,0,0,0.3); }
+        .pixel-btn-secondary:hover { background: #5a6578; }
 
         .pixel-text-primary { color: var(--px-primary); text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
         .pixel-text-success { color: var(--px-success); text-shadow: 2px 2px 0 #000; }
         .pixel-text-warning { color: var(--px-warning); text-shadow: 2px 2px 0 #000; }
         .pixel-text-danger { color: var(--px-danger); text-shadow: 2px 2px 0 #000; }
 
-        .pixel-textarea { flex-grow:1; background: transparent; color: var(--px-text); border: none; padding: 10px; font-family: var(--font-pixel); font-size: 18px; line-height: 1.5; resize: none; outline: none; text-shadow: none; width:100%; height:100%; }
+        .pixel-textarea { flex-grow:1; background: transparent; color: var(--px-text); border: none; padding: 10px; font-family: var(--font-pixel); font-size: 20px; line-height: 1.5; resize: none; outline: none; text-shadow: none; width:100%; height:100%; }
         .pixel-textarea::placeholder { color: #636e72; }
 
         .terminal-panel { background: #1a1e21; border-top:4px solid var(--px-border); display:flex; flex-direction:column; flex-shrink:0; overflow:hidden; min-height:36px; transition: height 0.2s ease; }
-        .terminal-header { padding:4px 10px; font-size:16px; color: var(--px-success); background: #222; border-bottom:2px dashed #444; display:flex; justify-content:space-between; }
-        .terminal-content { padding:6px 10px; font-size:18px; font-family:var(--font-pixel); color:#ddd; overflow-y:auto; flex-grow:1; white-space:pre-wrap; line-height:1.5; }
+        .terminal-header { padding:4px 10px; font-size:18px; color: var(--px-success); background: #222; border-bottom:2px dashed #444; display:flex; justify-content:space-between; }
+        .terminal-content { padding:6px 10px; font-size:20px; font-family:var(--font-pixel); color:#ddd; overflow-y:auto; flex-grow:1; white-space:pre-wrap; line-height:1.5; }
         .terminal-error { color: var(--px-danger); }
         .terminal-success { color: var(--px-success); }
         .terminal-running { color: var(--px-warning); }
 
         .battle-header { padding:6px 10px; }
         .header-top { display:flex; justify-content:space-between; align-items:center; width:100%; }
-        .header-title h4 { margin:0 0 4px 0; font-weight:normal; font-size:20px; color: var(--px-success); text-shadow:2px 2px 0 #000; line-height:1.4; }
-        .header-title span { font-size:16px; color:#999; line-height:1.4; }
-        .timer-badge { color: var(--px-danger); font-size:22px; text-align:right; text-shadow:2px 2px 0 #000; }
+        .header-title h4 { margin:0 0 4px 0; font-weight:normal; font-size:22px; color: var(--px-success); text-shadow:2px 2px 0 #000; line-height:1.4; }
+        .header-title span { font-size:18px; color:#999; line-height:1.4; }
+        .timer-badge { color: var(--px-danger); font-size:24px; text-align:right; text-shadow:2px 2px 0 #000; }
 
         .battle-layout { display:flex; flex-direction:column; gap:8px; flex-grow:1; min-height:0; min-width:0; }
-        .battle-workspace { display:grid; grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2fr) minmax(0, 1fr); gap:8px; min-height:0; flex:1 1 auto; align-items:stretch; }
-        .battle-sidebar { display:flex; flex-direction:column; gap:8px; min-height:0; min-width:0; position:relative; transition: width 0.25s ease, opacity 0.2s ease; }
-        .battle-sidebar.collapsed { width:42px; min-width:42px; overflow:hidden; }
+        .battle-workspace { display:grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap:8px; min-height:0; flex:1 1 0; align-items:stretch; }
+        .battle-main-column { display:flex; flex-direction:column; gap:8px; min-width:0; min-height:0; flex:1 1 0; position:relative; overflow:hidden; }
+        .battle-opponent-column { display:grid; grid-template-rows:auto minmax(0, 1fr) auto; min-width:0; min-height:0; flex:1 1 0; gap:8px; overflow:hidden; }
         .battle-workspace .pixel-card { box-shadow:none; }
         .battle-workspace .pixel-card-header { border-left:none; border-right:none; margin:0 -4px; }
-        .battle-summary-card { padding:10px 12px; min-height:0; display:flex; flex-direction:column; gap:8px; overflow:hidden; flex:0 0 auto; }
-        .battle-score-card { min-height:0; display:flex; flex-direction:column; overflow:hidden; flex:1 1 auto; }
         .battle-score-mini { padding:8px 8px 10px; display:flex; flex-direction:column; gap:6px; overflow:auto; min-height:0; flex-grow:1; }
         .battle-code-row { display:contents; }
-        .code-card { min-height:0; display:flex; flex-direction:column; overflow:hidden; position:relative; height:100%; }
-        .code-card .pixel-card-header { border-left:none; border-right:none; margin:0 -4px; }
-        .code-problem-summary { padding:10px 12px 12px; border-bottom:3px solid var(--px-border); display:flex; flex-direction:column; gap:8px; background: linear-gradient(180deg, rgba(52, 73, 94, 0.92), rgba(44, 62, 80, 0.98)); min-height:0; flex:0 0 auto; overflow:hidden; transition: height 0.2s ease; }
+        .code-card { min-height:0; display:flex; flex-direction:column; overflow:hidden; position:relative; flex:1 1 0; height:auto; }
+        .code-card .pixel-card-header { border-left:none; border-right:none; margin:0 -4px; min-height:64px; padding-top:8px; padding-bottom:8px; }
+        .code-card-title-group { display:flex; align-items:center; gap:8px; min-width:0; justify-content:center; flex:1; }
+        .code-card-lang-badge { background:#1a1e21; border:2px solid var(--px-border); padding:2px 8px; font-size:16px; color:var(--px-warning); box-shadow: var(--px-inset-light); white-space:nowrap; }
+        .code-card-header-gauge { display:flex; align-items:center; gap:6px; min-width:0; justify-content:center; flex:1; }
+        .code-card-header-gauge .progress-track { flex-shrink:0; width:150px; height:6px; background:#1a1e21; border:2px solid var(--px-border); box-shadow: var(--px-inset-light); }
+        .code-card-header-gauge .progress-fill { background: var(--px-success); height:100%; box-shadow: inset -2px -2px 0 rgba(0,0,0,0.2); transition: width 0.3s; }
+        .code-card-header-gauge span { font-size:14px; color:#bbb; white-space:nowrap; }
+        .code-problem-summary { padding:10px 12px 12px; border-bottom:3px solid var(--px-border); display:flex; flex-direction:column; gap:8px; background: linear-gradient(180deg, rgba(52, 73, 94, 0.92), rgba(44, 62, 80, 0.98)); min-height:0; flex:0 0 auto; overflow:hidden; }
         .code-problem-head { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:10px; align-items:start; flex-shrink:0; }
         .code-problem-copy { display:flex; flex-direction:column; gap:4px; min-width:0; }
-        .code-problem-kicker { color:#8d8d8d; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; }
-        .code-problem-title { color:var(--px-warning); font-size:18px; text-shadow:2px 2px 0 #000; line-height:1.3; word-break:keep-all; }
-        .code-problem-status { min-width:88px; padding:6px 10px; border:2px solid var(--px-border); background:#1a1e21; font-size:14px; white-space:nowrap; text-align:center; box-shadow: var(--px-inset-light); }
-        .code-problem-body { display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.5; min-height:0; flex:1 1 auto; overflow:auto; padding-right:2px; }
+        .code-problem-kicker { color:#8d8d8d; font-size:14px; letter-spacing:1.2px; text-transform:uppercase; }
+        .code-problem-title { color:var(--px-warning); font-size:22px; text-shadow:2px 2px 0 #000; line-height:1.3; word-break:keep-all; overflow:visible; }
+        .code-problem-status { min-width:88px; padding:6px 10px; border:2px solid var(--px-border); background:#1a1e21; font-size:16px; white-space:nowrap; text-align:center; box-shadow: var(--px-inset-light); }
+        .code-problem-body { display:flex; flex-direction:column; gap:8px; font-size:20px; line-height:1.5; min-height:0; flex:1 1 auto; overflow:auto; padding-right:2px; }
         .code-problem-body .example-box { margin-top:0; padding:7px; }
         .opponent-code-panel .panel-editor { position:relative; }
         .opponent-code-panel.hidden .pixel-textarea { filter: blur(1.6px) saturate(0.75); user-select:none; pointer-events:none; }
         .opponent-code-panel.revealed .pixel-textarea { filter:none; user-select:text; pointer-events:auto; }
-        .opponent-code-overlay { position:absolute; inset:0; background:rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center; flex-direction:column; color:#fff; text-shadow:2px 2px 0 #000; letter-spacing:2px; font-size:18px; pointer-events:none; }
+        .opponent-code-overlay { position:absolute; inset:0; background:rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center; flex-direction:column; color:#fff; text-shadow:2px 2px 0 #000; letter-spacing:2px; font-size:20px; pointer-events:none; }
         .opponent-code-panel.revealed .opponent-code-overlay { display:none; }
-        .opponent-code-overlay small { color:#bbb; font-size:12px; letter-spacing:1px; margin-top:6px; }
+        .opponent-code-overlay small { color:#bbb; font-size:14px; letter-spacing:1px; margin-top:6px; }
 
-        .opponent-panels-container { display: flex; flex-direction: column; gap: 4px; min-height: 0; flex: 1; overflow-y: auto; }
+        .opponent-panels-container { display: flex; flex-direction: column; gap: 4px; min-height: 0; flex: 1 1 0; overflow-y: auto; }
         .opponent-panels-container.count-1 .opponent-code-panel-mini { flex: 1; }
         .opponent-panels-container.count-2 .opponent-code-panel-mini { flex: 0 0 calc(50% - 2px); }
         .opponent-panels-container.count-3 .opponent-code-panel-mini { flex: 0 0 calc(33.333% - 3px); }
@@ -106,26 +109,26 @@
         .opponent-col .opponent-code-panel-mini { flex: 1; min-height: 0; }
         .opponent-panels-container.expanded-mode { display: flex; flex-direction: column; gap: 0; }
         .opponent-panels-container.expanded-mode .opponent-code-panel-mini { flex: 1; }
-        .opponent-code-panel-mini { min-height: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; background: var(--px-surface); border: 4px solid var(--px-border); box-shadow: none; cursor: pointer; transition: border-color 0.1s; }
+        .opponent-code-panel-mini { min-height: 80px; display: flex; flex-direction: column; overflow: hidden; position: relative; background: var(--px-surface); border: 4px solid var(--px-border); box-shadow: none; cursor: pointer; transition: border-color 0.1s; }
         .opponent-code-panel-mini:hover { border-color: var(--px-warning); }
         .opponent-code-panel-mini.hidden .mini-code-textarea,
-        .opponent-code-panel-mini.hidden .mini-code-lines { filter: blur(1.6px) saturate(0.75); user-select: none; pointer-events: none; }
+        .opponent-code-panel-mini.hidden .mini-code-lines { filter: blur(6px) saturate(0.3); user-select: none; pointer-events: none; }
         .opponent-code-panel-mini.revealed .mini-code-textarea,
         .opponent-code-panel-mini.revealed .mini-code-lines { filter: none; user-select: text; pointer-events: auto; }
         .opponent-code-panel-mini.expanded { flex: 1; min-height: 0; cursor: default; }
         .opponent-code-panel-mini.expanded:hover { border-color: var(--px-border); }
-        .opponent-code-panel-mini.expanded .mini-header { padding: 6px 12px; font-size: 16px; }
-        .opponent-code-panel-mini.expanded .mini-code-textarea { font-size: 18px; padding: 10px; }
-        .mini-header { padding: 3px 6px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; background: var(--px-surface-light); border-bottom: 3px solid var(--px-border); flex-shrink: 0; }
-        .mini-back-btn { background: none; border: none; color: var(--px-warning); font-family: var(--font-pixel); font-size: 14px; cursor: pointer; padding: 2px 6px; margin-right: 8px; }
+        .opponent-code-panel-mini.expanded .mini-header { padding: 6px 12px; font-size: 18px; }
+        .opponent-code-panel-mini.expanded .mini-code-textarea { font-size: 20px; padding: 10px; }
+        .mini-header { padding: 3px 6px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; background: var(--px-surface-light); border-bottom: 3px solid var(--px-border); flex-shrink: 0; }
+        .mini-back-btn { background: none; border: none; color: var(--px-warning); font-family: var(--font-pixel); font-size: 16px; cursor: pointer; padding: 2px 6px; margin-right: 8px; }
         .mini-back-btn:hover { color: #fff; }
         .mini-code-area { flex: 1; min-height: 0; background: #1a1e21; position: relative; box-shadow: var(--px-inset-light); }
-        .mini-code-textarea { width: 100%; height: 100%; background: transparent; color: var(--px-text); border: none; padding: 4px 6px; font-family: var(--font-pixel); font-size: 12px; line-height: 1.3; resize: none; outline: none; text-shadow: none; }
-        .mini-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; flex-direction: column; color: #fff; text-shadow: 2px 2px 0 #000; font-size: 13px; letter-spacing: 1px; pointer-events: none; }
-        .mini-overlay small { color: #bbb; font-size: 11px; margin-top: 4px; }
+        .mini-code-textarea { width: 100%; height: 100%; background: transparent; color: var(--px-text); border: none; padding: 4px 6px; font-family: var(--font-pixel); font-size: 14px; line-height: 1.3; resize: none; outline: none; text-shadow: none; }
+        .mini-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; flex-direction: column; color: #fff; text-shadow: 2px 2px 0 #000; font-size: 15px; letter-spacing: 1px; pointer-events: none; }
+        .mini-overlay small { color: #bbb; font-size: 13px; margin-top: 4px; }
         .opponent-code-panel-mini.revealed .mini-overlay { display: none; }
 
-        .item-btn { background: none; border: 3px solid var(--px-warning); color: var(--px-warning); font-family: var(--font-pixel); font-size: 13px; cursor: pointer; padding: 2px 8px; margin-left: 8px; box-shadow: var(--px-shadow-hard); transition: transform 0.06s; }
+        .item-btn { background: none; border: 3px solid var(--px-warning); color: var(--px-warning); font-family: var(--font-pixel); font-size: 15px; cursor: pointer; padding: 2px 8px; margin-left: 8px; box-shadow: var(--px-shadow-hard); transition: transform 0.06s; }
         .item-btn:hover { background: var(--px-warning); color: #000; }
         .item-btn:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #000; }
         .item-btn:disabled { border-color: #555; color: #555; cursor: not-allowed; box-shadow: none; }
@@ -133,16 +136,16 @@
 
         .item-modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:3500; display:flex; align-items:center; justify-content:center; }
         .item-modal-box { background: var(--px-surface); border:4px solid var(--px-border); box-shadow: var(--px-shadow-hard); padding:16px; max-width:420px; width:92%; }
-        .item-modal-title { font-size:22px; color:var(--px-warning); text-shadow:2px 2px 0 #000; margin-bottom:12px; text-align:center; }
+        .item-modal-title { font-size:24px; color:var(--px-warning); text-shadow:2px 2px 0 #000; margin-bottom:12px; text-align:center; }
         .item-option { background: #1a1e21; border:3px solid var(--px-border); padding:10px; margin-bottom:8px; cursor:pointer; display:flex; align-items:center; gap:10px; transition:0.1s; }
         .item-option:hover { border-color: var(--px-warning); background: #252f3f; }
         .item-option:disabled { opacity:0.4; cursor:not-allowed; border-color:#333; }
         .item-option:disabled:hover { border-color:#333; background:#1a1e21; }
         .item-icon { font-size:24px; width:36px; text-align:center; }
         .item-info { flex:1; }
-        .item-name { font-size:16px; color:#fff; }
-        .item-desc { font-size:12px; color:#aaa; }
-        .item-count-badge { background: var(--px-surface-light); border:2px solid var(--px-border); padding:2px 6px; font-size:13px; color:var(--px-success); }
+        .item-name { font-size:18px; color:#fff; }
+        .item-desc { font-size:14px; color:#aaa; }
+        .item-count-badge { background: var(--px-surface-light); border:2px solid var(--px-border); padding:2px 6px; font-size:15px; color:var(--px-success); }
         .item-modal-close { text-align:center; margin-top:10px; }
 
         .sub-item-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-top:10px; }
@@ -156,15 +159,26 @@
         .symbol-btn:hover { border-color: var(--px-warning); }
         .symbol-btn.selected { border-color: var(--px-success); background: rgba(146,204,65,0.15); }
 
+        @keyframes lightningStorm { 0%,100% { filter: brightness(1); } 3% { filter: brightness(4.5) saturate(0.1) contrast(1.3); } 4% { filter: brightness(1.5); } 6% { filter: brightness(0.2) contrast(0.7); } 8% { filter: brightness(1); } 45% { filter: brightness(4) saturate(0.1) contrast(1.2); } 46% { filter: brightness(0.8); } 48% { filter: brightness(0.15) contrast(0.6); } 50% { filter: brightness(1); } 80% { filter: brightness(4.2) saturate(0.1) contrast(1.3); } 81% { filter: brightness(2); } 83% { filter: brightness(0.18) contrast(0.5); } 85% { filter: brightness(1); } }
+        @keyframes lightningBolt { 0%,7% { opacity:0; } 3% { opacity:1; } 10%,42% { opacity:0; } 45% { opacity:1; } 50%,77% { opacity:0; } 80% { opacity:1; } 85%,100% { opacity:0; } }
+        @keyframes lightningShake { 0%,100% { transform: translate(0,0); } 3% { transform: translate(2px,-1px); } 4% { transform: translate(-1px,1px); } 6% { transform: translate(0,0); } 45% { transform: translate(-2px,1px); } 46% { transform: translate(1px,-2px); } 48% { transform: translate(0,0); } 80% { transform: translate(3px,1px); } 81% { transform: translate(-2px,-1px); } 83% { transform: translate(0,0); } }
+        .mini-code-area.lightning-struck { animation: lightningStorm 7s ease-out forwards, lightningShake 7s ease-out forwards; }
+        .mini-code-area.lightning-struck::after { content: ''; position: absolute; inset: 0; background: linear-gradient(170deg, transparent 0%, transparent 14%, rgba(255,255,255,0.95) 15%, rgba(255,255,230,0.85) 16%, transparent 17%, transparent 32%, rgba(255,255,255,0.6) 33%, transparent 34%, transparent 52%, rgba(255,255,255,0.9) 53%, rgba(255,255,200,0.7) 54%, transparent 55%), linear-gradient(195deg, transparent 0%, transparent 38%, rgba(255,255,255,0.75) 39%, transparent 40%, transparent 63%, rgba(255,255,255,0.55) 64%, transparent 65%); pointer-events: none; z-index: 17; animation: lightningBolt 7s ease-out forwards; }
+        @keyframes hammerBreak { 0% { transform: scale(1) translateY(0); } 15% { transform: scale(1.3) translateY(-8px); } 30% { transform: scale(0.8) translateY(4px); } 45% { transform: scale(1.15) translateY(-4px); } 60% { transform: scale(1) translateY(0); } 75% { background: rgba(231,110,85,0.35); } 100% { background: rgba(146,204,65,0.2); border-color: var(--px-success); } }
+        .blank-input.hammer-breaking { animation: hammerBreak 0.8s ease-out forwards; }
+
+        @keyframes itemCastGlow { 0% { box-shadow: 0 0 0 rgba(255,200,0,0); } 40% { box-shadow: 0 0 40px rgba(255,200,0,0.5), 0 0 80px rgba(255,200,0,0.2); } 100% { box-shadow: 0 0 0 rgba(255,200,0,0); } }
+        .casting-item { animation: itemCastGlow 0.8s ease-out; }
+
+        @keyframes panelShake { 0%,100% { transform: translateX(0); } 10% { transform: translateX(-5px); } 20% { transform: translateX(5px); } 30% { transform: translateX(-3px); } 40% { transform: translateX(3px); } 50% { transform: translateX(-1px); } }
+        @keyframes panelHitFlash { 0% { background: transparent; } 40% { background: rgba(255,255,255,0.25); } 100% { background: transparent; } }
+        .panel-hit { animation: panelShake 0.4s ease-out, panelHitFlash 0.3s ease-out; }
         .line-deleted { color: var(--px-danger) !important; opacity: 0.4; }
         .line-target-hover { background: rgba(247,213,29,0.15) !important; outline: 1px dashed var(--px-warning); }
-
-        .panel-paint-overlay { position: absolute; inset: 0; z-index: 15; pointer-events: none; overflow: hidden; }
-        .paint-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display:block; }
+        .mini-code-area.paint-marked::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 55px 30px at 12% 22%, rgba(238,90,36,0.75) 0%, transparent 60%), radial-gradient(ellipse 45px 25px at 38% 15%, rgba(78,205,196,0.7) 0%, transparent 60%), radial-gradient(ellipse 60px 35px at 65% 28%, rgba(255,230,109,0.75) 0%, transparent 55%), radial-gradient(ellipse 40px 28px at 22% 48%, rgba(167,139,250,0.65) 0%, transparent 60%), radial-gradient(ellipse 50px 30px at 55% 42%, rgba(244,114,182,0.7) 0%, transparent 55%), radial-gradient(ellipse 38px 22px at 78% 55%, rgba(56,189,248,0.6) 0%, transparent 60%), radial-gradient(ellipse 48px 32px at 15% 68%, rgba(255,107,107,0.65) 0%, transparent 55%), radial-gradient(ellipse 35px 25px at 48% 70%, rgba(16,172,132,0.6) 0%, transparent 58%), radial-gradient(ellipse 42px 28px at 72% 40%, rgba(251,146,60,0.55) 0%, transparent 55%); pointer-events: none; z-index: 3; opacity: 0.82; }
 
         .panel-editor { flex:1; background: #1a1e21; box-shadow: var(--px-inset-light); position:relative; min-height:0; }
         .panel-actions { padding:4px 8px; background: #222; border-top:3px solid var(--px-border); display:flex; justify-content:flex-end; gap:8px; flex-shrink:0; }
-        .sidebar-summary { padding:10px 12px 12px; border-bottom:2px dashed #475569; display:flex; flex-direction:column; gap:10px; background: linear-gradient(180deg, rgba(52, 73, 94, 0.9), rgba(44, 62, 80, 0.98)); }
         .summary-top { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:10px; align-items:start; }
         .summary-copy { display:flex; flex-direction:column; gap:4px; min-width:0; }
         .summary-kicker { color:#8d8d8d; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; }
@@ -175,12 +189,8 @@
 
         .opponent-overlay { position:absolute; inset:0; background:rgba(0,0,0,0.65); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#ddd; z-index:10; text-align:center; }
 
-        .sidebar-toggle { position:absolute; right:0; top:50%; transform:translateY(-50%); width:24px; height:64px; background:var(--px-surface-light); border:3px solid var(--px-border); border-right:none; border-radius:0; color:var(--px-warning); font-family:var(--font-pixel); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:20; box-shadow: var(--px-shadow-hard); transition: right 0.25s ease; user-select:none; }
         .panel-toggle-btn { background: var(--px-surface-light); border:3px solid var(--px-border); color: var(--px-warning); font-family: var(--font-pixel); font-size:16px; cursor:pointer; padding:1px 8px; box-shadow: var(--px-shadow-hard); user-select:none; transition: background 0.1s; }
         .panel-toggle-btn:hover { background: var(--px-primary); color: #fff; }
-        .battle-sidebar.collapsed .sidebar-toggle { right:-26px; }
-        .sidebar-tab { position:absolute; left:0; top:0; bottom:0; width:42px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:4px; background:var(--px-surface); border:3px solid var(--px-border); cursor:pointer; }
-        .sidebar-tab-clock { writing-mode:vertical-lr; color:var(--px-danger); font-size:14px; text-shadow:1px 1px 0 #000; letter-spacing:1px; }
 
         .user-list { padding:8px; display:flex; flex-direction:column; gap:6px; overflow-y:auto; flex-grow:1; }
         .user-item { background: #252f3f; border:3px solid var(--px-border); padding:6px; display:flex; align-items:center; gap:6px; box-shadow: var(--px-shadow-hard); }
@@ -195,6 +205,13 @@
         .user-problem-checks { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
         .problem-check { width:22px; height:22px; border:3px solid var(--px-border); background:#1a1e21; display:inline-flex; align-items:center; justify-content:center; font-size:14px; line-height:1; color:#666; box-shadow: var(--px-inset-light); }
         .problem-check.filled { background: var(--px-success); color:#000; }
+        .mini-status-row { padding:4px 6px 6px; display:flex; flex-direction:column; gap:4px; background: rgba(0,0,0,0.14); border-bottom:3px solid var(--px-border); flex-shrink:0; }
+        .mini-status-top { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11px; color:#bbb; line-height:1; }
+        .mini-status-checks { display:flex; flex-wrap:wrap; gap:3px; }
+        .mini-problem-check { width:12px; height:12px; border:2px solid var(--px-border); background:#1a1e21; display:inline-flex; align-items:center; justify-content:center; font-size:8px; line-height:1; color:#666; box-shadow: var(--px-inset-light); }
+        .mini-problem-check.filled { background: var(--px-success); color:#000; }
+        .mini-status-gauge { background:#1a1e21; border:2px solid var(--px-border); height:6px; width:100%; box-shadow: var(--px-inset-light); }
+        .mini-status-gauge-fill { background: var(--px-success); height:100%; box-shadow: inset -1px -1px 0 rgba(0,0,0,0.2); transition: width 0.3s; }
 
         .panel-problem { flex:1; min-height:0; background: var(--px-surface); overflow-y:auto; padding:10px; font-size:18px; color:#ddd; line-height:1.6; white-space:pre-wrap; overflow-wrap:break-word; }
         .problem-title { color: var(--px-warning); font-size:20px; margin-bottom:6px; text-shadow:2px 2px 0 #000; }
@@ -209,16 +226,24 @@
         .progress-ticks span { width:20px; text-align:center; }
         .action-buttons { display:flex; justify-content:center; gap:10px; }
 
-        .chat-slot { height:90px; flex-shrink:0; position:relative; overflow:visible; }
-        .chat-wrapper { position:absolute; left:0; right:0; bottom:0; display:flex; flex-direction:column; min-height:0; border:4px solid var(--px-border); background: var(--px-surface); box-shadow: var(--px-shadow-hard); overflow:hidden; width:100%; height:90px; transition: height 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease; }
-        .chat-wrapper.chat-expanded { height:min(420px, calc(100vh - 140px)); z-index:2000; }
-        .chat-messages { flex:1; background: #1a1e21; overflow-y:auto; overflow-x:hidden; color:#ccc; font-size:18px; padding:6px 8px; min-height:0; line-height:1.4; scrollbar-gutter: stable; overscroll-behavior: contain; }
-        .chat-input-row { display:flex; flex-shrink:0; height:44px; border-top:4px solid var(--px-border); background:#1a1e21; }
+        .opponent-timer-strip { padding:6px 10px; display:flex; align-items:center; justify-content:center; gap:10px; background: linear-gradient(180deg, rgba(52, 73, 94, 0.92), rgba(44, 62, 80, 0.98)); border:4px solid var(--px-border); box-shadow:none; overflow:hidden; }
+        .opponent-timer-kicker { color:#8d8d8d; font-size:14px; letter-spacing:1.2px; text-transform:uppercase; }
+        .opponent-timer-clock { color:var(--px-danger); font-size:30px; text-shadow:2px 2px 0 #000; white-space:nowrap; text-align:center; flex:1; }
+        .opponent-timer-detail { color:var(--px-warning); font-size:16px; text-shadow:2px 2px 0 #000; white-space:nowrap; }
+        .chat-slot { height:96px; flex-shrink:0; position:relative; overflow:visible; }
+        .chat-wrapper { position:absolute; left:0; right:0; bottom:0; display:flex; flex-direction:column; min-height:0; border:4px solid var(--px-border); background: transparent; box-shadow: var(--px-shadow-hard); overflow:hidden; width:100%; height:96px; transition: height 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease; }
+        .chat-wrapper.chat-expanded { height:min(360px, calc(100vh - 120px)); z-index:2000; }
+        .chat-messages { flex:1; background: rgba(26,30,33,0.6); overflow-y:auto; overflow-x:hidden; color:#ccc; font-size:18px; padding:6px 8px; min-height:0; line-height:1.4; scrollbar-gutter: stable; overscroll-behavior: contain; }
+        .chat-input-row { display:flex; flex-shrink:0; height:44px; border-top:4px solid var(--px-border); background:rgba(26,30,33,0.6); }
         .chat-mode-select { background: var(--px-surface-light); border:none; border-right:4px solid var(--px-border); color:#fff; padding:0 8px; font-family:var(--font-pixel); font-size:16px; cursor:pointer; appearance:none; text-align:center; }
         .chat-mode-select option { background: var(--px-surface); color:#fff; font-family:var(--font-pixel); }
         .chat-input { flex:1; background:transparent; border:none; color:var(--px-text); padding:6px 10px; font-family:var(--font-pixel); font-size:18px; outline:none; }
         .chat-send-btn { background: var(--px-surface-light); color:#fff; border:none; border-left:4px solid var(--px-border); padding:0 14px; font-family:var(--font-pixel); font-size:18px; cursor:pointer; transition:0.2s; white-space:nowrap; }
         .chat-send-btn:hover { background: var(--px-primary); color:#000; }
+        .chat-overlay { position:absolute; bottom:0; left:0; right:0; width:100%; height:40%; background:rgba(26,30,33,0.75); backdrop-filter:blur(4px); border-top:4px solid var(--px-border); transform:translateY(100%); transition:transform 0.25s ease; z-index:100; display:flex; flex-direction:column; overflow:hidden; }
+        .chat-overlay.visible { transform:translateY(0); }
+        .chat-overlay .chat-slot { height:100%; flex-shrink:0; position:relative; overflow:visible; }
+        .chat-overlay .chat-wrapper { position:relative; left:auto; right:auto; bottom:auto; height:100%; width:100%; transition:none; }
 
         .game-over-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:1000; display:flex; justify-content:center; align-items:center; }
         .game-over-box { background: var(--px-surface); border:4px solid var(--px-danger); box-shadow: 0 0 0 4px #000, 0 0 30px rgba(231,110,85,0.5); padding: 40px 60px; text-align:center; }
@@ -235,9 +260,6 @@
         ::-webkit-scrollbar-thumb { background: var(--px-primary); border: 2px solid #000; }
         ::-webkit-scrollbar-thumb:hover { background: var(--px-warning); }
 
-        @media (max-width: 1280px) {
-            .battle-workspace { grid-template-columns: 1fr; }
-        }
         @media (max-width: 768px) {
             .bottom-section { flex-direction:column; height:auto; }
             .page-container { padding:16px 18px 18px; gap:10px; }
@@ -245,6 +267,12 @@
             .game-over-box { padding: 24px 32px; }
             .game-over-text { font-size:24px; }
         }
+
+        .fill-blank-area { flex:1 1 0; min-height:0; display:flex; flex-direction:column; gap:10px; padding:10px; background:#1a1e21; overflow:auto; }
+        .fill-blank-code { font-family: var(--font-pixel); font-size: 16px; line-height: 1.8; color: var(--px-text); white-space: pre-wrap; }
+        .blank-input { background: #252f3f; border: 2px solid var(--px-border); color: var(--px-primary); font-family: var(--font-pixel); font-size: 16px; padding: 2px 6px; text-align: center; outline: none; box-shadow: var(--px-inset-light); }
+        .blank-input:focus { border-color: var(--px-primary); }
+        .fill-blank-actions { display: flex; gap: 8px; padding: 8px; border-top: 3px solid var(--px-border); }
     </style>
 </head>
 <body>
@@ -344,7 +372,41 @@
         return `${header}\n${hint}\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // demo answer\n    }\n}\n`;
     }
 
-    function buildDemoRoundPlan({ sessionId, problemIndex, problem, roundSeconds, roster, langKey, roomMode }) {
+    function generateBotBlankAnswers(problem, bot, langKey, difficultyKey) {
+        const partial = problem?.question || '';
+        const blankCount = countBlanks(partial);
+        const allCorrect = problem?.answer?.[langKey] || [];
+        const correctAnswers = allCorrect.slice(0, blankCount);
+        const skill = bot.skill || 0.6;
+        const diff = problem?.difficulty || 'medium';
+        const mistakeRate = diff === 'easy' ? 0.1 : diff === 'medium' ? 0.25 : 0.4;
+        return correctAnswers.map(ans => {
+            if (Math.random() < skill * (1 - mistakeRate)) return ans;
+            const wrongOptions = ['???', 'err', 'x', 'null', 'undefined'];
+            return wrongOptions[Math.floor(Math.random() * wrongOptions.length)];
+        });
+    }
+
+    function countBlanks(partialCode) {
+        if (!partialCode) return 0;
+        const matches = partialCode.match(/[a-zA-Z0-9_]*_____/g);
+        return matches ? matches.length : 0;
+    }
+
+    function assembleCode(partialCode, blanks) {
+        const codeStr = typeof partialCode === 'string' ? partialCode : '';
+        if (!codeStr) return '';
+        let code = codeStr;
+        let blankIdx = 0;
+        code = code.replace(/[a-zA-Z0-9_]*_____/g, (match) => {
+            const ans = blanks[blankIdx] || '';
+            blankIdx++;
+            return ans;
+        });
+        return code;
+    }
+
+    function buildDemoRoundPlan({ sessionId, problemIndex, problem, roundSeconds, roster, langKey, roomMode, difficulty }) {
         const rng = createSeededRandom(`${sessionId}:${problemIndex}:${roomMode}:${langKey}`);
         const maxSolveDelay = Math.max(8, Math.min(55, roundSeconds - 5));
         const sortedRoster = [...roster];
@@ -354,12 +416,9 @@
             roundSeconds,
             completed: false,
             bots: sortedRoster.map((bot, index) => {
-                const fastBias = roomMode === '1/1' ? 0.55 : 0.45;
-                const spread = roomMode === '1/1' ? 0.35 : 0.28;
-                const baseDelay = 8 + Math.floor(rng() * 10) + index * 4;
-                const slowTail = index === sortedRoster.length - 1 ? 12 : 0;
-                const solveDelay = clamp(baseDelay + Math.floor((fastBias + rng() * spread) * 8) + slowTail, 6, maxSolveDelay);
-                const solveAtRemaining = Math.max(0, roundSeconds - solveDelay);
+                const perProblemTime = clamp(20 + index * 3 + (rng() < 0.5 ? -1 : 1), 5, maxSolveDelay);
+                const accumulatedTime = (problemIndex + 1) * perProblemTime;
+                const solveAtRemaining = Math.max(0, roundSeconds - accumulatedTime);
                 return {
                     id: bot.id,
                     name: bot.name,
@@ -370,23 +429,25 @@
                     solved: false,
                     solvedAt: null,
                     code: buildDemoCode(langKey, problem, bot, problemIndex),
+                    blankAnswers: generateBotBlankAnswers(problem, bot, langKey, difficulty),
                     scoreBonus: 60 + Math.floor((bot.skill || 0.6) * 100)
                 };
             })
         };
     }
 
-    function createDemoBattleRoster({ sessionId, roomMode, maxPlayers, langKey, problems, roundSeconds }) {
+    function createDemoBattleRoster({ sessionId, roomMode, maxPlayers, langKey, problems, roundSeconds, difficulty }) {
         const roomId = sessionId ? String(sessionId).replace('battle-', '') : '';
         const baseBots = createDemoOpponentRoster(roomMode, maxPlayers, roomId);
         const plansByProblem = problems.map((problem, problemIndex) => (
-            buildDemoRoundPlan({ sessionId, problemIndex, problem, roundSeconds, roster: baseBots, langKey, roomMode })
+            buildDemoRoundPlan({ sessionId, problemIndex, problem, roundSeconds, roster: baseBots, langKey, roomMode, difficulty })
         ));
 
         return baseBots.map((bot, botIndex) => ({
             ...bot,
             solveScheduleByProblem: plansByProblem.map((plan) => plan.bots[botIndex].solveAtRemaining),
             codeByProblem: plansByProblem.map((plan) => plan.bots[botIndex].code),
+            blankAnswersByProblem: plansByProblem.map((plan) => plan.bots[botIndex].blankAnswers),
             scoreBonusByProblem: plansByProblem.map((plan) => plan.bots[botIndex].scoreBonus)
         }));
     }
@@ -401,286 +462,28 @@
         return String(code || '');
     }
 
-    function PaintCanvasOverlay({ effect }) {
-        const canvasRef = useRef(null);
-        const particlesRef = useRef(null);
+    const SFX = (() => { let c = null; const g = () => { if (!c) c = new (window.AudioContext || window.webkitAudioContext)(); if (c.state === 'suspended') c.resume(); return c; }; const noise = (a, len, rate) => { const b = a.createBuffer(1, a.sampleRate * len, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (a.sampleRate * rate)); return b; }; const pt = (a, n, freq, type, gain, dur) => { const o = a.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, n); const gn = a.createGain(); gn.gain.setValueAtTime(gain, n); gn.gain.exponentialRampToValueAtTime(0.001, n + dur); o.connect(gn); gn.connect(a.destination); o.start(n); o.stop(n + dur); }; return { play(t) { try { const a = g(), n = a.currentTime; if (t === 'lightning') { const s = a.createBufferSource(); s.buffer = noise(a, 0.5, 0.04); const gn = a.createGain(); gn.gain.setValueAtTime(1.2, n); gn.gain.exponentialRampToValueAtTime(0.001, n + 0.5); s.connect(gn); gn.connect(a.destination); s.start(n); pt(a, n + 0.02, 80, 'sine', 0.6, 0.5); pt(a, n + 0.08, 55, 'sine', 0.5, 0.5); pt(a, n + 0.15, 30, 'triangle', 0.4, 0.6); } else if (t === 'paint') { const s1 = a.createBufferSource(); s1.buffer = noise(a, 0.15, 0.02); const g1 = a.createGain(); g1.gain.setValueAtTime(0.8, n); g1.gain.exponentialRampToValueAtTime(0.001, n + 0.15); s1.connect(g1); g1.connect(a.destination); s1.start(n); pt(a, n, 400, 'square', 0.3, 0.1); pt(a, n + 0.04, 250, 'sawtooth', 0.25, 0.12); pt(a, n + 0.08, 150, 'triangle', 0.3, 0.15); pt(a, n + 0.13, 80, 'sine', 0.2, 0.18); } else if (t === 'scribble') { for (let i = 0; i < 8; i++) { const d = 0.02 + Math.random() * 0.04; pt(a, n + i * 0.04, 800 + Math.random() * 3000, 'sawtooth', 0.08, d); } const s2 = a.createBufferSource(); s2.buffer = noise(a, 0.25, 0.01); const g2 = a.createGain(); g2.gain.setValueAtTime(0.3, n); g2.gain.exponentialRampToValueAtTime(0.001, n + 0.25); s2.connect(g2); g2.connect(a.destination); s2.start(n); } else if (t === 'blankBreak') { pt(a, n, 180, 'triangle', 0.7, 0.08); pt(a, n + 0.03, 120, 'sine', 0.6, 0.12); pt(a, n + 0.06, 70, 'triangle', 0.55, 0.18); const s3 = a.createBufferSource(); s3.buffer = noise(a, 0.12, 0.03); const g3 = a.createGain(); g3.gain.setValueAtTime(0.4, n); g3.gain.exponentialRampToValueAtTime(0.001, n + 0.12); s3.connect(g3); g3.connect(a.destination); s3.start(n); } else if (t === 'timeReduce') { pt(a, n, 1200, 'square', 0.3, 0.04); pt(a, n + 0.05, 900, 'square', 0.25, 0.04); pt(a, n + 0.1, 600, 'square', 0.2, 0.06); pt(a, n + 0.18, 300, 'square', 0.35, 0.12); } else if (t === 'revealLength' || t === 'revealPrev') { pt(a, n, 440, 'sine', 0.2, 0.15); pt(a, n + 0.08, 554, 'sine', 0.18, 0.15); pt(a, n + 0.16, 659, 'sine', 0.22, 0.2); pt(a, n + 0.24, 880, 'triangle', 0.2, 0.3); } else { pt(a, n, 660, 'sine', 0.15, 0.08); pt(a, n + 0.06, 880, 'sine', 0.2, 0.12); } } catch (e) { /* mute */ } } }; })();
 
-        useEffect(() => {
-            if (!canvasRef.current || !effect || effect.type !== 'paint') return;
-            const canvas = canvasRef.current;
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return;
+    const BGM = (() => { let c = null, playing = false, nodes = [], mode = 'normal'; const g = () => { if (!c) c = new (window.AudioContext || window.webkitAudioContext)(); if (c.state === 'suspended') c.resume(); return c; }; const stopAll = () => { nodes.forEach(n => { try { n.stop(); } catch(e) {} }); nodes = []; }; const mkOsc = (type, freq, gain, start, dur) => { const a = g(); const osc = a.createOscillator(); osc.type = type; osc.frequency.setValueAtTime(freq, start); const gn = a.createGain(); gn.gain.setValueAtTime(0, start); gn.gain.linearRampToValueAtTime(gain * 0.06, start + 0.05); gn.gain.setValueAtTime(gain * 0.06, start + dur - 0.05); gn.gain.linearRampToValueAtTime(0, start + dur); gn.connect(a.destination); osc.connect(gn); osc.start(start); osc.stop(start + dur + 0.1); nodes.push(osc); }; const normalMelody = (t) => { const notes = [262,294,330,349,392,349,330,294,262,330,392,440,392,330,294,262]; notes.forEach((n,i) => mkOsc('triangle', n, 0.6, t + i * 0.35, 0.3)); for (let i = 0; i < 8; i++) mkOsc('sine', 131, 0.3, t + i * 0.7, 0.6); return notes.length * 0.35; }; const urgentMelody = (t) => { const notes = [440,415,440,523,587,523,440,349,330,349,392,440,523,587,659,523]; notes.forEach((n,i) => mkOsc('square', n, 0.5, t + i * 0.16, 0.12)); for (let i = 0; i < 16; i++) mkOsc('triangle', 110, 0.35, t + i * 0.16, 0.14); return notes.length * 0.16; }; let timer = null; const loop = () => { if (!playing) return; stopAll(); const a = g(); const t = a.currentTime + 0.05; const len = mode === 'urgent' ? urgentMelody(t) : normalMelody(t); timer = setTimeout(loop, (len - 0.04) * 1000); }; return { start(m) { mode = m || 'normal'; if (!playing) { playing = true; g(); loop(); } }, setMode(m) { mode = m; }, stop() { playing = false; stopAll(); if (timer) { clearTimeout(timer); timer = null; } } }; })();
 
-            const colors = effect.colors || ['#FF6B6B', '#4ECDC4', '#FFE66D', '#A78BFA', '#F472B6', '#38BDF8', '#FB923C'];
-            const seed = effect.seed || 1;
-            const startedAt = performance.now();
-
-            const hash = (n) => {
-                const x = Math.sin(n * 12.9898 + seed * 0.0001) * 43758.5453;
-                return x - Math.floor(x);
-            };
-            const rand = (a, b, i) => a + (b - a) * hash(i);
-            const rgba = (hex, a) => {
-                const c = String(hex || '#000000').replace('#', '');
-                const full = c.length === 3 ? c.split('').map(ch => ch + ch).join('') : c.padEnd(6, '0').slice(0, 6);
-                const n = parseInt(full, 16);
-                return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
-            };
-
-            const resize = () => {
-                const rect = canvas.getBoundingClientRect();
-                if (!rect.width || !rect.height) return;
-                const dpr = Math.max(1, window.devicePixelRatio || 1);
-                canvas.width = Math.floor(rect.width * dpr);
-                canvas.height = Math.floor(rect.height * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            };
-            resize();
-
-            const buildParticles = () => {
-                const w = canvas.getBoundingClientRect().width;
-                const h = canvas.getBoundingClientRect().height;
-                const cx = w * 0.15;
-                const cy = h * 0.17;
-                const list = [];
-
-                list.push({
-                    kind: 'blob', x: cx, y: cy,
-                    w: w * 0.3, h: h * 0.24,
-                    color: colors[0], roughness: 0.6, alpha: 0.94, layer: 'impact'
-                });
-
-                for (let i = 0; i < 5; i += 1) {
-                    const a = rand(-Math.PI * 0.85, Math.PI * 0.65, i + 10);
-                    const d = rand(w * 0.04, w * 0.14, i + 20);
-                    list.push({
-                        kind: 'blob',
-                        x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d,
-                        w: rand(w * 0.12, w * 0.22, i + 30), h: rand(h * 0.08, h * 0.16, i + 40),
-                        color: colors[(i + 1) % colors.length], roughness: 0.85,
-                        alpha: 0.82 - i * 0.05, layer: 'main', angle: a
-                    });
-                }
-
-                for (let i = 0; i < 10; i += 1) {
-                    const a = rand(-Math.PI * 0.9, Math.PI * 0.75, i + 50);
-                    const d = rand(w * 0.08, w * 0.28, i + 55);
-                    list.push({
-                        kind: 'blob',
-                        x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d,
-                        w: rand(w * 0.04, w * 0.1, i + 60), h: rand(h * 0.03, h * 0.07, i + 65),
-                        color: colors[(i + 3) % colors.length], roughness: 1.0,
-                        alpha: 0.68 - i * 0.04, layer: 'side', angle: a
-                    });
-                }
-
-                for (let i = 0; i < 10; i += 1) {
-                    const a = rand(-Math.PI * 0.9, Math.PI * 0.75, i + 70);
-                    const len = rand(w * 0.06, w * 0.32, i + 80);
-                    list.push({
-                        kind: 'streak',
-                        sx: cx + Math.cos(a) * rand(w * 0.02, w * 0.05, i + 83),
-                        sy: cy + Math.sin(a) * rand(h * 0.015, h * 0.04, i + 86),
-                        angle: a, len: len, w: rand(2, 6, i + 90),
-                        color: colors[i % colors.length], alpha: 0.72 - i * 0.04
-                    });
-                }
-
-                for (let i = 0; i < 30; i += 1) {
-                    const a = rand(-Math.PI * 0.9, Math.PI * 0.75, i + 100);
-                    const d = rand(w * 0.02, w * 0.42, i + 110);
-                    list.push({
-                        kind: 'drop',
-                        x: cx + Math.cos(a) * d,
-                        y: cy + Math.sin(a) * d + Math.abs(Math.sin(a)) * d * 0.18,
-                        rx: rand(1.2, 4.5, i + 120), ry: rand(0.8, 3.2, i + 130),
-                        color: colors[i % colors.length],
-                        alpha: 0.72 - i * 0.012, layer: 'drops'
-                    });
-                }
-
-                for (let i = 0; i < 8; i += 1) {
-                    list.push({
-                        kind: 'drip',
-                        x: cx + rand(-w * 0.1, w * 0.12, i + 200),
-                        y: cy + rand(h * 0.06, h * 0.16, i + 210),
-                        len: rand(h * 0.08, h * 0.35, i + 220),
-                        w: rand(2, 7, i + 225),
-                        color: colors[(i + 2) % colors.length],
-                        alpha: 0.82 - i * 0.06, layer: 'drips'
-                    });
-                }
-
-                return { list, cx, cy };
-            };
-
-            if (!particlesRef.current) particlesRef.current = buildParticles();
-
-            const drawOrganicBlob = (x, y, w, h, color, roughness, alpha) => {
-                const points = 16;
-                const jitter = 0.14 + roughness * 0.22;
-                ctx.beginPath();
-                for (let i = 0; i <= points; i += 1) {
-                    const a = (i / points) * Math.PI * 2;
-                    const wobble = 1 + (hash(i * 7 + Math.floor(seed * 0.001)) * 2 - 1) * jitter + (hash(i * 13 + Math.floor(seed * 0.002)) * 2 - 1) * jitter * 0.7;
-                    const px = x + Math.cos(a) * (w * 0.5 * wobble);
-                    const py = y + Math.sin(a) * (h * 0.5 * wobble);
-                    if (i === 0) ctx.moveTo(px, py);
-                    else ctx.lineTo(px, py);
-                }
-                ctx.closePath();
-                ctx.fillStyle = rgba(color, alpha);
-                ctx.shadowColor = 'rgba(0,0,0,0.35)';
-                ctx.shadowBlur = Math.max(4, Math.max(w, h) * 0.06);
-                ctx.shadowOffsetX = 0;
-                ctx.shadowOffsetY = 2;
-                ctx.fill();
-                ctx.shadowBlur = 0;
-            };
-
-            const drawDrip = (x, y, len, w, color, alpha) => {
-                const grad = ctx.createLinearGradient(x, y, x, y + len);
-                grad.addColorStop(0, rgba(color, alpha));
-                grad.addColorStop(0.8, rgba(color, alpha * 0.82));
-                grad.addColorStop(1, rgba(color, 0.06));
-                ctx.fillStyle = grad;
-                ctx.beginPath();
-                ctx.moveTo(x - w * 0.45, y);
-                ctx.quadraticCurveTo(x - w * 0.65, y + len * 0.35, x - w * 0.18, y + len);
-                ctx.quadraticCurveTo(x, y + len * 1.06, x + w * 0.18, y + len);
-                ctx.quadraticCurveTo(x + w * 0.65, y + len * 0.35, x + w * 0.45, y);
-                ctx.closePath();
-                ctx.fill();
-            };
-
-            const drawStreak = (sx, sy, angle, len, w, color, alpha) => {
-                const ex = sx + Math.cos(angle) * len;
-                const ey = sy + Math.sin(angle) * len;
-                ctx.beginPath();
-                ctx.moveTo(sx, sy);
-                ctx.quadraticCurveTo(
-                    (sx + ex) * 0.5 + Math.sin(angle) * w * 0.6,
-                    (sy + ey) * 0.5 - Math.cos(angle) * w * 0.6,
-                    ex, ey
-                );
-                ctx.lineWidth = w;
-                ctx.strokeStyle = rgba(color, alpha);
-                ctx.lineCap = 'round';
-                ctx.stroke();
-            };
-
-            const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-            let raf = 0;
-            const tick = () => {
-                if (!canvasRef.current) return;
-                const now = performance.now();
-                const elapsed = now - startedAt;
-                if (Date.now() >= effect.expiresAt) {
-                    ctx.clearRect(0, 0, canvas.getBoundingClientRect().width, canvas.getBoundingClientRect().height);
-                    return;
-                }
-
-                const rect = canvas.getBoundingClientRect();
-                if (!rect.width || !rect.height) return;
-                ctx.clearRect(0, 0, rect.width, rect.height);
-
-                const scene = particlesRef.current || buildParticles();
-                const w = rect.width;
-                const h = rect.height;
-                const rush = easeOut(Math.min(1, Math.max(0, elapsed / 350)));
-                const dripT = Math.min(1, Math.max(0, (elapsed - 250) / 900));
-
-                ctx.save();
-                ctx.filter = 'blur(10px)';
-                for (const p of scene.list) {
-                    if (p.kind === 'blob' && (p.layer === 'impact' || p.layer === 'main')) {
-                        const s = p.layer === 'impact' ? 1 + (rush - 1) * 0.04 : 1 + rush * 0.08;
-                        drawOrganicBlob(p.x * s, p.y * s, p.w * s, p.h * s, p.color, p.roughness, p.alpha * 0.55);
-                    }
-                }
-                ctx.restore();
-
-                for (const p of scene.list) {
-                    if (p.kind === 'blob') {
-                        if (p.layer === 'impact') {
-                            const s = 0.5 + rush * 0.5;
-                            drawOrganicBlob(p.x, p.y, p.w * s, p.h * s, p.color, p.roughness, p.alpha * rush);
-                        } else {
-                            const s = p.layer === 'main' ? 1 + rush * 0.1 : 1 + rush * 0.2;
-                            drawOrganicBlob(p.x * s, p.y * s, p.w * s, p.h * s, p.color, p.roughness, p.alpha * rush);
-                        }
-                    }
-                }
-
-                for (const p of scene.list) {
-                    if (p.kind !== 'streak') continue;
-                    const streakRush = easeOut(Math.min(1, Math.max(0, (elapsed - 50) / 300)));
-                    if (streakRush <= 0) continue;
-                    drawStreak(p.sx, p.sy, p.angle, p.len * streakRush, p.w * streakRush, p.color, p.alpha * streakRush);
-                }
-
-                for (const p of scene.list) {
-                    if (p.kind !== 'drop') continue;
-                    const fly = easeOut(Math.min(1, Math.max(0, (elapsed - 80) / 350)));
-                    if (fly <= 0) continue;
-                    const dx = (p.x - scene.cx);
-                    const dy = (p.y - scene.cy);
-                    const ex = scene.cx + dx * fly;
-                    const ey = scene.cy + dy * fly;
-                    ctx.save();
-                    ctx.fillStyle = rgba(p.color, p.alpha * fly);
-                    ctx.beginPath();
-                    ctx.ellipse(ex, ey, p.rx * fly, p.ry * fly, 0, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                }
-
-                for (const p of scene.list) {
-                    if (p.kind !== 'drip') continue;
-                    if (dripT <= 0) continue;
-                    const dripAlpha = p.alpha * Math.min(1, dripT * 2.5);
-                    const dripLen = p.len * (0.4 + Math.min(1, dripT) * 0.6);
-                    drawDrip(p.x, p.y, dripLen, p.w, p.color, dripAlpha);
-                }
-
-                ctx.save();
-                ctx.globalCompositeOperation = 'screen';
-                const glow = ctx.createRadialGradient(scene.cx, scene.cy, 10, scene.cx, scene.cy, Math.max(w, h) * 0.38);
-                glow.addColorStop(0, 'rgba(255,255,255,0.1)');
-                glow.addColorStop(0.35, rgba(colors[0], 0.2 + rush * 0.18));
-                glow.addColorStop(1, 'rgba(0,0,0,0)');
-                ctx.fillStyle = glow;
-                ctx.beginPath();
-                ctx.ellipse(scene.cx, scene.cy, w * 0.38, h * 0.3, -0.35, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-
-                raf = requestAnimationFrame(tick);
-            };
-
-            const onResize = () => { particlesRef.current = null; resize(); };
-            window.addEventListener('resize', onResize);
-            raf = requestAnimationFrame(tick);
-
-            return () => {
-                window.removeEventListener('resize', onResize);
-                cancelAnimationFrame(raf);
-                if (canvasRef.current) {
-                    const rect = canvasRef.current.getBoundingClientRect();
-                    if (rect.width && rect.height) {
-                        const c = canvasRef.current.getContext('2d');
-                        if (c) c.clearRect(0, 0, rect.width, rect.height);
-                    }
-                }
-            };
-        }, [effect]);
-
-        if (!effect || effect.type !== 'paint') return null;
-        return <canvas ref={canvasRef} className="paint-canvas" aria-hidden="true" />;
-    }
+    const TITLES_KEY = 'rocky_titles';
+    const TITLE_DEFS = [
+        { id:'rookie', name:'코딩 입문자', desc:'첫 승리 달성', icon:'🌱' },
+        { id:'streak3', name:'코딩 박사', desc:'3연속 우승', icon:'🎓' },
+        { id:'streak5', name:'알고리즘 마스터', desc:'5연속 우승', icon:'👑' },
+        { id:'veteran', name:'베테랑 코더', desc:'누적 10승 달성', icon:'⚔️' },
+        { id:'perfect', name:'퍼펙트 솔버', desc:'한 판 전문제 정답', icon:'💎' },
+        { id:'java_master', name:'자바 장인', desc:'JAVA 5승', icon:'☕' },
+        { id:'python_master', name:'파이썬 고수', desc:'PYTHON 5승', icon:'🐍' },
+        { id:'cpp_master', name:'C++ 달인', desc:'CPP 5승', icon:'⚡' },
+        { id:'speedster', name:'스피드스터', desc:'평균 30초 미만', icon:'🚀' },
+        { id:'all_rounder', name:'올라운더', desc:'모든 언어 1승', icon:'🌟' },
+    ];
+    const loadMyTitle = () => { try { const d = JSON.parse(localStorage.getItem(TITLES_KEY)); if (!d?.equipped) return null; return TITLE_DEFS.find(t => t.id === d.equipped) || null; } catch(e) { return null; } };
 
     function DuelApp() {
         const params = new URLSearchParams(window.location.search);
+        const freshStart = params.get('fresh') === '1';
         const roomId = params.get('roomId') || '';
         const roomMode = params.get('mode') || '1/1';
         const maxPlayersParam = params.get('maxPlayers') || '2';
@@ -692,6 +495,9 @@
         const langLabel = langKey === 'PYTHON' ? 'python' : langKey === 'CPP' || langKey === 'C++' ? 'cpp' : 'java';
         const templateCode = defaultTemplate[langKey] || defaultTemplate['JAVA'];
         const CODE_HISTORY_KEY = 'codeHistory_rocky_user';
+        const diffParam = params.get('diff') || params.get('difficulty') || '보통';
+        const difficultyMap = { '쉬움': 'easy', '보통': 'medium', '어려움': 'hard', 'EASY': 'easy', 'MEDIUM': 'medium', 'HARD': 'hard' };
+        const difficulty = difficultyMap[diffParam] || 'medium';
 
         const [problems, setProblems] = useState([]);
         const [currentIndex, setCurrentIndex] = useState(0);
@@ -721,6 +527,7 @@
         const advanceQueuedRef = useRef(false);
         const saveModalTimerRef = useRef(null);
         const clearFlashTimerRef = useRef(null);
+        const mistakeOnCurrentRef = useRef(false);
         const [isProblemSwitchPromptOpen, setIsProblemSwitchPromptOpen] = useState(false);
         const [pendingProblemIndex, setPendingProblemIndex] = useState(null);
         const [isEdited, setIsEdited] = useState(false);
@@ -732,12 +539,28 @@
         const lastTimedPersistRemainingRef = useRef(-1);
         const [submittedProblemIndices, setSubmittedProblemIndices] = useState([]);
         const [localSolvedProblems, setLocalSolvedProblems] = useState([]);
+        const [blankAnswers, setBlankAnswers] = useState([]);
+        const [checkResults, setCheckResults] = useState({});
+        const [comboCount, setComboCount] = useState(0);
+        const [equippedTitle, setEquippedTitle] = useState(null);
+        useEffect(() => { setEquippedTitle(loadMyTitle()); const onStorage = () => setEquippedTitle(loadMyTitle()); window.addEventListener('storage', onStorage); return () => window.removeEventListener('storage', onStorage); }, []);
+        const [ingameScore, setIngameScore] = useState(0);
+        const [solveTimes, setSolveTimes] = useState({});
+        const [myRatingScore, setMyRatingScore] = useState(() => {
+            try { return parseInt(localStorage.getItem('rocky_rating_score') || '1000', 10) || 1000; } catch { return 1000; }
+        });
+        const [problemSolved, setProblemSolved] = useState(false);
+        const [problemStartTime, setProblemStartTime] = useState(Date.now());
+        const [correctBlanks, setCorrectBlanks] = useState({});
+        const [selectedOption, setSelectedOption] = useState(null);
+        const [wrongChoice, setWrongChoice] = useState(null);
+        const [showAdvanceBtn, setShowAdvanceBtn] = useState(false);
 
         const [itemInventory, setItemInventory] = useState(() => {
             try {
                 const stored = localStorage.getItem('rocky_items');
-                return stored ? { line: 2, symbol: 2, buildLimit: 2, paint: 2, ...JSON.parse(stored) } : { line: 2, symbol: 2, buildLimit: 2, paint: 2 };
-            } catch { return { line: 2, symbol: 2, buildLimit: 2, paint: 2 }; }
+                return stored ? { ...JSON.parse(stored), paint: 40, revealLength: 40, revealPrev: 40, lightning: 40, timeReduce: 40, scribble: 40, blankBreak: 40 } : { paint: 40, revealLength: 40, revealPrev: 40, lightning: 40, timeReduce: 40, scribble: 40, blankBreak: 40 };
+            } catch { return { paint: 40, revealLength: 40, revealPrev: 40, lightning: 40, timeReduce: 40, scribble: 40, blankBreak: 40 }; }
         });
         const itemInventoryInitialized = useRef(false);
         const [attackState, setAttackState] = useState({
@@ -749,14 +572,12 @@
             selectedLine: null
         });
         const [opponentEffects, setOpponentEffects] = useState({});
-        const [buildLimits, setBuildLimits] = useState({});
+        const [revealHint, setRevealHint] = useState(null);
+        const [breakingBlanks, setBreakingBlanks] = useState({});
+        const [itemCastState, setItemCastState] = useState(null);
+        const [panelHit, setPanelHit] = useState({});
         const [showItemModal, setShowItemModal] = useState(false);
-        const [showSubItemModal, setShowSubItemModal] = useState(false);
-        const [subItemType, setSubItemType] = useState(null);
-        const [selectedSymbol, setSelectedSymbol] = useState('');
-        const [symbolAction, setSymbolAction] = useState('add');
         const revealTimerRef = useRef(null);
-        const paintCanvasRefs = useRef({});
 
         const battleMode = roomMode || '1/1';
         const demoRoundSeconds = timeMin * 60;
@@ -771,14 +592,16 @@
         const currentProblemNumber = hasProblems ? currentIndex + 1 : 0;
         const problemProgressText = hasProblems ? `${currentProblemNumber}/${totalProblems}` : '0/1';
         const progressPercent = hasProblems ? (currentProblemNumber / totalProblems) * 100 : 0;
-        const opponentSubmittedProblemIndices = hasProblems ? Array.from(new Set([0, Math.min(2, totalProblems - 1)])).filter((index) => index >= 0 && index < totalProblems) : [];
+        const opponentSubmittedProblemIndices = [];
 
         useEffect(() => {
             const fallback = {
-                title: params.get('problem') || 'TWO SUM',
-                description: params.get('problemDesc') || '',
-                input: params.get('problemInput') || '',
-                output: params.get('problemOutput') || ''
+                id: 'FB_FALLBACK', type: 'fill_blank', difficulty: 'easy',
+                title: params.get('problem') || '기본 출력',
+                question: 'System.out._____("Hello, World!");',
+                answer: { JAVA: ['println'], PYTHON: ['print'], CPP: ['cout <<'] },
+                options: null, correctIndex: null,
+                explanation: '각 언어의 표준 출력 함수/명령입니다.'
             };
 
             try {
@@ -787,7 +610,7 @@
                 const baseProblems = Array.isArray(parsed) && parsed.length > 0 ? parsed : [fallback];
                 const baseAnswers = Array(baseProblems.length).fill(templateCode);
 
-                if (restoreBattleSession(baseProblems, baseAnswers)) {
+                if (!freshStart && restoreBattleSession(baseProblems, baseAnswers)) {
                     return;
                 }
 
@@ -817,6 +640,21 @@
         }, []);
 
         useEffect(() => {
+            if (problems.length > 0) {
+                setBlankAnswers(Array(problems.length).fill(null).map(() => []));
+            }
+        }, [problems]);
+
+        useEffect(() => {
+            if (problems.length === 0) return;
+            const nextAnswers = problems.map((p, i) => {
+                const partial = p.question || '';
+                return assembleCode(partial, blankAnswers[i] || []);
+            });
+            setAnswers(nextAnswers);
+        }, [blankAnswers, problems, difficulty]);
+
+        useEffect(() => {
             if (problems.length === 0) return;
             const roster = createDemoBattleRoster({
                 sessionId: roomId ? `battle-${roomId}` : 'battle-solo',
@@ -824,7 +662,8 @@
                 maxPlayers: maxPlayersParam,
                 langKey,
                 problems,
-                roundSeconds: demoRoundSeconds
+                roundSeconds: demoRoundSeconds,
+                difficulty
             });
             setBattleBots(roster);
             setBattleRoundState(buildDemoRoundPlan({
@@ -834,7 +673,8 @@
                 roundSeconds: demoRoundSeconds,
                 roster,
                 langKey,
-                roomMode: battleMode
+                roomMode: battleMode,
+                difficulty
             }));
         }, [problems.length, roomId, battleMode, maxPlayersParam, langKey]);
 
@@ -853,7 +693,8 @@
                 roundSeconds: demoRoundSeconds,
                 roster: battleBots,
                 langKey,
-                roomMode: battleMode
+                roomMode: battleMode,
+                difficulty
             }));
         }, [currentIndex]);
 
@@ -879,37 +720,357 @@
             const solvedNow = remaining <= schedule;
             const botSolvedList = Array.isArray(botSolves[bot.id]) ? botSolves[bot.id] : [];
             const solvedProblems = Array.from(new Set([...botSolvedList, ...(solvedNow ? [currentIndex] : [])])).sort((a, b) => a - b);
+            const botCurrentProblem = Math.min(solvedProblems.length, problems.length - 1);
             return {
                 ...bot,
                 status: solvedNow ? 'solved' : demoSpectating ? 'observing' : 'thinking',
                 solvedProblems,
+                currentProblem: botCurrentProblem,
                 currentProblemSolved: solvedNow || solvedProblems.includes(currentIndex),
-                currentCode: bot.codeByProblem?.[currentIndex] || '',
-                currentCodePreview: revealDemoCode(bot.codeByProblem?.[currentIndex] || '', demoSpectating || currentProblemLocked ? selectedDemoBotProgress : selectedDemoBotProgress * 0.55),
+                currentCode: bot.codeByProblem?.[botCurrentProblem] || '',
+                currentBlankAnswers: bot.blankAnswersByProblem?.[botCurrentProblem] || [],
+                currentCodePreview: revealDemoCode(bot.codeByProblem?.[botCurrentProblem] || '', demoSpectating || currentProblemLocked ? selectedDemoBotProgress : selectedDemoBotProgress * 0.55),
                 currentSchedule: schedule
             };
         });
 
         const roomUsers = [
-            { id: 'me', name: 'rocky_user (나)', avatar: '😎', problem: currentProblemNumber, solvedCount: localSolvedProblems.length, solvedProblems: localSolvedProblems },
-            ...currentBotViews.map((bot) => ({
-                id: bot.id,
-                name: bot.name,
-                avatar: bot.avatar,
-                problem: currentProblemNumber,
-                solvedCount: bot.solvedProblems.length,
-                solvedProblems: bot.solvedProblems,
-                status: bot.status
-            }))
+            { id: 'me', name: 'rocky_user', avatar: '😎', problem: currentProblemNumber, solvedCount: localSolvedProblems.length, solvedProblems: localSolvedProblems, ingameScore: (() => { const n = localSolvedProblems.length; return n > 0 ? n * 1000 + 50 * n * (n - 1) : ingameScore; })(), totalSolveTime: Object.values(solveTimes).reduce((s, t) => s + t, 0) },
+            ...currentBotViews.map((bot) => {
+                const botSolved = bot.solvedProblems || [];
+                const n = botSolved.length;
+                const botScore = n > 0 ? n * 1000 + 50 * n * (n - 1) : 0;
+                const botTotalSolveTime = botSolved.reduce((sum, pi) => sum + Math.max(0, demoRoundSeconds - (bot.solveScheduleByProblem?.[pi] ?? 0)), 0);
+                return {
+                    id: bot.id,
+                    name: bot.name,
+                    avatar: bot.avatar,
+                    problem: currentProblemNumber,
+                    solvedCount: botSolved.length,
+                    solvedProblems: botSolved,
+                    status: bot.status,
+                    ingameScore: botScore,
+                    totalSolveTime: botTotalSolveTime
+                };
+            })
         ];
+
+        const rankedUsers = [...roomUsers].sort((a, b) => {
+            if ((b.ingameScore || 0) !== (a.ingameScore || 0)) return (b.ingameScore || 0) - (a.ingameScore || 0);
+            return (a.totalSolveTime || 0) - (b.totalSolveTime || 0);
+        });
+        const userRankMap = {};
+        rankedUsers.forEach((u, i) => { userRankMap[u.id] = i + 1; });
+        const myRank = userRankMap['me'] || '?';
+
+        const renderMiniStatus = (bot) => {
+            const solvedCount = Math.min(Array.isArray(bot.solvedProblems) ? bot.solvedProblems.length : 0, totalProblems);
+            const n = solvedCount;
+            const botScore = n > 0 ? n * 1000 + 50 * n * (n - 1) : 0;
+            return (
+                <div className="mini-status-row">
+                    <div className="mini-status-top">
+                        <span style={{color:'var(--px-success)'}}>{botScore.toLocaleString()} PTS</span>
+                        <span>{solvedCount}/{totalProblems}</span>
+                        <span>{Math.round((solvedCount / Math.max(1, totalProblems)) * 100)}%</span>
+                    </div>
+                    <div className="mini-status-checks">
+                        {Array.from({ length: totalProblems }).map((_, idx) => {
+                            const checked = Array.isArray(bot.solvedProblems) && bot.solvedProblems.includes(idx);
+                            return (
+                                <span key={`${bot.id}-mini-${idx}`} className={`mini-problem-check ${checked ? 'filled' : ''}`} title={`${idx + 1}번 문제`}>
+                                    {checked ? '✓' : ''}
+                                </span>
+                            );
+                        })}
+                    </div>
+                    <div className="mini-status-gauge">
+                        <div className="mini-status-gauge-fill" style={{width: `${(solvedCount / Math.max(1, totalProblems)) * 100}%`}}></div>
+                    </div>
+                </div>
+            );
+        };
+
+        const paintCanvasesRef = useRef({});
+
+        const clearPaintCanvas = (botId) => {
+            const entry = paintCanvasesRef.current[botId];
+            if (entry) {
+                cancelAnimationFrame(entry.rafId);
+                const c = entry.canvas;
+                if (c) { c.style.transition = 'opacity 0.4s'; c.style.opacity = '0'; setTimeout(function() { try { c.remove(); } catch(e) {} }, 400); }
+                delete paintCanvasesRef.current[botId];
+            }
+        };
+
+        useEffect(function() {
+            var now = Date.now();
+            Object.entries(opponentEffects).forEach(function(kv) {
+                var botId = kv[0], effs = kv[1];
+                var pe = effs[currentIndex] && effs[currentIndex].panelEffect;
+                if (!pe || pe.type !== 'paint' || now >= pe.expiresAt) {
+                    clearPaintCanvas(botId);
+                }
+            });
+        }, [opponentEffects, currentIndex]);
+
+        function startPaintCanvas(containerEl, botId) {
+            if (!containerEl || !botId) return;
+            clearPaintCanvas(botId);
+
+            const dpr = window.devicePixelRatio || 1;
+            const W = containerEl.clientWidth;
+            const H = containerEl.clientHeight;
+            const canvas = document.createElement('canvas');
+            canvas.width = W * dpr;
+            canvas.height = H * dpr;
+            canvas.style.cssText = `position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:14;border-radius:6px`;
+            containerEl.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            const colors = ['#EE5A24','#FF6B6B','#FFE66D','#4ECDC4','#A78BFA','#F472B6','#38BDF8','#FB923C','#10AC84','#FF9F43','#E74C3C'];
+            const startTime = performance.now();
+
+            // Impact center - paint can hits upper-left area of the "wall"
+            const ix = W * (0.20 + Math.random() * 0.35);
+            const iy = H * (0.08 + Math.random() * 0.18);
+
+            // Large splatter blobs - the main paint splashes
+            const splats = [];
+            for (let i = 0; i < 35; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 40 + Math.random() * 180;
+                const sx = ix + Math.cos(angle) * dist * (0.6 + Math.random() * 0.4);
+                const sy = iy + Math.sin(angle) * dist * (0.5 + Math.random() * 0.5);
+                splats.push({
+                    x: Math.max(5, Math.min(W - 5, sx)),
+                    y: Math.max(2, Math.min(H - 2, sy)),
+                    rx: 15 + Math.random() * 45,
+                    ry: 8 + Math.random() * 28,
+                    rot: Math.random() * Math.PI * 2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 0.55 + Math.random() * 0.35,
+                    delay: Math.random() * 0.4
+                });
+            }
+
+            // Splatter rays - lines shooting from impact
+            const rays = [];
+            for (let i = 0; i < 18; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const len = 80 + Math.random() * 200;
+                rays.push({
+                    x1: ix, y1: iy,
+                    x2: ix + Math.cos(angle) * len,
+                    y2: iy + Math.sin(angle) * len * (0.4 + Math.random() * 0.6),
+                    width: 2 + Math.random() * 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 0.4 + Math.random() * 0.4,
+                    delay: Math.random() * 0.2
+                });
+            }
+
+            // Flying particles - small droplets from impact
+            const particles = [];
+            for (let i = 0; i < 60; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 80 + Math.random() * 500;
+                particles.push({
+                    x: ix, y: iy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed * (0.3 + Math.random() * 0.7) - 40,
+                    r: 2 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    settled: false, stime: 0, sr: 0,
+                    delay: Math.random() * 0.15
+                });
+            }
+
+            // Drips running down from impact and splats
+            const drips = [];
+            for (let i = 0; i < 12; i++) {
+                const ref = i < 4 ? { x: ix, y: iy + 8 } : splats[Math.floor(Math.random() * splats.length)];
+                drips.push({
+                    x: ref.x + (Math.random() - 0.5) * 30,
+                    y: ref.y + 2,
+                    len: 0, maxLen: H * (0.08 + Math.random() * 0.25),
+                    w: 3 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: 15 + Math.random() * 40,
+                    started: false, startDelay: 0.4 + Math.random() * 1.5
+                });
+            }
+
+            // Bottom paint pool
+            const poolColor = colors[Math.floor(Math.random() * colors.length)];
+            let poolHeight = 0;
+
+            let fadeAlpha = 0;
+
+            function tick(ts) {
+                const elapsed = (ts - startTime) / 1000;
+                const dt = Math.min(0.04, 0.016);
+
+                ctx.clearRect(0, 0, W, H);
+
+                // Draw splatter rays (appear early)
+                for (const r of rays) {
+                    if (elapsed < r.delay) continue;
+                    const prog = Math.min(1, (elapsed - r.delay) / 0.3);
+                    ctx.save(); ctx.globalAlpha = r.alpha * prog * (1 - elapsed / 5);
+                    ctx.strokeStyle = r.color; ctx.lineWidth = r.width; ctx.lineCap = 'round';
+                    ctx.beginPath(); ctx.moveTo(r.x1, r.y1);
+                    ctx.lineTo(r.x1 + (r.x2 - r.x1) * prog, r.y1 + (r.y2 - r.y1) * prog);
+                    ctx.stroke(); ctx.restore();
+                }
+
+                // Draw splats (appear after delay)
+                for (const s of splats) {
+                    if (elapsed < s.delay) continue;
+                    const scale = Math.min(1, (elapsed - s.delay) / 0.35);
+                    ctx.save(); ctx.globalAlpha = s.alpha * (1 - elapsed / 10);
+                    ctx.fillStyle = s.color;
+                    ctx.beginPath(); ctx.ellipse(s.x, s.y, s.rx * scale, s.ry * scale, s.rot, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+
+                // Draw flying particles
+                let moving = false;
+                for (const p of particles) {
+                    if (elapsed < p.delay) continue;
+                    if (!p.settled) {
+                        p.vy += 180 * dt;
+                        p.vx *= 0.92;
+                        p.vy *= 0.92;
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        if (p.x < p.r) { p.x = p.r; p.vx *= -0.3; }
+                        if (p.x > W - p.r) { p.x = W - p.r; p.vx *= -0.3; }
+                        if (p.y < p.r) { p.y = p.r; p.vy *= -0.3; }
+                        if (p.y > H - p.r) { p.y = H - p.r; p.vy *= -0.4; p.vx *= 0.15; }
+                        if (Math.abs(p.vx) + Math.abs(p.vy) < 25 && p.y > 4) {
+                            p.settled = true; p.stime = elapsed; p.sr = p.r * 2.5;
+                        }
+                    }
+                    if (p.settled) {
+                        const age = Math.max(0, elapsed - p.stime);
+                        const a = Math.max(0.2, 0.7 - age * 0.06);
+                        ctx.save(); ctx.globalAlpha = a;
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath(); ctx.ellipse(p.x, p.y, p.sr * (1 + age * 0.2), p.sr * 0.5 * (1 + age * 0.2), 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.restore();
+                    } else {
+                        moving = true;
+                        ctx.save(); ctx.globalAlpha = 0.7;
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                // Draw drips
+                for (const d of drips) {
+                    if (elapsed < d.startDelay) continue;
+                    d.started = true;
+                    if (d.len < d.maxLen) d.len += d.speed * dt;
+                    ctx.save(); ctx.globalAlpha = 0.5;
+                    ctx.strokeStyle = d.color; ctx.lineWidth = d.w; ctx.lineCap = 'round';
+                    ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x, d.y + d.len); ctx.stroke();
+                    ctx.fillStyle = d.color;
+                    ctx.beginPath(); ctx.arc(d.x, d.y + d.len, d.w * 1.3, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+
+                // Bottom pool accumulating
+                if (elapsed > 1.5) {
+                    poolHeight = Math.min(H * 0.08, poolHeight + 1.5 * dt);
+                    if (poolHeight > 1) {
+                        ctx.save(); ctx.globalAlpha = 0.35;
+                        ctx.fillStyle = poolColor;
+                        ctx.fillRect(0, H - poolHeight, W, poolHeight);
+                        ctx.restore();
+                    }
+                }
+
+                // Impact burst circle
+                if (elapsed < 0.6) {
+                    const burstR = 15 + elapsed * 300;
+                    const burstAlpha = Math.max(0, 0.5 - elapsed * 0.85);
+                    ctx.save(); ctx.globalAlpha = burstAlpha;
+                    const grad = ctx.createRadialGradient(ix, iy, 0, ix, iy, burstR);
+                    grad.addColorStop(0, 'rgba(255,255,255,0.4)'); grad.addColorStop(0.3, 'rgba(255,200,100,0.3)'); grad.addColorStop(1, 'rgba(255,100,50,0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath(); ctx.arc(ix, iy, burstR, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+
+                // Fade out near 7s
+                if (elapsed > 6.0) {
+                    fadeAlpha = Math.min(1, (elapsed - 6.0) / 1.0);
+                    ctx.save(); ctx.globalAlpha = fadeAlpha * 0.12;
+                    ctx.fillStyle = '#1a1e21'; ctx.fillRect(0, 0, W, H); ctx.restore();
+                }
+
+                if (elapsed >= 7.5) {
+                    canvas.remove();
+                    delete paintCanvasesRef.current[botId];
+                    return;
+                }
+
+                const rid = requestAnimationFrame(tick);
+                paintCanvasesRef.current[botId] = { canvas, rafId: rid };
+            }
+
+            const rid = requestAnimationFrame(tick);
+            paintCanvasesRef.current[botId] = { canvas, rafId: rid };
+        }
+
+        const scribbleRefs = useRef({});
+
+        function startScribbleCanvas(containerEl, botId) {
+            if (!containerEl || !botId) return;
+            const existing = scribbleRefs.current[botId];
+            if (existing) existing.canvas.remove();
+            const canvas = document.createElement('canvas');
+            canvas.width = containerEl.clientWidth;
+            canvas.height = containerEl.clientHeight;
+            canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;z-index:15';
+            containerEl.appendChild(canvas);
+            const ctx = canvas.getContext('2d');
+            let drawing = false;
+            let erasing = false;
+            canvas.addEventListener('mousedown', (e) => {
+                if (e.button === 2) { erasing = true; } else { drawing = true; }
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left, y = e.clientY - rect.top;
+                ctx.beginPath(); ctx.moveTo(x, y);
+                ctx.strokeStyle = erasing ? '#1a1e21' : ['#FF6B6B','#4ECDC4','#FFE66D','#A78BFA','#F472B6'][Math.floor(Math.random()*5)];
+                ctx.lineWidth = erasing ? 14 : 3;
+                ctx.lineCap = 'round';
+            });
+            canvas.addEventListener('mousemove', (e) => {
+                if (!drawing && !erasing) return;
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left, y = e.clientY - rect.top;
+                ctx.lineTo(x, y); ctx.stroke();
+            });
+            canvas.addEventListener('mouseup', () => { drawing = false; erasing = false; ctx.closePath(); });
+            canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+            scribbleRefs.current[botId] = { canvas };
+        }
 
         const persistBattleSubmission = (nextAnswers = answers, nextProblemIndex = currentIndex) => {
             const currentCode = nextAnswers[nextProblemIndex] || nextAnswers[0] || '';
             const currentProblemSnapshot = problems.map((problem, index) => ({
                 title: problem?.title || '',
-                description: problem?.description || '',
-                input: problem?.input || '',
-                output: problem?.output || '',
+                question: problem?.question || '',
+                explanation: problem?.explanation || '',
+                answer: problem?.answer || {},
+                options: problem?.options || null,
+                type: problem?.type || '',
+                correctIndex: problem?.correctIndex ?? null,
                 code: nextAnswers[index] || ''
             }));
 
@@ -924,15 +1085,20 @@
                 code: currentCode,
                 mode: battleMode,
                 maxPlayers: maxPlayersParam,
-                currentIndex: nextProblemIndex
+                currentIndex: nextProblemIndex,
+                ingameScore,
+                solveTimes,
+                myRatingScore
             }));
             localStorage.setItem('myBattleCode', currentCode);
             localStorage.setItem('battleProblemTitle', problems[nextProblemIndex]?.title || problems[0]?.title || '');
             localStorage.setItem('battleProblemData', JSON.stringify({
                 title: problems[nextProblemIndex]?.title || problems[0]?.title || '',
-                description: problems[nextProblemIndex]?.description || problems[0]?.description || '',
-                input: problems[nextProblemIndex]?.input || problems[0]?.input || '',
-                output: problems[nextProblemIndex]?.output || problems[0]?.output || ''
+                question: problems[nextProblemIndex]?.question || problems[0]?.question || '',
+                explanation: problems[nextProblemIndex]?.explanation || problems[0]?.explanation || '',
+                answer: problems[nextProblemIndex]?.answer || problems[0]?.answer || {},
+                options: problems[nextProblemIndex]?.options || problems[0]?.options || null,
+                type: problems[nextProblemIndex]?.type || problems[0]?.type || ''
             }));
             localStorage.setItem('opponentBattleCode', selectedDemoBotCode);
             localStorage.setItem('battleDemoState_' + sessionId, JSON.stringify({
@@ -948,6 +1114,9 @@
                 demoSpectating,
                 spectatorLocked,
                 battleBots,
+                ingameScore,
+                solveTimes,
+                myRatingScore,
                 updatedAt: new Date().toISOString()
             }));
         };
@@ -990,6 +1159,7 @@
             setShowSaveModal(false);
             setLocalSolvedProblems((prev) => Array.from(new Set([...prev, currentIndex])).sort((a, b) => a - b));
             markProblemSubmitted(currentIndex);
+            setChatExpanded(false);
             setDemoSpectating(true);
             setSpectatorLocked(true);
             setSaveStatus('saved');
@@ -1066,170 +1236,164 @@
 
         const handleOpenItemModal = () => {
             if (!expandedOpponentId) return;
-            const target = currentBotViews.find(b => b.id === expandedOpponentId);
-            if (target && target.currentProblemSolved) return;
+            if (currentProblem.type === 'multiple_choice') return;
             setShowItemModal(true);
+        };
+
+        const handleUseSelfItem = (type) => {
+            if (itemInventory[type] <= 0) return;
+            if (currentProblem.type === 'multiple_choice') return;
+            if (currentProblem.type === 'short_answer' && type === 'blankBreak') return;
+            const problem = currentProblem;
+            const correct = problem.answer?.[langKey] || [];
+            if (type === 'revealLength') {
+                const idx = Math.floor(Math.random() * correct.length);
+                setRevealHint(correct[idx] ? `[${correct[idx].length}자]` : '(정보 없음)');
+            } else if (type === 'revealPrev') {
+                const idx = Math.floor(Math.random() * correct.length);
+                setRevealHint(correct[idx] ? `[앞글자: ${correct[idx][0] || '?'}]` : '(정보 없음)');
+            } else if (type === 'blankBreak') {
+                const partial = problem.question || '';
+                if (problem.type === 'multiple_choice') return;
+                if (problem.type === 'short_answer') {
+                    setBreakingBlanks(prev => ({ ...prev, [`${currentIndex}_0`]: true }));
+                    setTimeout(() => {
+                        setBlankAnswers((prev) => {
+                            const next = prev.map(a => [...(Array.isArray(a) ? a : [])]);
+                            if (!next[currentIndex]) next[currentIndex] = [];
+                            next[currentIndex][0] = correct[0] || '';
+                            return next;
+                        });
+                        setCorrectBlanks((prev) => ({ ...prev, [currentIndex]: { ...(prev[currentIndex] || {}), [0]: true } }));
+                        setBreakingBlanks(prev => { const n = {...prev}; delete n[`${currentIndex}_0`]; return n; });
+                    }, 600);
+                    setItemInventory((prev) => ({ ...prev, blankBreak: prev.blankBreak - 1 }));
+                    return;
+                }
+                const blankCount = (partial.match(/_____/g) || []).length;
+                if (blankCount > 0) {
+                    const solved = correctBlanks[currentIndex] || {};
+                    const unsolved = [];
+                    for (let i = 0; i < blankCount; i++) { if (!solved[i]) unsolved.push(i); }
+                    if (unsolved.length === 0) return;
+                    const blankIdx = unsolved[Math.floor(Math.random() * unsolved.length)];
+                    setBreakingBlanks(prev => ({ ...prev, [`${currentIndex}_${blankIdx}`]: true }));
+                    setTimeout(() => {
+                        setBlankAnswers((prev) => {
+                            const next = prev.map(a => [...(Array.isArray(a) ? a : [])]);
+                            if (!next[currentIndex]) next[currentIndex] = [];
+                            next[currentIndex][blankIdx] = correct[blankIdx] || '';
+                            return next;
+                        });
+                        setCorrectBlanks((prev) => ({ ...prev, [currentIndex]: { ...(prev[currentIndex] || {}), [blankIdx]: true } }));
+                        setBreakingBlanks(prev => { const n = {...prev}; delete n[`${currentIndex}_${blankIdx}`]; return n; });
+                    }, 600);
+                    setItemInventory((prev) => ({ ...prev, blankBreak: prev.blankBreak - 1 }));
+                    return;
+                }
+            }
+            setItemInventory((prev) => ({ ...prev, [type]: prev[type] - 1 }));
+        };
+
+        const getBlanksForLine = (partialCode, lineIndex) => {
+            if (!partialCode) return [];
+            const lines = partialCode.split('\n');
+            let globalIdx = 0;
+            for (let i = 0; i < lines.length; i++) {
+                const count = countBlanks(lines[i]);
+                if (i === lineIndex) {
+                    return Array.from({ length: count }, (_, j) => globalIdx + j);
+                }
+                globalIdx += count;
+            }
+            return [];
         };
 
         const handleSelectItemType = (type) => {
             if (itemInventory[type] <= 0) return;
+            if (currentProblem.type === 'multiple_choice') return;
+            if (currentProblem.type === 'short_answer' && type === 'blankBreak') return;
+            const botId = expandedOpponentId;
+            setShowItemModal(false);
+            SFX.play(type);
+            setItemCastState({ type, ts: Date.now() });
+            setTimeout(() => setItemCastState(null), 1500);
+            if (type === 'paint' || type === 'lightning' || type === 'scribble') {
+                setPanelHit(p => ({ ...p, [botId]: true }));
+                setTimeout(() => setPanelHit(p => { const n = { ...p }; delete n[botId]; return n; }), 600);
+            }
+
             if (type === 'paint') {
-                applyPaint(expandedOpponentId);
-                return;
-            }
-            setAttackState({
-                active: true,
-                phase: type === 'buildLimit' ? 'apply' : 'target-line',
-                targetBotId: expandedOpponentId,
-                itemType: type,
-                revealTimer: 10,
-                selectedLine: null
-            });
-            setShowItemModal(false);
-            if (type === 'buildLimit') {
-                applyBuildLimit(expandedOpponentId);
-            } else {
-                startRevealTimer();
-            }
-        };
-
-        const randomPaintColor = () => {
-            const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#A78BFA', '#F472B6', '#38BDF8', '#FB923C'];
-            return colors[Math.floor(Math.random() * colors.length)];
-        };
-
-        const applyPaint = (botId) => {
-            const colors = Array.from({ length: 7 }, () => randomPaintColor());
-            const seed = Date.now() + Math.floor(Math.random() * 100000);
-            setOpponentEffects((prev) => ({
-                ...prev,
-                [botId]: {
-                    ...(prev[botId] || {}),
-                    [currentIndex]: {
-                        ...(prev[botId]?.[currentIndex] || {}),
-                        panelEffect: { type: 'paint', expiresAt: Date.now() + 10000, colors, seed }
-                    }
-                }
-            }));
-            setItemInventory((prev) => ({ ...prev, paint: prev.paint - 1 }));
-            setAttackState({
-                active: true,
-                phase: 'applied',
-                targetBotId: botId,
-                itemType: 'paint',
-                revealTimer: 10,
-                selectedLine: null
-            });
-            setShowItemModal(false);
-            startRevealTimer();
-        };
-
-
-
-        const startRevealTimer = () => {
-            if (revealTimerRef.current) clearInterval(revealTimerRef.current);
-            revealTimerRef.current = setInterval(() => {
-                setAttackState((prev) => {
-                    if (prev.revealTimer <= 1) {
-                        clearInterval(revealTimerRef.current);
-                        revealTimerRef.current = null;
-                        return { ...prev, active: false, phase: null, revealTimer: 0 };
-                    }
-                    return { ...prev, revealTimer: prev.revealTimer - 1 };
-                });
-            }, 1000);
-        };
-
-        const applyBuildLimit = (botId) => {
-            setBuildLimits((prev) => ({
-                ...prev,
-                [botId]: { ...(prev[botId] || {}), [currentIndex]: 5 }
-            }));
-            setItemInventory((prev) => ({ ...prev, buildLimit: prev.buildLimit - 1 }));
-            setAttackState({ active: false, phase: null, targetBotId: null, itemType: null, revealTimer: 0, selectedLine: null });
-        };
-
-        const handleLineClick = (lineIndex) => {
-            if (!attackState.active || attackState.phase !== 'target-line') return;
-            if (attackState.itemType === 'line') {
-                applyLineGrenade(attackState.targetBotId, lineIndex);
-                return;
-            }
-            setAttackState((prev) => ({ ...prev, selectedLine: lineIndex, phase: 'choose-sub-item' }));
-            setShowSubItemModal(true);
-        };
-
-        const applyLineGrenade = (targetBotId, selectedLine) => {
-            if (!targetBotId || selectedLine === null) return;
-            const bot = battleBots.find((b) => b.id === targetBotId);
-            if (!bot) return;
-            const code = bot.codeByProblem?.[currentIndex] || '';
-            const lines = code.split('\n');
-            setOpponentEffects((prev) => ({
-                ...prev,
-                [targetBotId]: {
-                    ...(prev[targetBotId] || {}),
-                    [currentIndex]: {
-                        ...(prev[targetBotId]?.[currentIndex] || {}),
-                        codeMods: {
-                            ...(prev[targetBotId]?.[currentIndex]?.codeMods || {}),
-                            [selectedLine]: ''
-                        },
-                        lineEffects: {
-                            ...(prev[targetBotId]?.[currentIndex]?.lineEffects || {}),
-                            [selectedLine]: { type: 'grenade', expiresAt: Date.now() + 10000 }
-                        }
-                    }
-                }
-            }));
-            setItemInventory((prev) => ({ ...prev, line: prev.line - 1 }));
-            setAttackState((prev) => ({ ...prev, phase: 'applied', selectedLine, revealTimer: 3 }));
-            startRevealTimer();
-        };
-
-        const handleSelectSubItem = (subType) => {
-            const { targetBotId, itemType, selectedLine } = attackState;
-            if (!targetBotId || selectedLine === null) return;
-
-            const bot = battleBots.find((b) => b.id === targetBotId);
-            if (!bot) return;
-
-            const code = bot.codeByProblem?.[currentIndex] || '';
-            const lines = code.split('\n');
-
-            if (itemType === 'symbol') {
-                if (!selectedSymbol) return;
-                const targetLine = lines[selectedLine] || '';
-                let newLine = targetLine;
-                if (symbolAction === 'add') {
-                    newLine = targetLine + selectedSymbol;
-                } else if (symbolAction === 'delete') {
-                    const idx = targetLine.indexOf(selectedSymbol);
-                    if (idx >= 0) {
-                        newLine = targetLine.slice(0, idx) + targetLine.slice(idx + 1);
-                    }
-                }
+                const panelEl = document.querySelector('.opponent-code-panel-mini.expanded .mini-code-lines');
+                startPaintCanvas(panelEl, botId);
                 setOpponentEffects((prev) => ({
-                    ...prev,
-                    [targetBotId]: {
-                        ...(prev[targetBotId] || {}),
-                        [currentIndex]: {
-                            ...(prev[targetBotId]?.[currentIndex] || {}),
-                            codeMods: {
-                                ...(prev[targetBotId]?.[currentIndex]?.codeMods || {}),
-                                [selectedLine]: newLine
-                            }
-                        }
-                    }
+                    ...prev, [botId]: { ...(prev[botId] || {}), [currentIndex]: { ...(prev[botId]?.[currentIndex] || {}), panelEffect: { type: 'paint', expiresAt: Date.now() + 7000 } } }
                 }));
-                setItemInventory((prev) => ({ ...prev, symbol: prev.symbol - 1 }));
+                setItemInventory((prev) => ({ ...prev, paint: prev.paint - 1 }));
+            } else if (type === 'lightning') {
+                setOpponentEffects((prev) => ({ ...prev, [botId]: { ...(prev[botId] || {}), [currentIndex]: { ...(prev[botId]?.[currentIndex] || {}), panelEffect: { type: 'lightning', expiresAt: Date.now() + 7000 } } } }));
+                setItemInventory((prev) => ({ ...prev, lightning: prev.lightning - 1 }));
+            } else if (type === 'timeReduce') {
+                setRemaining((prev) => Math.max(0, prev - 15));
+                setItemInventory((prev) => ({ ...prev, timeReduce: prev.timeReduce - 1 }));
+            } else if (type === 'revealLength') {
+                const correct = currentProblem.answer?.[langKey] || [];
+                const idx = Math.floor(Math.random() * correct.length);
+                setRevealHint(correct[idx] ? `[${correct[idx].length}자]` : '(정보 없음)');
+                setItemInventory((prev) => ({ ...prev, revealLength: prev.revealLength - 1 }));
+            } else if (type === 'revealPrev') {
+                const correct = currentProblem.answer?.[langKey] || [];
+                const idx = Math.floor(Math.random() * correct.length);
+                setRevealHint(correct[idx] ? `[앞글자: ${correct[idx][0] || '?'}]` : '(정보 없음)');
+                setItemInventory((prev) => ({ ...prev, revealPrev: prev.revealPrev - 1 }));
+            } else if (type === 'scribble') {
+                const panelEl = document.querySelector('.opponent-code-panel-mini.expanded .mini-code-lines');
+                startScribbleCanvas(panelEl, botId);
+                setOpponentEffects((prev) => ({ ...prev, [botId]: { ...(prev[botId] || {}), [currentIndex]: { ...(prev[botId]?.[currentIndex] || {}), panelEffect: { type: 'scribble', expiresAt: Date.now() + 7000 } } } }));
+                setItemInventory((prev) => ({ ...prev, scribble: prev.scribble - 1 }));
+            } else if (type === 'blankBreak') {
+                const problem = currentProblem;
+                const correct = problem.answer?.[langKey] || [];
+                if (problem.type === 'multiple_choice') return;
+                if (problem.type === 'short_answer') {
+                    setBreakingBlanks(prev => ({ ...prev, [`${currentIndex}_0`]: true }));
+                    setTimeout(() => {
+                        setBlankAnswers((prev) => {
+                            const next = prev.map(a => [...(Array.isArray(a) ? a : [])]);
+                            if (!next[currentIndex]) next[currentIndex] = [];
+                            next[currentIndex][0] = correct[0] || '';
+                            return next;
+                        });
+                        setCorrectBlanks((prev) => ({ ...prev, [currentIndex]: { ...(prev[currentIndex] || {}), [0]: true } }));
+                        setBreakingBlanks(prev => { const n = {...prev}; delete n[`${currentIndex}_0`]; return n; });
+                    }, 600);
+                    setItemInventory((prev) => ({ ...prev, blankBreak: prev.blankBreak - 1 }));
+                    return;
+                }
+                const partial = problem.question || '';
+                const blankCount = (partial.match(/_____/g) || []).length;
+                if (blankCount > 0) {
+                    const solved = correctBlanks[currentIndex] || {};
+                    const unsolved = [];
+                    for (let i = 0; i < blankCount; i++) { if (!solved[i]) unsolved.push(i); }
+                    if (unsolved.length === 0) return;
+                    const blankIdx = unsolved[Math.floor(Math.random() * unsolved.length)];
+                    setBreakingBlanks(prev => ({ ...prev, [`${currentIndex}_${blankIdx}`]: true }));
+                    setTimeout(() => {
+                        setBlankAnswers((prev) => {
+                            const next = prev.map(a => [...(Array.isArray(a) ? a : [])]);
+                            if (!next[currentIndex]) next[currentIndex] = [];
+                            next[currentIndex][blankIdx] = correct[blankIdx] || '';
+                            return next;
+                        });
+                        setCorrectBlanks((prev) => ({ ...prev, [currentIndex]: { ...(prev[currentIndex] || {}), [blankIdx]: true } }));
+                        setBreakingBlanks(prev => { const n = {...prev}; delete n[`${currentIndex}_${blankIdx}`]; return n; });
+                    }, 600);
+                    setItemInventory((prev) => ({ ...prev, blankBreak: prev.blankBreak - 1 }));
+                    return;
+                }
+                return;
             }
-
-            setShowSubItemModal(false);
-            setAttackState((prev) => ({ ...prev, phase: 'applied', revealTimer: 3 }));
-            startRevealTimer();
-            setSelectedSymbol('');
-            setSymbolAction('add');
         };
 
         const getModifiedCode = (botId, problemIndex, originalCode) => {
@@ -1256,48 +1420,53 @@
         };
 
         useEffect(() => {
-            setExpandedOpponentId(null);
             setAttackState({ active: false, phase: null, targetBotId: null, itemType: null, revealTimer: 0, selectedLine: null });
+            setRevealHint(null);
             if (revealTimerRef.current) {
                 clearInterval(revealTimerRef.current);
                 revealTimerRef.current = null;
             }
-            if (!demoIsVersusMany && battleBots.length === 1) {
-                setExpandedOpponentId(battleBots[0].id);
-            }
         }, [currentIndex]);
 
+        const [elapsedSec, setElapsedSec] = useState(0);
+
         useEffect(() => {
-            const timer = setInterval(() => { setRemaining((prev) => (prev > 0 ? prev - 1 : 0)); }, 1000);
+            const timer = setInterval(() => { setRemaining((prev) => (prev > 0 ? prev - 1 : 0)); setElapsedSec(prev => prev + 1); }, 1000);
             return () => clearInterval(timer);
         }, []);
+
+        useEffect(() => { BGM.start('normal'); return () => BGM.stop(); }, []);
+        useEffect(() => { BGM.setMode(remaining <= 30 && remaining > 0 ? 'urgent' : 'normal'); }, [remaining]);
+        useEffect(() => { if (battleFinished) BGM.stop(); }, [battleFinished]);
 
         useEffect(() => {
             if (battleFinished || problems.length === 0) return;
             if (advanceQueuedRef.current || showAdvanceModal) return;
 
-            const activeBotStates = battleBots.map((bot) => ({
-                ...bot,
-                solved: (bot.solveScheduleByProblem?.[currentIndex] ?? 0) >= remaining
-            }));
-            const allBotsSolved = activeBotStates.length > 0 && activeBotStates.every((bot) => bot.solved);
+            const allBotsSolved = battleBots.length > 0 && battleBots.every((bot) => {
+                const solved = botSolves[bot.id];
+                return Array.isArray(solved) && solved.length >= problems.length;
+            });
             const timeUp = remaining <= 0;
+            const isLastProblem = currentIndex >= problems.length - 1;
             const shouldAdvance = timeUp || (allBotsSolved && currentProblemLocked);
 
             if (!shouldAdvance) return;
 
-            if (currentIndex >= problems.length - 1) {
-                setBattleFinished(true);
-                setShowAdvanceModal(true);
-                setShowGameOver(true);
-                persistBattleSubmission(answers, currentIndex);
+            if (isLastProblem) {
+                // 시간 종료 또는 모든 봇 완료 → 게임 종료
+                if (timeUp || allBotsSolved) {
+                    setBattleFinished(true);
+                    setShowGameOver(true);
+                    persistBattleSubmission(answers, currentIndex);
+                }
                 return;
             }
 
             const reason = timeUp ? 'time' : 'all-clear';
             setAdvanceReason(reason);
             queueAdvanceProblem(reason);
-        }, [remaining, currentIndex, problems.length, battleBots, currentProblemLocked, battleFinished, showAdvanceModal]);
+        }, [remaining, currentIndex, problems.length, battleBots, botSolves, currentProblemLocked, battleFinished, showAdvanceModal]);
 
         useEffect(() => {
             if (demoSpectating || showAdvanceModal || battleFinished) return;
@@ -1322,25 +1491,31 @@
 
         const botSolveRecordedRef = useRef({});
         useEffect(() => {
-            if (battleBots.length === 0) return;
-            let changed = false;
-            const nextSolves = { ...botSolves };
-            battleBots.forEach((bot) => {
-                const schedule = bot.solveScheduleByProblem?.[currentIndex] ?? Infinity;
-                const key = `${bot.id}-${currentIndex}`;
-                if (remaining <= schedule && !botSolveRecordedRef.current[key]) {
-                    botSolveRecordedRef.current[key] = true;
-                    const arr = Array.isArray(nextSolves[bot.id]) ? [...nextSolves[bot.id]] : [];
-                    if (!arr.includes(currentIndex)) {
-                        arr.push(currentIndex);
-                        arr.sort((a, b) => a - b);
-                        nextSolves[bot.id] = arr;
-                        changed = true;
+            if (battleBots.length === 0 || problems.length === 0) return;
+            setBotSolves(prev => {
+                let changed = false;
+                const nextSolves = { ...prev };
+                const elapsed = elapsedSec;
+                battleBots.forEach((bot) => {
+                    for (let pi = 0; pi < problems.length; pi++) {
+                        const scheduleRemaining = bot.solveScheduleByProblem?.[pi] ?? Infinity;
+                        const solveDelay = demoRoundSeconds - scheduleRemaining;
+                        const key = `${bot.id}-${pi}`;
+                        if (elapsed >= solveDelay && !botSolveRecordedRef.current[key]) {
+                            botSolveRecordedRef.current[key] = true;
+                            const arr = Array.isArray(nextSolves[bot.id]) ? [...nextSolves[bot.id]] : [];
+                            if (!arr.includes(pi)) {
+                                arr.push(pi);
+                                arr.sort((a, b) => a - b);
+                                nextSolves[bot.id] = arr;
+                                changed = true;
+                            }
+                        }
                     }
-                }
+                });
+                return changed ? nextSolves : prev;
             });
-            if (changed) setBotSolves(nextSolves);
-        }, [remaining, currentIndex, battleBots.length]);
+        }, [battleBots.length, problems.length, elapsedSec]);
 
         useEffect(() => {
             if (!initialSessionLoadedRef.current || showGameOver) return;
@@ -1554,6 +1729,7 @@
 
         const requestProblemSwitch = (nextIndex) => {
             if (nextIndex === currentIndex) return;
+            setChatExpanded(false);
             const isDirty = answers.join('||') !== sessionSavedSnapshot;
             if (isDirty) {
                 setPendingProblemIndex(nextIndex);
@@ -1566,6 +1742,7 @@
         const confirmProblemSwitch = async () => {
             await persistBattleSession(answers, { commit: true });
             markProblemSubmitted(currentIndex);
+            setChatExpanded(false);
             if (pendingProblemIndex !== null) {
                 setCurrentIndex(pendingProblemIndex);
             }
@@ -1578,10 +1755,159 @@
             setIsProblemSwitchPromptOpen(false);
         };
 
-        const handleSubmit = () => {
-            if (demoSpectating || spectatorLocked) return;
-            lockAndSpectate();
+        const handleBlankEnter = (blankIndex, e) => {
+            if (demoSpectating || spectatorLocked || problemSolved) return;
+            if (e) e.preventDefault();
+            const problem = problems[currentIndex];
+            if (problem.type !== 'fill_blank') return;
+            const blanks = blankAnswers[currentIndex] || [];
+            const correct = problem.answer?.[langKey] || [];
+            const u = String(blanks[blankIndex] || '').trim().toLowerCase();
+            const c = String(correct[blankIndex] || '').trim().toLowerCase();
+            if (u === c) {
+                setCorrectBlanks(prev => {
+                    const cur = { ...(prev[currentIndex] || {}) };
+                    cur[blankIndex] = true;
+                    return { ...prev, [currentIndex]: cur };
+                });
+            }
         };
+
+        const allBlanksCorrect = () => {
+            const problem = problems[currentIndex];
+            if (problem.type !== 'fill_blank') return false;
+            const blanks = blankAnswers[currentIndex] || [];
+            const correct = problem.answer?.[langKey] || [];
+            const saved = correctBlanks[currentIndex] || {};
+            for (let i = 0; i < correct.length; i++) {
+                if (!saved[i]) return false;
+            }
+            return true;
+        };
+
+        const handleSubmit = () => {
+            if (demoSpectating || spectatorLocked || problemSolved) return;
+            const problem = problems[currentIndex];
+            if (problem.type === 'fill_blank') {
+                if (!allBlanksCorrect()) return; // 모든 빈칸 정답이어야 제출 가능
+                const newCombo = comboCount + 1;
+                const earnedScore = 1000 + 100 * (newCombo - 1);
+                const elapsedSec = (Date.now() - problemStartTime) / 1000;
+                setComboCount(newCombo);
+                setIngameScore(prev => prev + earnedScore);
+                setSolveTimes(prev => ({ ...prev, [currentIndex]: elapsedSec }));
+                setProblemSolved(true);
+            } else if (problem.type === 'short_answer') {
+                const u = String(blankAnswers[currentIndex]?.[0] || '').trim().toLowerCase();
+                const c = String(problem.answer?.[langKey]?.[0] || '').trim().toLowerCase();
+                if (u === c) {
+                    const hadMistake = mistakeOnCurrentRef.current;
+                    const newCombo = hadMistake ? 0 : comboCount + 1;
+                    const earnedScore = 1000 + (hadMistake ? 0 : 100 * (newCombo - 1));
+                    const elapsedSec = (Date.now() - problemStartTime) / 1000;
+                    setComboCount(newCombo);
+                    setIngameScore(prev => prev + earnedScore);
+                    setSolveTimes(prev => ({ ...prev, [currentIndex]: elapsedSec }));
+                    setProblemSolved(true);
+                } else {
+                    setComboCount(0);
+                    mistakeOnCurrentRef.current = true;
+                }
+            }
+        };
+
+        const handleAdvance = () => {
+            if (currentIndex >= problems.length - 1) {
+                lockAndSpectate();
+                return;
+            }
+            setCurrentIndex(currentIndex + 1);
+            setRemaining(demoRoundSeconds);
+            setProblemSolved(false);
+            setSelectedOption(null);
+            setWrongChoice(null);
+            setProblemStartTime(Date.now());
+            setCorrectBlanks(prev => ({ ...prev, [currentIndex]: null }));
+            mistakeOnCurrentRef.current = false;
+        };
+
+        const onSubmitChoice = (idx) => {
+            if (problemSolved) return;
+            const problem = problems[currentIndex];
+            if (idx === problem.correctIndex) {
+                const hadMistake = wrongChoice !== null || mistakeOnCurrentRef.current;
+                const newCombo = hadMistake ? 0 : comboCount + 1;
+                const earnedScore = 1000 + (hadMistake ? 0 : 100 * (newCombo - 1));
+                const elapsedSec = (Date.now() - problemStartTime) / 1000;
+                setSelectedOption(idx);
+                setWrongChoice(null);
+                setComboCount(newCombo);
+                setIngameScore(prev => prev + earnedScore);
+                setSolveTimes(prev => ({ ...prev, [currentIndex]: elapsedSec }));
+                setProblemSolved(true);
+            } else {
+                setWrongChoice(idx);
+                setComboCount(0);
+                mistakeOnCurrentRef.current = true;
+            }
+        };
+
+        const updateBlankAnswer = (problemIndex, blankIndex, value) => {
+            if (problemSolved) return;
+            setBlankAnswers(prev => {
+                const next = prev.map(arr => [...arr]);
+                if (!next[problemIndex]) next[problemIndex] = [];
+                next[problemIndex][blankIndex] = value;
+                return next;
+            });
+        };
+
+        function renderPartialCode(code, answers, problemIndex, blankEffects) {
+            const codeStr = typeof code === 'string' ? code : '';
+            if (!codeStr) return null;
+            const parts = codeStr.split('_____');
+            const isBotView = problemIndex === -1;
+            const isLocked = !isBotView && (demoSpectating || spectatorLocked || problemSolved);
+            const safeAnswers = answers || [];
+            const effects = blankEffects || {};
+            const now = Date.now();
+            const corrects = correctBlanks[problemIndex] || {};
+            return (
+                <div style={{whiteSpace: 'pre-wrap'}}>
+                    {parts.map((part, i) => {
+                        const eff = effects[i];
+                        const isGrenade = eff?.type === 'grenade' && now < eff.expiresAt;
+                        const isSymbolEff = eff?.type === 'symbol' && now < eff.expiresAt;
+                        const isCorrectBlank = corrects[i] === true;
+                        return (
+                            <span key={i} style={{whiteSpace: 'pre-wrap'}}>
+                                {part}
+                                {i < parts.length - 1 && isCorrectBlank ? (
+                                    <span style={{color:'var(--px-success)', fontWeight:'bold', fontFamily:'var(--font-pixel)'}}>{safeAnswers[i] || '?'}</span>
+                                ) : i < parts.length - 1 && (
+                                    <input 
+                                        className={`blank-input${breakingBlanks[`${problemIndex}_${i}`] ? ' hammer-breaking' : ''}`} 
+                                        value={isSymbolEff ? eff.modifiedValue : (safeAnswers[i] || '')} 
+                                        onChange={isBotView || isLocked || isGrenade ? undefined : e => updateBlankAnswer(problemIndex, i, e.target.value)}
+                                        onKeyDown={isBotView || isLocked || isGrenade ? undefined : e => { if (e.key === 'Enter') handleBlankEnter(i, e); }}
+                                        readOnly={isBotView || isLocked || isGrenade}
+                                        disabled={isBotView || isLocked || isGrenade}
+                                        style={{
+                                            width: '80px',
+                                            display: 'inline-block',
+                                            backgroundColor: isGrenade ? 'rgba(231,76,60,0.4)' : (isSymbolEff ? 'rgba(247,213,29,0.4)' : ''),
+                                            textDecoration: isGrenade ? 'line-through' : 'none',
+                                            color: isGrenade ? '#e74c3c' : (isSymbolEff ? '#f7d51d' : ''),
+                                            ...(isBotView ? { pointerEvents: 'none' } : {})
+                                        }}
+                                    />
+                                )}
+                            </span>
+                        );
+                    })}
+                </div>
+            );
+        }
 
         const updateCode = (newCode) => {
             if (demoSpectating || spectatorLocked) return;
@@ -1592,23 +1918,6 @@
             const dirty = nextAnswers.join('||') !== sessionSavedSnapshot;
             setIsEdited(dirty);
             setSaveStatus(dirty ? 'unsaved' : 'saved');
-        };
-
-        const handleBuild = async () => {
-            if (demoSpectating || spectatorLocked) return;
-            const codeToRun = answers[currentIndex];
-            if (!codeToRun || !codeToRun.trim()) { setStatus("error"); setOutput("> ERROR: NO CODE TO BUILD"); return; }
-            setStatus("running"); setOutput("> EXECUTING...\n");
-            try {
-                await persistBattleSession(answers).catch(() => {});
-                const response = await fetch('/api/v1/build/run', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ userId: 'rocky_user', language: langLabel, code: codeToRun })
-                });
-                const result = await response.json();
-                if (result.success) { setStatus('success'); setOutput(`> SUCCESS [EXIT 0]\n\n${result.output || ''}`); }
-                else { setStatus('error'); setOutput(`> FAILED [EXIT 1]\n\n${result.error || 'ERROR'}`); }
-            } catch (error) { setStatus('error'); setOutput(`> NETWORK ERROR\n${error.message}`); }
         };
 
         const deleteRoomAndNavigate = (targetUrl) => {
@@ -1681,6 +1990,25 @@
         }, [chatExpanded]);
 
         useEffect(() => {
+            const handleKeyDown = (e) => {
+                if (e.key !== 'Enter') return;
+                const active = document.activeElement;
+                if (active && (
+                    active.tagName === 'INPUT' ||
+                    active.tagName === 'TEXTAREA' ||
+                    active.tagName === 'SELECT' ||
+                    active.tagName === 'BUTTON'
+                )) return;
+                if (!demoSpectating) return;
+                if (chatExpanded) { setChatExpanded(false); return; }
+                e.preventDefault();
+                setChatExpanded(true);
+            };
+            document.addEventListener('keydown', handleKeyDown);
+            return () => document.removeEventListener('keydown', handleKeyDown);
+        }, [chatExpanded, currentIndex, submittedProblemIndices]);
+
+        useEffect(() => {
             const el = chatMessagesRef.current;
             if (!el) return;
             el.scrollTop = el.scrollHeight;
@@ -1689,306 +2017,339 @@
         return (
             <div className="page-container">
                 <div className="battle-layout">
-                    <div className="battle-workspace" style={sidebarCollapsed ? {gridTemplateColumns:'44px minmax(0, 2fr) minmax(0, 1fr)'} : {}}>
-                        <div className={`battle-sidebar ${sidebarCollapsed ? 'collapsed' : ''}`}>
-                            {sidebarCollapsed ? (
-                                <div className="sidebar-tab" onClick={() => setSidebarCollapsed(false)} title="클릭하여 펼치기">
-                                    <span style={{writingMode:'vertical-lr', color:'var(--px-warning)', fontSize:'12px', marginBottom:'6px'}}>◀ OPEN</span>
-                                    <span className="sidebar-tab-clock">{formatTime(remaining)}</span>
+                    <div className="battle-workspace">
+                        <div className="battle-main-column">
+                            <div className={`pixel-card code-card${itemCastState ? ' casting-item' : ''}`} style={{position:'relative'}}>
+                                <div className="pixel-card-header"><div className="code-card-title-group"><span style={{color:'var(--px-primary)'}}>MY CODE</span><span className="code-card-lang-badge">{langLabel}</span></div><div className="code-card-header-gauge"><div className="progress-track"><div className="progress-fill" style={{width: `${progressPercent}%`}}></div></div><span>{problemProgressText}</span></div></div>
+                                <div style={{padding:'4px 12px 3px', fontSize:'17px', display:'flex', gap:'8px', alignItems:'center', background:'rgba(0,0,0,0.15)', borderBottom:'2px solid var(--px-border)', flexWrap:'wrap'}}>
+                                    <span>내 등수: <span style={{color:'var(--px-warning)'}}>#{myRank}</span></span>
+                                    {comboCount > 0 && <span style={{color:'#ff6b35', fontSize:'15px', textShadow:'1px 1px 0 #000'}}>🔥 {comboCount} COMBO</span>}
+                                    <span>점수: <span style={{color:'var(--px-success)'}}>{(ingameScore||0).toLocaleString()} PTS</span></span>
+                                    <span style={{color:'#aaa', marginLeft:'auto'}}>내 아이템:</span>
+                                    {[
+                                        { type:'revealLength', icon:'📏', name:'글자수' },
+                                        { type:'revealPrev', icon:'🔍', name:'앞글자' },
+                                        { type:'blankBreak', icon:'🔨', name:'깨기' }
+                                    ].map(it => (
+                                        <button key={it.type} onClick={() => handleUseSelfItem(it.type)}
+                                            disabled={currentProblem.type === 'multiple_choice' || itemInventory[it.type] <= 0 || (currentProblem.type === 'short_answer' && it.type === 'blankBreak')}
+                                            style={{background:'#1a1e21', border:'2px solid var(--px-border)', color: (currentProblem.type === 'multiple_choice' || itemInventory[it.type] <= 0 || (currentProblem.type === 'short_answer' && it.type === 'blankBreak')) ? '#555' : 'var(--px-success)', fontFamily:'var(--font-pixel)', fontSize:'14px', cursor: (currentProblem.type === 'multiple_choice' || itemInventory[it.type] <= 0 || (currentProblem.type === 'short_answer' && it.type === 'blankBreak')) ? 'not-allowed' : 'pointer', padding:'1px 6px'}}
+                                        >{it.icon} {it.name} ({itemInventory[it.type]})</button>
+                                    ))}
                                 </div>
-                            ) : (
-                                <>
-                                <div className="sidebar-toggle" onClick={() => setSidebarCollapsed(true)} title="접기">◀</div>
-                            <div className="pixel-card battle-summary-card">
-                                <div className="sidebar-summary" style={{padding:'8px 10px'}}>
-                                    <div className="summary-top">
-                                        <div className="summary-copy">
-                                            <div className="summary-kicker">BATTLE MODE</div>
+                                {revealHint && (
+                                    <div style={{padding:'4px 12px', fontSize:'18px', background:'rgba(247,213,29,0.15)', borderBottom:'2px solid var(--px-warning)', color:'var(--px-warning)', textAlign:'center'}}>
+                                        💡 힌트: {revealHint}
+                                    </div>
+                                )}
+                                <div key="problem-summary" className="code-problem-summary" style={{height: problemCollapsed ? 90 : 160}}>
+                                    <div className="code-problem-head">
+                                        <div className="code-problem-copy">
+                                            <div className="code-problem-kicker">PROBLEM</div>
+                                            <div className="code-problem-title">{currentProblem.title || 'Loading...'}</div>
                                         </div>
-                                        <div className="summary-clock">{formatTime(remaining)}</div>
+                                        <button className="panel-toggle-btn" onClick={() => setProblemCollapsed(!problemCollapsed)} title={problemCollapsed ? '문제 펼치기' : '문제 접기'} style={{flexShrink:0}}>{problemCollapsed ? '▼' : '▲'}</button>
                                     </div>
-                                    <div className="summary-meta">
-                                        <span className="summary-pill">LANG {lang}</span>
-                                        <span className="summary-pill">TIME {timeLabel}</span>
+                                    <div className="code-problem-body">
+                                        <div>{currentProblem.explanation || ''}</div>
                                     </div>
                                 </div>
+                                {currentProblem.type === 'fill_blank' && (
+                                <div className="fill-blank-area">
+                                    <div className="fill-blank-code">
+                                        {renderPartialCode(currentProblem.question || '', blankAnswers[currentIndex], currentIndex)}
+                                    </div>
+                                </div>
+                                )}
+                                {currentProblem.type === 'multiple_choice' && (
+                                <div className="fill-blank-area" style={{gap:'6px'}}>
+                                    <div style={{color:'var(--px-text)', fontSize:'17px', padding:'4px 0'}}>{currentProblem.question}</div>
+                                    {(currentProblem.options || []).map((opt, i) => {
+                                        const isCorrect = problemSolved && i === currentProblem.correctIndex;
+                                        const isWrong = !problemSolved && wrongChoice === i;
+                                        const isSelected = selectedOption === i;
+                                        return (
+                                            <button key={i} className="pixel-btn" onClick={() => { if (!problemSolved) { onSubmitChoice(i); } }}
+                                                style={{textAlign:'center', fontSize:'19px', padding:'8px 12px',
+                                                    background: isCorrect ? 'rgba(146,204,65,0.35)' : isWrong ? 'rgba(231,76,60,0.35)' : isSelected ? 'rgba(52,152,219,0.25)' : '#2c3e50',
+                                                    borderColor: isCorrect ? 'var(--px-success)' : isWrong ? 'var(--px-danger)' : isSelected ? '#3498db' : 'var(--px-primary)', color: isCorrect ? '#fff' : isWrong ? '#fff' : '#e0e0e0',
+                                                    opacity: problemSolved && i !== currentProblem.correctIndex ? 0.5 : 1, cursor: problemSolved ? 'default' : 'pointer'
+                                                }}>{String.fromCharCode(65+i)}. {opt}</button>
+                                        );
+                                    })}
+                                </div>
+                                )}
+                                {currentProblem.type === 'short_answer' && (
+                                <div className="fill-blank-area" style={{gap:'8px'}}>
+                                    <div style={{color:'var(--px-text)', fontSize:'17px'}}>{currentProblem.question}</div>
+                                    <input className="blank-input" style={{width:'100%', fontSize:'20px', padding:'6px 10px'}}
+                                        value={blankAnswers[currentIndex]?.[0] || ''}
+                                        onChange={e => updateBlankAnswer(currentIndex, 0, e.target.value)}
+                                        onKeyDown={e => e.key === 'Enter' && handleSubmit()}
+                                        disabled={problemSolved}
+                                    />
+                                    {problemSolved && (
+                                        <div style={{color: blankAnswers[currentIndex]?.[0]?.trim()?.toLowerCase() === (currentProblem.answer?.[langKey]?.[0] || '').trim().toLowerCase() ? 'var(--px-success)' : 'var(--px-danger)', fontSize:'16px', padding:'4px 0'}}>
+                                            {blankAnswers[currentIndex]?.[0]?.trim()?.toLowerCase() === (currentProblem.answer?.[langKey]?.[0] || '').trim().toLowerCase() ? '정답!' : `오답 (정답: ${currentProblem.answer?.[langKey]?.[0] || ''})`}
+                                        </div>
+                                    )}
+                                </div>
+                                )}
                             </div>
-
-                            <div className="pixel-card battle-score-card">
-                                <div className="pixel-card-header" style={{justifyContent:'center'}}>
-                                    <span>SCOREBOARD</span>
-                                </div>
-                                <div className="battle-score-mini">
-                                    <div className="user-list">
-                                        {roomUsers.map((u) => {
-                                            const isBot = u.id !== 'me';
-                                            return (
-                                            <div
-                                                className={`user-item ${u.id === 'me' ? 'me' : ''} ${isBot ? 'clickable' : ''}`}
-                                                key={u.id}
-                                                onClick={isBot ? () => handleSpectatorBotClick(u.id) : undefined}
-                                                role={isBot ? 'button' : undefined}
-                                                tabIndex={isBot ? 0 : undefined}
-                                            >
-                                                <div className="user-avatar">{u.avatar}</div>
-                                                <div className="user-info">
-                                                    <div>{u.name}</div>
-                                                    <div style={{ fontSize: '14px', color: '#aaa' }}>문제 {u.problem} 진행중</div>
-                                                    <div className="user-problem-checks">
-                                                        {Array.from({ length: totalProblems }).map((_, idx) => {
-                                                            const checked = u.id === 'me'
-                                                                ? submittedProblemIndices.includes(idx)
-                                                                : (Array.isArray(u.solvedProblems) && u.solvedProblems.includes(idx));
-                                                            return (
-                                                                <span key={`${u.id}-${idx}`} className={`problem-check ${checked ? 'filled' : ''}`} title={`${idx + 1}번 문제`}>
-                                                                    {checked ? '✓' : ''}
-                                                                </span>
-                                                            );
-                                                        })}
+                            {demoSpectating && (
+                                <div className={`chat-overlay ${chatExpanded ? 'visible' : ''}`}>
+                                    <div className="chat-slot">
+                                        <div ref={chatRef} className={`chat-wrapper ${chatExpanded ? 'chat-expanded' : ''}`}>
+                                            <div className="chat-messages" ref={chatMessagesRef}>
+                                                {chatMessages.map((msg, i) => (
+                                                    <div key={i} style={{marginBottom:'2px'}}>
+                                                        {msg.sender === 'SYSTEM' ? (
+                                                            <span style={{color:'var(--px-warning)'}}>{msg.text}</span>
+                                                        ) : (
+                                                            <span><span style={{color:'var(--px-warning)', fontSize:'14px'}}>{msg.mode}</span> <span style={{color:'var(--px-primary)'}}>{msg.sender}</span> <span style={{color:'#ccc'}}>{msg.text}</span></span>
+                                                        )}
                                                     </div>
-                                                    <div className="user-gauge">
-                                                        <div className="user-gauge-fill" style={{width: `${(u.solvedCount / Math.max(1, totalProblems)) * 100}%`}}></div>
-                                                    </div>
-                                                </div>
+                                                ))}
                                             </div>
-                                            );
-                                        })}
+                                            <div className="chat-input-row">
+                                                <select className="chat-mode-select" value={chatMode} onChange={e => setChatMode(e.target.value)}>
+                                                    <option value="ALL">모두에게</option>
+                                                    <option value="FRIEND">친구에게</option>
+                                                </select>
+                                                <input type="text" className="chat-input" placeholder={demoSpectating ? "메시지..." : "관전 모드에서만 채팅 가능"} value={chatMsg} onFocus={() => { if (!demoSpectating) return; setChatExpanded(true); }} onChange={e => setChatMsg(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSendChat()} disabled={!demoSpectating} style={!demoSpectating ? {opacity:'0.4', cursor:'not-allowed'} : {}} />
+                                                <button className="chat-send-btn" onClick={handleSendChat} disabled={!demoSpectating} style={!demoSpectating ? {opacity:'0.4', cursor:'not-allowed'} : {}}>전송</button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                                </>
                             )}
                         </div>
 
-                        <div className="battle-code-row">
-                        <div className="pixel-card code-card">
-                            <div className="pixel-card-header"><span style={{color:'var(--px-primary)'}}>MY CODE</span><button className="panel-toggle-btn" onClick={() => setProblemCollapsed(!problemCollapsed)} title={problemCollapsed ? '문제 펼치기' : '문제 접기'}>{problemCollapsed ? '▼' : '▲'}</button></div>
-                            <div className="code-problem-summary" style={{height: problemCollapsed ? 55 : 210}}>
-                                <div className="code-problem-head">
-                                    <div className="code-problem-copy">
-                                        <div className="code-problem-kicker">PROBLEM</div>
-                                        <div className="code-problem-title">{currentProblem.title || 'Loading...'}</div>
+                        <div className="battle-opponent-column">
+                            <div className="opponent-timer-strip" style={{height: 119, flexShrink: 0}}>
+                                <div style={{display:'flex', alignItems:'center', gap:'8px'}}>
+                                    <div style={{textAlign:'right', lineHeight:1.2}}>
+                                        <div className="opponent-timer-kicker">TIME LEFT</div>
+                                        <div className="opponent-timer-detail">현재 라운드 제한 시간</div>
                                     </div>
-                                </div>
-                                <div className="code-problem-body">
-                                    <div>{currentProblem.description || '문제가 아직 로드되지 않았습니다.'}</div>
-                                    <div className="example-box">
-                                        <div className="label">INPUT</div>
-                                        <div>{currentProblem.input || '없음'}</div>
-                                    </div>
-                                    <div className="example-box">
-                                        <div className="label">OUTPUT</div>
-                                        <div>{currentProblem.output || '없음'}</div>
-                                    </div>
+                                    <div className="opponent-timer-clock" style={{fontSize: 36}}>{formatTime(remaining)}</div>
                                 </div>
                             </div>
-                            <div className="panel-editor">
-                                <textarea className="pixel-textarea" value={myCode} onChange={(e) => updateCode(e.target.value)} readOnly={demoSpectating || spectatorLocked} spellCheck="false" style={demoSpectating || spectatorLocked ? {opacity:'0.65', cursor:'not-allowed'} : {}} />
-                            </div>
-                            <div className="terminal-panel" style={{height: outputCollapsed ? 36 : 140}}>
-                                <div className="terminal-header">
-                                    <span>OUTPUT</span>
-                                    <span>STATUS: <span className={statusClass}>{status.toUpperCase()}</span> <button className="panel-toggle-btn" onClick={() => setOutputCollapsed(!outputCollapsed)} title={outputCollapsed ? '출력창 펼치기' : '출력창 접기'} style={{marginLeft:'8px'}}>{outputCollapsed ? '▲' : '▼'}</button></span>
-                                </div>
-                                <div className="terminal-content">{output}</div>
-                            </div>
-                            <div className="panel-actions">
-                                <button className={`pixel-btn ${demoSpectating || spectatorLocked ? 'pixel-btn-secondary' : 'pixel-btn-primary'}`} onClick={handleBuild} style={{padding:'4px 10px', fontSize:'16px', opacity: demoSpectating || spectatorLocked ? '0.5' : '1'}}>{demoSpectating || spectatorLocked ? 'LOCKED' : 'RUN / BUILD'}</button>
-                            </div>
-                        </div>
-
                             <div className={`opponent-panels-container ${!expandedOpponentId && battleBots.length >= 5 ? 'two-cols' : ''} count-${battleBots.length} ${expandedOpponentId ? 'expanded-mode' : ''}`}>
-                                    {expandedOpponentId ? (
-                                        (() => {
-                                            const bot = currentBotViews.find(b => b.id === expandedOpponentId);
-                                            if (!bot) return null;
-                                            const isRevealed = demoSpectating || currentProblemLocked || (attackState.active && attackState.targetBotId === bot.id);
-                                            const modifiedCode = getModifiedCode(bot.id, currentIndex, bot.currentCode);
-                                            const modLines = modifiedCode.split('\n');
-                                            const lineEffs = opponentEffects[bot.id]?.[currentIndex]?.lineEffects || {};
-                                            return (
-                                                <div className={`opponent-code-panel-mini expanded ${isRevealed ? 'revealed' : 'hidden'}`} key={bot.id}>
-                                                    <div className="mini-header">
-                                                        <span>
-                                                            {demoIsVersusMany && (
-                                                                <button className="mini-back-btn" onClick={(e) => { e.stopPropagation(); setExpandedOpponentId(null); }}>◀ BACK</button>
-                                                            )}
-                                                            {bot.avatar} {bot.name}
-                                                        </span>
-                                                        <span>
-                                                            {bot.status === 'solved' ? '✓' : '...'}
-                                                            {(() => {
-                                                                const now = Date.now();
-                                                                const hasGrenade = Object.values(lineEffs).some(e => e.type === 'grenade' && now < e.expiresAt);
-                                                                const panelEff = opponentEffects[bot.id]?.[currentIndex]?.panelEffect;
-                                                                const hasPaint = panelEff?.type === 'paint' && now < panelEff.expiresAt;
-                                                                const hasBuildLimit = !!buildLimits[bot.id]?.[currentIndex];
-                                                                let icons = '';
-                                                                if (hasGrenade) icons += '💣';
-                                                                if ((!hasGrenade && !hasPaint) && opponentEffects[bot.id]?.[currentIndex]?.codeMods) icons += '🔣';
-                                                                if (hasPaint) icons += '🎨';
-                                                                if (hasBuildLimit) icons += '🚫';
-                                                                return icons;
-                                                            })()}
-                                                            <button
-                                                                className="item-btn"
-                                                                onClick={(e) => { e.stopPropagation(); handleOpenItemModal(); }}
-                                                                disabled={Object.values(itemInventory).every(v => v <= 0) || bot.currentProblemSolved}
-                                                                title="아이템 사용"
-                                                            >
-                                                                ⚡ ITEM
-                                                            </button>
-                                                        </span>
-                                                    </div>
-                                                    <div className="mini-code-area" style={{position:'relative'}}>
-                                                        {attackState.active && attackState.targetBotId === bot.id && attackState.revealTimer > 0 && (
-                                                            <div style={{position:'absolute', top:'4px', right:'6px', background:'rgba(0,0,0,0.7)', color:'var(--px-warning)', fontSize:'14px', padding:'2px 8px', border:'2px solid var(--px-border)', zIndex:10}}>
-                                                                {attackState.revealTimer}s
-                                                            </div>
+                                {expandedOpponentId ? (
+                                    (() => {
+                                        const bot = currentBotViews.find(b => b.id === expandedOpponentId);
+                                        if (!bot) return null;
+                                        const panelEff = opponentEffects[bot.id]?.[currentIndex]?.panelEffect;
+                                        const hasActivePaint = panelEff?.type === 'paint' && Date.now() < panelEff.expiresAt;
+                                        const hasLightning = panelEff?.type === 'lightning' && Date.now() < panelEff.expiresAt;
+                                        const hasScribble = panelEff?.type === 'scribble' && Date.now() < panelEff.expiresAt;
+                                        const isRevealed = demoSpectating || currentProblemLocked || (attackState.active && attackState.targetBotId === bot.id) || hasActivePaint || hasLightning || hasScribble;
+                                        const botProb = problems[bot.currentProblem] || currentProblem;
+                                        const partialCode = botProb.question || '';
+                                        const codeLines = partialCode.split('\n');
+                                        const edAnswers = isRevealed ? bot.currentBlankAnswers : [];
+                                        const edNow = Date.now();
+                                        const lineEffs = opponentEffects[bot.id]?.[currentIndex]?.lineEffects || {};
+                                        const blankEffs = opponentEffects[bot.id]?.[currentIndex]?.blankEffects || {};
+                                        const isTargetable = attackState.active && attackState.phase === 'target-line';
+                                        let gIdx = 0;
+                                        return (
+                                            <div className={`opponent-code-panel-mini expanded ${isRevealed ? 'revealed' : 'hidden'}${panelHit[bot.id] ? ' panel-hit' : ''}`} key={bot.id}>
+                                                <div className="mini-header">
+                                                    <span>
+                                                        {demoIsVersusMany && (
+                                                            <button className="mini-back-btn" onClick={(e) => { e.stopPropagation(); setExpandedOpponentId(null); }}>◀ BACK</button>
                                                         )}
-                                                        <div className="mini-code-lines" style={{width:'100%', height:'100%', overflow:'auto', background:'#1a1e21', padding:'4px 6px', fontFamily:'var(--font-pixel)', fontSize:'12px', lineHeight:'1.5', color:'var(--px-text)', position:'relative'}}>
-                                                            <PaintCanvasOverlay effect={opponentEffects[bot.id]?.[currentIndex]?.panelEffect} />
-                                                            {modLines.map((line, idx) => {
-                                                                const eff = lineEffs[idx];
-                                                                let lineClass = '';
-                                                                if (eff && Date.now() < eff.expiresAt) {
-                                                                    if (eff.type === 'grenade') lineClass = 'line-deleted';
+                                                        {bot.avatar} <span style={{color:'var(--px-warning)', fontSize:'16px'}}>#{userRankMap[bot.id] || '?'}</span> {bot.name}
+                                                        {bot.solvedProblems?.length > 0 && <span style={{color:'#ff6b35', fontSize:'15px', marginLeft:'6px', textShadow:'1px 1px 0 #000'}}>🔥 {bot.solvedProblems.length}</span>}
+                                                    </span>
+                                                    <span>
+                                                        {bot.status === 'solved' ? '✓' : '...'}
+                                                        {(() => {
+                                                            const now = Date.now();
+                                                            const panelEff = opponentEffects[bot.id]?.[currentIndex]?.panelEffect;
+                                                            const hasPaint = panelEff?.type === 'paint' && now < panelEff.expiresAt;
+                                                            const hasBuildLimit = false;
+                                                            const lEffs = opponentEffects[bot.id]?.[currentIndex]?.lineEffects || {};
+                                                            const hasGrenade = Object.values(lEffs).some(e => e.type === 'grenade' && now < e.expiresAt);
+                                                            const bEffs = opponentEffects[bot.id]?.[currentIndex]?.blankEffects || {};
+                                                            const hasSymbol = Object.values(bEffs).some(e => e.type === 'symbol' && now < e.expiresAt);
+                                                            let icons = '';
+                                                            if (hasGrenade) icons += '💣';
+                                                            if (hasSymbol) icons += '🔣';
+                                                            if (hasPaint) icons += '🎨';
+                                                            if (hasBuildLimit) icons += '🚫';
+                                                            return icons;
+                                                        })()}
+                                                        <button className="item-btn" onClick={(e) => { e.stopPropagation(); handleOpenItemModal(); }} disabled={(currentProblem.type === 'multiple_choice') || Object.values(itemInventory).every(v => v <= 0)} title={currentProblem.type === 'multiple_choice' ? '객관식은 아이템 사용 불가' : '아이템 사용'}>⚡ ITEM</button>
+                                                    </span>
+                                                </div>
+                                                {renderMiniStatus(bot)}
+                                                <div className={`mini-code-area${hasActivePaint ? ' paint-marked' : ''}${hasLightning ? ' lightning-struck' : ''}`} style={{position:'relative'}}>
+                                                    {attackState.active && attackState.targetBotId === bot.id && attackState.revealTimer > 0 && (
+                                                        <div style={{position:'absolute', top:'4px', right:'6px', background:'rgba(0,0,0,0.7)', color:'var(--px-warning)', fontSize:'16px', padding:'2px 8px', border:'2px solid var(--px-border)', zIndex:10}}>
+                                                            {attackState.revealTimer}s
+                                                        </div>
+                                                    )}
+                                                    <div className="mini-code-lines" style={{width:'100%', height:'100%', overflow:'auto', background:'#1a1e21', padding:'4px 6px', fontFamily:'var(--font-pixel)', fontSize:'14px', lineHeight:'1.5', color:'var(--px-text)', position:'relative', pointerEvents: isTargetable ? 'auto' : undefined}}>
+                                                        <div style={{whiteSpace:'pre-wrap'}}>
+                                                            {codeLines.map((line, lineIdx) => {
+                                                                const grenadeEff = lineEffs[lineIdx];
+                                                                const isLineDeleted = grenadeEff?.type === 'grenade' && edNow < grenadeEff.expiresAt;
+                                                                if (isLineDeleted) {
+                                                                    gIdx += (line.match(/[a-zA-Z0-9_]*_____/g) || []).length;
+                                                                    return (
+                                                                        <div key={lineIdx} style={{minHeight:'1.5em', padding:'1px 4px', color:'var(--px-danger)', textDecoration:'line-through'}}>
+                                                                            💣 삭제됨
+                                                                        </div>
+                                                                    );
                                                                 }
-                                                                const isTargetable = attackState.active && attackState.phase === 'target-line' && attackState.targetBotId === bot.id;
-                                                                return (
+                                                                const parts = line.split('_____');
+                                                                const lineResult = (
                                                                     <div
-                                                                        key={idx}
-                                                                        className={`${lineClass} ${isTargetable ? 'line-target-hover' : ''}`}
-                                                                        style={{padding:'1px 4px', cursor: isTargetable ? 'pointer' : 'default', whiteSpace:'pre-wrap', wordBreak:'break-all', minHeight:'1.5em'}}
-                                                                        onClick={isTargetable ? () => handleLineClick(idx) : undefined}
+                                                                        key={lineIdx}
+                                                                        className={isTargetable ? 'line-target-hover' : ''}
+                                                                        style={{padding:'1px 4px', cursor: isTargetable ? 'pointer' : 'default', minHeight:'1.5em', whiteSpace:'pre-wrap', position:'relative', zIndex: isTargetable ? 5 : 'auto'}}
+                                                                        onClick={() => {}}
                                                                     >
-                                                                        {lineClass === 'line-deleted' ? '' : line}
+                                                                        {parts.map((part, partIdx) => {
+                                                                            const blankIdx = gIdx + partIdx;
+                                                                            const bear = blankEffs[blankIdx];
+                                                                            const isSymbolBear = bear?.type === 'symbol' && edNow < bear.expiresAt;
+                                                                            return (
+                                                                                <span key={partIdx} style={{whiteSpace:'pre-wrap'}}>
+                                                                                    {part}
+                                                                                    {partIdx < parts.length - 1 && (
+                                                                                        <input
+                                                                                            className="blank-input"
+                                                                                            value={isSymbolBear ? bear.modifiedValue : (edAnswers[blankIdx] || '')}
+                                                                                            readOnly={true}
+                                                                                            disabled={true}
+                                                                                            style={{width:'80px', display:'inline-block', backgroundColor: isSymbolBear ? 'rgba(247,213,29,0.4)' : '', color: isSymbolBear ? '#f7d51d' : '', pointerEvents:'none'}}
+                                                                                        />
+                                                                                    )}
+                                                                                </span>
+                                                                            );
+                                                                        })}
                                                                     </div>
                                                                 );
+                                                                gIdx += parts.length - 1;
+                                                                return lineResult;
                                                             })}
                                                         </div>
                                                     </div>
-                                                </div>
-                                            );
-                                        })()
-                                    ) : battleBots.length >= 5 ? (() => {
-                                        const mid = Math.ceil(currentBotViews.length / 2);
-                                        const leftBots = currentBotViews.slice(0, mid);
-                                        const rightBots = currentBotViews.slice(mid);
-                                        const renderMini = (bot) => {
-                                            const effs = opponentEffects[bot.id]?.[currentIndex]?.lineEffects || {};
-                                            const now = Date.now();
-                                            const hasGrenade = Object.values(effs).some(e => e.type === 'grenade' && now < e.expiresAt);
-                                            const panelEff = opponentEffects[bot.id]?.[currentIndex]?.panelEffect;
-                                            const hasPaint = panelEff?.type === 'paint' && now < panelEff.expiresAt;
-                                            const hasMods = opponentEffects[bot.id]?.[currentIndex]?.codeMods && !hasGrenade && !hasPaint;
-                                            const hasBuild = !!buildLimits[bot.id]?.[currentIndex];
-                                            let effIcon = '';
-                                            if (hasGrenade) effIcon += '💣';
-                                            if (!hasGrenade && !hasPaint && hasMods) effIcon += '🔣';
-                                            if (hasPaint) effIcon += '🎨';
-                                            if (hasBuild) effIcon += '🚫';
-                                            return (
-                                            <div
-                                                key={bot.id}
-                                                className={`opponent-code-panel-mini ${demoSpectating || currentProblemLocked ? 'revealed' : 'hidden'}`}
-                                                onClick={() => setExpandedOpponentId(bot.id)}
-                                                style={{cursor:'pointer'}}
-                                            >
-                                                <div className="mini-header">
-                                                    <span>{bot.avatar} {bot.name}</span>
-                                                    <span>{bot.status === 'solved' ? '✓' : '...'}{effIcon}</span>
-                                                </div>
-                                                <div className="mini-code-area">
-                                                    <PaintCanvasOverlay effect={panelEff} />
-                                                    <textarea className="mini-code-textarea" value={getModifiedCode(bot.id, currentIndex, bot.currentCodePreview)} readOnly spellCheck="false" />
-                                                    <div className="mini-overlay">
-                                                        {bot.avatar} CODE
-                                                        <small>클릭하여 확대</small>
-                                                    </div>
+                                                    {!isRevealed && (
+                                                        <div className="mini-overlay">
+                                                            {bot.avatar} CODE
+                                                            <small>제출 후 확인 가능</small>
+                                                        </div>
+                                                    )}
                                                 </div>
                                             </div>
-                                        );};
-                                        return (
-                                            <>
-                                                <div className="opponent-col">{leftBots.map(renderMini)}</div>
-                                                <div className="opponent-col">{rightBots.map(renderMini)}</div>
-                                            </>
                                         );
-                                    })() : (
-                                        currentBotViews.map((bot) => {
-                                            const effs = opponentEffects[bot.id]?.[currentIndex]?.lineEffects || {};
-                                            const now = Date.now();
-                                            const hasGrenade = Object.values(effs).some(e => e.type === 'grenade' && now < e.expiresAt);
-                                            const panelEff = opponentEffects[bot.id]?.[currentIndex]?.panelEffect;
-                                            const hasPaint = panelEff?.type === 'paint' && now < panelEff.expiresAt;
-                                            const hasMods = opponentEffects[bot.id]?.[currentIndex]?.codeMods && !hasGrenade && !hasPaint;
-                                            const hasBuild = !!buildLimits[bot.id]?.[currentIndex];
-                                            let effIcon = '';
-                                            if (hasGrenade) effIcon += '💣';
-                                            if (!hasGrenade && !hasPaint && hasMods) effIcon += '🔣';
-                                            if (hasPaint) effIcon += '🎨';
-                                            if (hasBuild) effIcon += '🚫';
-                                            return (
-                                            <div
-                                                key={bot.id}
-                                                className={`opponent-code-panel-mini ${demoSpectating || currentProblemLocked ? 'revealed' : 'hidden'}`}
-                                                onClick={() => setExpandedOpponentId(bot.id)}
-                                                style={{cursor:'pointer'}}
-                                            >
+                                    })()
+                                ) : battleBots.length >= 5 ? (() => {
+                                    const mid = Math.ceil(currentBotViews.length / 2);
+                                    const leftBots = currentBotViews.slice(0, mid);
+                                    const rightBots = currentBotViews.slice(mid);
+                                    const renderMini = (bot) => {
+                                        const now = Date.now();
+                                        const panelEff = opponentEffects[bot.id]?.[currentIndex]?.panelEffect;
+                                        const hasPaint = panelEff?.type === 'paint' && now < panelEff.expiresAt;
+                                        const hasLightningPanel = panelEff?.type === 'lightning' && now < panelEff.expiresAt;
+                                        const hasScribblePanel = panelEff?.type === 'scribble' && now < panelEff.expiresAt;
+                                        const lEffs = opponentEffects[bot.id]?.[currentIndex]?.lineEffects || {};
+                                        const hasGrenade = Object.values(lEffs).some(e => e.type === 'grenade' && now < e.expiresAt);
+                                        const bEffs = opponentEffects[bot.id]?.[currentIndex]?.blankEffects || {};
+                                        const hasSymbol = Object.values(bEffs).some(e => e.type === 'symbol' && now < e.expiresAt);
+                                        let effIcon = '';
+                                        if (hasGrenade) effIcon += '💣';
+                                        if (hasSymbol) effIcon += '🔣';
+                                        if (hasLightningPanel) effIcon += '⚡';
+                                        if (hasPaint) effIcon += '🎨';
+                                        if (hasScribblePanel) effIcon += '✏️';
+                                        return (
+                                            <div key={bot.id} className={`opponent-code-panel-mini ${demoSpectating || currentProblemLocked || hasPaint || hasLightningPanel || hasScribblePanel ? 'revealed' : 'hidden'}`} onClick={() => setExpandedOpponentId(bot.id)} style={{cursor:'pointer'}}>
                                                 <div className="mini-header">
-                                                    <span>{bot.avatar} {bot.name}</span>
+                                                    <span>{bot.avatar} <span style={{color:'var(--px-warning)',fontSize:'15px'}}>#{userRankMap[bot.id]||'?'}</span> {bot.name}
+                                                    {bot.solvedProblems?.length > 0 && <span style={{color:'#ff6b35', fontSize:'13px', marginLeft:'4px', textShadow:'1px 1px 0 #000'}}>🔥{bot.solvedProblems.length}</span>}</span>
                                                     <span>{bot.status === 'solved' ? '✓' : '...'}{effIcon}</span>
                                                 </div>
-                                                <div className="mini-code-area">
-                                                    <PaintCanvasOverlay effect={panelEff} />
-                                                    <textarea className="mini-code-textarea" value={getModifiedCode(bot.id, currentIndex, bot.currentCodePreview)} readOnly spellCheck="false" />
+                                                {renderMiniStatus(bot)}
+                                                <div className={`mini-code-area${hasPaint ? ' paint-marked' : ''}${hasLightningPanel ? ' lightning-struck' : ''}`}>
+                                                    <div className="mini-code-textarea" style={{whiteSpace: 'pre-wrap', overflow: 'auto'}}>
+                                                        {renderPartialCode((problems[bot.currentProblem] || currentProblem).question || '', [], -1)}
+                                                    </div>
                                                     <div className="mini-overlay">
                                                         {bot.avatar} CODE
                                                         <small>클릭하여 확대</small>
                                                     </div>
                                                 </div>
                                             </div>
-                                        );})
-                                    )}
+                                        );
+                                    };
+                                    return (
+                                        <>
+                                            <div className="opponent-col">{leftBots.map(renderMini)}</div>
+                                            <div className="opponent-col">{rightBots.map(renderMini)}</div>
+                                        </>
+                                    );
+                                })() : (
+                                    currentBotViews.map((bot) => {
+                                        const now = Date.now();
+                                        const panelEff = opponentEffects[bot.id]?.[currentIndex]?.panelEffect;
+                                        const hasPaint = panelEff?.type === 'paint' && now < panelEff.expiresAt;
+                                        const hasLightningPanel = panelEff?.type === 'lightning' && now < panelEff.expiresAt;
+                                        const hasScribblePanel = panelEff?.type === 'scribble' && now < panelEff.expiresAt;
+                                        const lEffs = opponentEffects[bot.id]?.[currentIndex]?.lineEffects || {};
+                                        const hasGrenade = Object.values(lEffs).some(e => e.type === 'grenade' && now < e.expiresAt);
+                                        const bEffs = opponentEffects[bot.id]?.[currentIndex]?.blankEffects || {};
+                                        const hasSymbol = Object.values(bEffs).some(e => e.type === 'symbol' && now < e.expiresAt);
+                                        let effIcon = '';
+                                        if (hasGrenade) effIcon += '💣';
+                                        if (hasSymbol) effIcon += '🔣';
+                                        if (hasLightningPanel) effIcon += '⚡';
+                                        if (hasPaint) effIcon += '🎨';
+                                        if (hasScribblePanel) effIcon += '✏️';
+                                        return (
+                                            <div key={bot.id} className={`opponent-code-panel-mini ${demoSpectating || currentProblemLocked || hasPaint || hasLightningPanel || hasScribblePanel ? 'revealed' : 'hidden'}`} onClick={() => setExpandedOpponentId(bot.id)} style={{cursor:'pointer'}}>
+                                                <div className="mini-header">
+                                                    <span>{bot.avatar} <span style={{color:'var(--px-warning)',fontSize:'15px'}}>#{userRankMap[bot.id]||'?'}</span> {bot.name}
+                                                    {bot.solvedProblems?.length > 0 && <span style={{color:'#ff6b35', fontSize:'13px', marginLeft:'4px', textShadow:'1px 1px 0 #000'}}>🔥{bot.solvedProblems.length}</span>}</span>
+                                                    <span>{bot.status === 'solved' ? '✓' : '...'}{effIcon}</span>
+                                                </div>
+                                                {renderMiniStatus(bot)}
+                                                <div className={`mini-code-area${hasPaint ? ' paint-marked' : ''}${hasLightningPanel ? ' lightning-struck' : ''}`}>
+                                                    <div className="mini-code-textarea" style={{whiteSpace: 'pre-wrap', overflow: 'auto'}}>
+                                                        {renderPartialCode((problems[bot.currentProblem] || currentProblem).question || '', [], -1)}
+                                                    </div>
+                                                    <div className="mini-overlay">
+                                                        {bot.avatar} CODE
+                                                        <small>클릭하여 확대</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        );
+                                    })
+                                )}
+                            </div>
+                            <div style={{display:'flex', gap:'6px', justifyContent:'flex-end', padding:'0 4px 2px', flexShrink:0, marginTop:'6px'}}>
+                                {!problemSolved ? (
+                                    <button className="pixel-btn pixel-btn-success" onClick={handleSubmit} style={{padding:'4px 10px', fontSize:'14px'}}
+                                        disabled={demoSpectating || spectatorLocked || (currentProblem.type === 'fill_blank' && !allBlanksCorrect())}>
+                                        {demoSpectating || spectatorLocked ? 'LOCKED' : '제출'}
+                                    </button>
+                                ) : (
+                                    <button className="pixel-btn pixel-btn-success" onClick={handleAdvance} style={{padding:'4px 10px', fontSize:'14px'}}>
+                                        {currentIndex >= problems.length - 1 ? '최종 제출' : '다음 문제'}
+                                    </button>
+                                )}
+                                <button className="pixel-btn pixel-btn-danger" onClick={() => deleteRoomAndNavigate('lobby.html')} style={{padding:'4px 10px', fontSize:'14px'}}>나가기</button>
                             </div>
                         </div>
-                    </div>
 
-                    <div className="bottom-section" style={{flexDirection:'column'}}>
-                        <div style={{display:'flex', gap:'8px', alignItems:'center', padding:'4px 10px', background:'var(--px-surface)', border:'3px solid var(--px-border)', flexShrink:0}}>
-                            <div className="progress-track" style={{flexGrow:1, height:'8px'}}><div className="progress-fill" style={{width: `${progressPercent}%`}}></div></div>
-                            <span style={{fontSize:'15px', color:'var(--px-text)', whiteSpace:'nowrap', minWidth:'42px', textAlign:'center'}}>{problemProgressText}</span>
-                            <button className="pixel-btn pixel-btn-success" onClick={handleSubmit} style={{padding:'3px 14px', fontSize:'16px'}}>SUBMIT</button>
-                            <button className="pixel-btn pixel-btn-danger" onClick={() => deleteRoomAndNavigate('lobby.html')} style={{padding:'3px 12px', fontSize:'16px'}}>EXIT</button>
-                        </div>
-                        <div className="chat-slot">
-                            <div
-                                ref={chatRef}
-                                className={`chat-wrapper ${chatExpanded ? 'chat-expanded' : ''}`}
-                            >
-                                <div className="chat-messages" ref={chatMessagesRef}>
-                                    {chatMessages.map((msg, i) => (
-                                        <div key={i} style={{marginBottom:'2px'}}>
-                                            {msg.sender === 'SYSTEM' ? (
-                                                <span style={{color:'var(--px-warning)'}}>{msg.text}</span>
-                                            ) : (
-                                                <span><span style={{color:'var(--px-warning)', fontSize:'14px'}}>{msg.mode}</span> <span style={{color:'var(--px-primary)'}}>{msg.sender}</span> <span style={{color:'#ccc'}}>{msg.text}</span></span>
-                                            )}
-                                        </div>
-                                    ))}
-                                </div>
-                                <div className="chat-input-row">
-                                    <select className="chat-mode-select" value={chatMode} onChange={e => setChatMode(e.target.value)}>
-                                        <option value="ALL">모두에게</option>
-                                        <option value="FRIEND">친구에게</option>
-                                    </select>
-                                    <input type="text" className="chat-input" placeholder={demoSpectating ? "메시지..." : "관전 모드에서만 채팅 가능"} value={chatMsg} onFocus={() => { if (!demoSpectating) return; setChatExpanded(true); }} onChange={e => setChatMsg(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSendChat()} disabled={!demoSpectating} style={!demoSpectating ? {opacity:'0.4', cursor:'not-allowed'} : {}} />
-                                    <button className="chat-send-btn" onClick={handleSendChat} disabled={!demoSpectating} style={!demoSpectating ? {opacity:'0.4', cursor:'not-allowed'} : {}}>전송</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                </div>
                 </div>
 
                 {isProblemSwitchPromptOpen && (
@@ -2048,54 +2409,31 @@
                     <div className="item-modal-overlay" onClick={handleCloseItemModal}>
                         <div className="item-modal-box" onClick={e => e.stopPropagation()}>
                             <div className="item-modal-title">⚡ 아이템 선택</div>
-                            <div
-                                className="item-option"
-                                onClick={() => handleSelectItemType('line')}
-                                style={itemInventory.line <= 0 ? {opacity:0.4, cursor:'not-allowed'} : {}}
-                            >
-                                <div className="item-icon">💣</div>
-                                <div className="item-info">
-                                    <div className="item-name">라인 아이템</div>
-                                    <div className="item-desc">수류탄 (해당 줄 삭제)</div>
+                            {[
+                                { type: 'paint', icon: '🎨', name: '페인트', desc: '상대 코드 화면에 페인트 스플래시', rare: false },
+                                { type: 'lightning', icon: '⚡', name: '번개 공격', desc: '번개로 상대 화면 방해', rare: false },
+                                { type: 'timeReduce', icon: '⏱️', name: '시간 감소', desc: '상대 제한시간 15초 감소', rare: false },
+                                { type: 'scribble', icon: '✏️', name: '낙서하기', desc: '상대 코드에 직접 낙서', rare: true }
+                            ].map(item => (
+                                <div
+                                    key={item.type}
+                                    className="item-option"
+                                    onClick={() => { if (itemInventory[item.type] > 0) handleSelectItemType(item.type); }}
+                                    style={{
+                                        opacity: itemInventory[item.type] <= 0 ? 0.4 : 1,
+                                        cursor: itemInventory[item.type] <= 0 ? 'not-allowed' : 'pointer',
+                                        background: item.rare ? 'linear-gradient(135deg, rgba(247,213,29,0.12), rgba(231,110,85,0.08))' : '',
+                                        borderColor: item.rare ? 'var(--px-warning)' : ''
+                                    }}
+                                >
+                                    <div className="item-icon">{item.icon}</div>
+                                    <div className="item-info">
+                                        <div className="item-name">{item.rare ? '⭐ ' : ''}{item.name}</div>
+                                        <div className="item-desc">{item.desc}</div>
+                                    </div>
+                                    <div className="item-count-badge" style={{background: item.rare ? 'rgba(247,213,29,0.2)' : ''}}>{itemInventory[item.type]}회</div>
                                 </div>
-                                <div className="item-count-badge">{itemInventory.line}회</div>
-                            </div>
-                            <div
-                                className="item-option"
-                                onClick={() => handleSelectItemType('paint')}
-                                style={itemInventory.paint <= 0 ? {opacity:0.4, cursor:'not-allowed'} : {}}
-                            >
-                                <div className="item-icon">🎨</div>
-                                <div className="item-info">
-                                    <div className="item-name">페인트 아이템</div>
-                                    <div className="item-desc">랜덤 페인트 스플래시</div>
-                                </div>
-                                <div className="item-count-badge">{itemInventory.paint}회</div>
-                            </div>
-                            <div
-                                className="item-option"
-                                onClick={() => handleSelectItemType('symbol')}
-                                style={itemInventory.symbol <= 0 ? {opacity:0.4, cursor:'not-allowed'} : {}}
-                            >
-                                <div className="item-icon">🔣</div>
-                                <div className="item-info">
-                                    <div className="item-name">특수기호 아이템</div>
-                                    <div className="item-desc">특수기호 추가/삭제</div>
-                                </div>
-                                <div className="item-count-badge">{itemInventory.symbol}회</div>
-                            </div>
-                            <div
-                                className="item-option"
-                                onClick={() => handleSelectItemType('buildLimit')}
-                                style={itemInventory.buildLimit <= 0 ? {opacity:0.4, cursor:'not-allowed'} : {}}
-                            >
-                                <div className="item-icon">🚫</div>
-                                <div className="item-info">
-                                    <div className="item-name">빌드제한 아이템</div>
-                                    <div className="item-desc">상대 빌드 5회 제한</div>
-                                </div>
-                                <div className="item-count-badge">{itemInventory.buildLimit}회</div>
-                            </div>
+                            ))}
                             <div className="item-modal-close">
                                 <button className="pixel-btn pixel-btn-secondary" onClick={handleCloseItemModal}>닫기</button>
                             </div>
@@ -2103,30 +2441,6 @@
                     </div>
                 )}
 
-                {showSubItemModal && attackState.itemType === 'symbol' && (
-                    <div className="item-modal-overlay" onClick={() => setShowSubItemModal(false)}>
-                        <div className="item-modal-box" onClick={e => e.stopPropagation()}>
-                            <div className="item-modal-title">🔣 특수기호 - {attackState.selectedLine + 1}행</div>
-                            <div style={{display:'flex', gap:'8px', justifyContent:'center', marginBottom:'10px'}}>
-                                <button className={`pixel-btn ${symbolAction === 'add' ? 'pixel-btn-success' : 'pixel-btn-secondary'}`} onClick={() => setSymbolAction('add')} style={{fontSize:'14px', padding:'4px 10px'}}>추가</button>
-                                <button className={`pixel-btn ${symbolAction === 'delete' ? 'pixel-btn-danger' : 'pixel-btn-secondary'}`} onClick={() => setSymbolAction('delete')} style={{fontSize:'14px', padding:'4px 10px'}}>삭제</button>
-                            </div>
-                            <div className="symbol-grid">
-                                {['{', '}', '(', ')', '[', ']', ';', ':', '@', '#', '$', '%', '^', '&', '*', '+', '=', '/', '\\', '|', '<', '>', ',', '.', '!', '?', '~', '`'].map((sym) => (
-                                    <button
-                                        key={sym}
-                                        className={`symbol-btn ${selectedSymbol === sym ? 'selected' : ''}`}
-                                        onClick={() => setSelectedSymbol(sym)}
-                                    >{sym}</button>
-                                ))}
-                            </div>
-                            <div className="item-modal-close">
-                                <button className="pixel-btn pixel-btn-success" onClick={() => handleSelectSubItem('apply')} disabled={!selectedSymbol}>적용</button>
-                                <button className="pixel-btn pixel-btn-secondary" onClick={() => setShowSubItemModal(false)} style={{marginLeft:'8px'}}>취소</button>
-                            </div>
-                        </div>
-                    </div>
-                )}
             </div>
         );
     }
