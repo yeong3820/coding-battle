@@ -1,913 +1,479 @@
-// Rocky Build Server — 문제 데이터베이스 (난이도별 10개씩)
-// 사용처: battle / practice / room 설정에서 랜덤 출제
-// const problems = { 쉬움: [...], 보통: [...], 어려움: [...] };
+const problems = [
+  { id:`E01`, type:`fill_blank`, difficulty:`easy`, title:`변수 선언`,
+    question:`_____ x = 10; System.out.println(x);`,
+    answer:{ JAVA:["int"], PYTHON:["int"], CPP:["int"] },
+    options:null, correctIndex:null,
+    explanation:`정수형 변수를 선언할 때 int 키워드를 사용합니다.` },
+  { id:`E02`, type:`multiple_choice`, difficulty:`easy`, title:`반복문 키워드`,
+    question:`0부터 4까지 반복하는 반복문의 키워드는?`,
+    answer:{ JAVA:["for"], PYTHON:["for"], CPP:["for"] },
+    options:["for", "while", "if", "switch"], correctIndex:0,
+    explanation:`for(초기값;조건;증감)은 가장 기본적인 반복문입니다.` },
+  { id:`E03`, type:`short_answer`, difficulty:`easy`, title:`출력값`,
+    question:`System.out.println(1+2); 의 출력값은? (숫자만 입력)`,
+    answer:{ JAVA:["3"], PYTHON:["3"], CPP:["3"] },
+    options:null, correctIndex:null,
+    explanation:`1과 2를 더한 값 3이 출력됩니다.` },
+  { id:`E04`, type:`fill_blank`, difficulty:`easy`, title:`논리 NOT`,
+    question:`boolean flag = false; if (!_____) { System.out.println("참"); }`,
+    answer:{ JAVA:["flag"], PYTHON:["flag"], CPP:["flag"] },
+    options:null, correctIndex:null,
+    explanation:`논리 NOT(!)으로 false를 반전시킵니다.` },
+  { id:`E05`, type:`multiple_choice`, difficulty:`easy`, title:`주석 기호`,
+    question:`Java와 C++에서 한 줄 주석을 표시하는 기호는?`,
+    answer:{ JAVA:["//"], PYTHON:["#"], CPP:["//"] },
+    options:["//", "#", "/**", "--"], correctIndex:0,
+    explanation:`Java/C++은 //로, Python은 #으로 한 줄 주석을 만듭니다.` },
+  { id:`E06`, type:`short_answer`, difficulty:`easy`, title:`증가 결과`,
+    question:`int x = 5; x++; System.out.println(x); 의 출력값은? (숫자만)`,
+    answer:{ JAVA:["6"], PYTHON:["6"], CPP:["6"] },
+    options:null, correctIndex:null,
+    explanation:`x++는 후위 증가로, x에 1을 더한 값 6이 출력됩니다.` },
+  { id:`E07`, type:`fill_blank`, difficulty:`easy`, title:`논리 AND`,
+    question:`if (a > 0 _____ b > 0) { ... }`,
+    answer:{ JAVA:["&&"], PYTHON:["and"], CPP:["&&"] },
+    options:null, correctIndex:null,
+    explanation:`Java/C++은 &&, Python은 and 키워드를 사용합니다.` },
+  { id:`E08`, type:`multiple_choice`, difficulty:`easy`, title:`출력 함수`,
+    question:`Python에서 화면에 출력하는 함수는?`,
+    answer:{ JAVA:["System.out.println"], PYTHON:["print"], CPP:["cout"] },
+    options:["print", "echo", "cout", "write"], correctIndex:0,
+    explanation:`Python은 print() 함수를 사용합니다.` },
+  { id:`E09`, type:`short_answer`, difficulty:`easy`, title:`문자열 합`,
+    question:`"Hello" + "World" 의 결과는? (따옴표 없이 한단어로)`,
+    answer:{ JAVA:["HelloWorld"], PYTHON:["HelloWorld"], CPP:["HelloWorld"] },
+    options:null, correctIndex:null,
+    explanation:`+ 연산자는 두 문자열을 연결합니다.` },
+  { id:`E10`, type:`fill_blank`, difficulty:`easy`, title:`return문`,
+    question:`int add(int a, int b) { _____ a + b; }`,
+    answer:{ JAVA:["return"], PYTHON:["return"], CPP:["return"] },
+    options:null, correctIndex:null,
+    explanation:`함수 결과를 반환할 때 return 키워드를 사용합니다.` },
+  { id:`E11`, type:`fill_blank`, difficulty:`easy`, title:`문자형 변수`,
+    question:`_____ c = \`A\`; // 문자 한 글자를 저장할 때`,
+    answer:{ JAVA:["char"], PYTHON:["str"], CPP:["char"] },
+    options:null, correctIndex:null,
+    explanation:`문자 한 글자는 char 타입을 사용합니다.` },
+  { id:`E12`, type:`multiple_choice`, difficulty:`easy`, title:`조건문`,
+    question:`조건에 따라 실행 흐름을 나누는 키워드는?`,
+    answer:{ JAVA:["if"], PYTHON:["if"], CPP:["if"] },
+    options:["if", "for", "while", "switch"], correctIndex:0,
+    explanation:`if문은 조건이 참일 때 코드 블록을 실행합니다.` },
+  { id:`E13`, type:`fill_blank`, difficulty:`easy`, title:`반복문 종료`,
+    question:`for (int i=0; i<10; i++) { if (i==5) _____; } // 반복 즉시 종료`,
+    answer:{ JAVA:["break"], PYTHON:["break"], CPP:["break"] },
+    options:null, correctIndex:null,
+    explanation:`break는 현재 반복문을 즉시 종료합니다.` },
+  { id:`E14`, type:`multiple_choice`, difficulty:`easy`, title:`참거짓 자료형`,
+    question:`true/false를 저장하는 자료형은?`,
+    answer:{ JAVA:["boolean"], PYTHON:["bool"], CPP:["bool"] },
+    options:["int", "char", "boolean", "float"], correctIndex:2,
+    explanation:`논리값 true/false는 boolean 타입을 사용합니다.` },
+  { id:`E15`, type:`fill_blank`, difficulty:`easy`, title:`다음 반복`,
+    question:`for (int i=0; i<10; i++) { if (i%2==0) _____; } // 다음 반복으로 건너뛰기`,
+    answer:{ JAVA:["continue"], PYTHON:["continue"], CPP:["continue"] },
+    options:null, correctIndex:null,
+    explanation:`continue는 현재 반복을 건너뛰고 다음 반복으로 갑니다.` },
+  { id:`E16`, type:`multiple_choice`, difficulty:`easy`, title:`클래스 선언`,
+    question:`Java에서 클래스를 선언할 때 사용하는 키워드는?`,
+    answer:{ JAVA:["class"], PYTHON:["class"], CPP:["class"] },
+    options:["function", "class", "struct", "object"], correctIndex:1,
+    explanation:`class 키워드로 클래스를 정의합니다.` },
+  { id:`E17`, type:`fill_blank`, difficulty:`easy`, title:`객체 생성`,
+    question:`Scanner sc = _____ Scanner(System.in); // 새 객체 생성`,
+    answer:{ JAVA:["new"], PYTHON:["new"], CPP:["new"] },
+    options:null, correctIndex:null,
+    explanation:`new 키워드로 클래스의 인스턴스를 생성합니다.` },
+  { id:`E18`, type:`multiple_choice`, difficulty:`easy`, title:`메소드 접근제어`,
+    question:`모든 클래스에서 접근 가능한 접근 제어자는?`,
+    answer:{ JAVA:["public"], PYTHON:["public"], CPP:["public"] },
+    options:["private", "protected", "public", "default"], correctIndex:2,
+    explanation:`public은 어디서든 접근할 수 있습니다.` },
+  { id:`E19`, type:`fill_blank`, difficulty:`easy`, title:`정적 메소드`,
+    question:`public _____ void main(String[] args) { ... } // 객체 생성 없이 호출`,
+    answer:{ JAVA:["static"], PYTHON:["@staticmethod"], CPP:["static"] },
+    options:null, correctIndex:null,
+    explanation:`static 메소드는 클래스 레벨에서 동작합니다.` },
+  { id:`E20`, type:`multiple_choice`, difficulty:`easy`, title:`예외 처리`,
+    question:`예외를 처리하는 키워드 쌍은?`,
+    answer:{ JAVA:["try-catch"], PYTHON:["try-except"], CPP:["try-catch"] },
+    options:["if-else", "try-catch", "for-while", "switch-case"], correctIndex:1,
+    explanation:`try-catch 블록으로 예외를 처리합니다.` },
+  { id:`X01`, type:`fill_blank`, difficulty:`easy`, title:`논리 OR`,
+    question:`if (a > 0 _____ b > 0) { ... } // 둘 중 하나라도 참이면 실행`,
+    answer:{ JAVA:["||"], PYTHON:["or"], CPP:["||"] },
+    options:null, correctIndex:null,
+    explanation:`논리 OR는 Java/C++에서 ||, Python에서 or 입니다.` },
+  { id:`X02`, type:`multiple_choice`, difficulty:`easy`, title:`switch-case`,
+    question:`switch문에서 모든 case 이후에 실행되는 키워드는?`,
+    answer:{ JAVA:["default"], PYTHON:["else"], CPP:["default"] },
+    options:["default", "else", "break", "continue"], correctIndex:0,
+    explanation:`switch문의 기본 처리는 default입니다.` },
+  { id:`X03`, type:`fill_blank`, difficulty:`easy`, title:`상속`,
+    question:`class Dog _____ Animal { ... } // 부모 클래스 상속`,
+    answer:{ JAVA:["extends"], PYTHON:["(Animal)"], CPP:[": public"] },
+    options:null, correctIndex:null,
+    explanation:`Java는 extends, Python은 클래스 인자, C++은 : public을 사용합니다.` },
+  { id:`X04`, type:`multiple_choice`, difficulty:`easy`, title:`인터페이스`,
+    question:`Java에서 인터페이스를 구현할 때 사용하는 키워드는?`,
+    answer:{ JAVA:["implements"], PYTHON:["implements"], CPP:["implements"] },
+    options:["extends", "implements", "inherit", "override"], correctIndex:1,
+    explanation:`인터페이스 구현은 implements를 사용합니다.` },
+  { id:`X05`, type:`fill_blank`, difficulty:`easy`, title:`throw`,
+    question:`throw new _____Exception("에러"); // 예외 발생`,
+    answer:{ JAVA:["IllegalArgument"], PYTHON:["Value"], CPP:["runtime"] },
+    options:null, correctIndex:null,
+    explanation:`throw로 예외를 던집니다.` },
+  { id:`X06`, type:`multiple_choice`, difficulty:`easy`, title:`final`,
+    question:`변수를 상수처럼 변경 불가능하게 만드는 키워드는?`,
+    answer:{ JAVA:["final"], PYTHON:["final"], CPP:["const"] },
+    options:["static", "final", "const", "immutable"], correctIndex:1,
+    explanation:`Java/C++은 final/const로 변경을 막습니다.` },
+  { id:`X07`, type:`fill_blank`, difficulty:`easy`, title:`패키지`,
+    question:`_____ java.util.Scanner; // 외부 클래스를 가져올 때`,
+    answer:{ JAVA:["import"], PYTHON:["import"], CPP:["#include"] },
+    options:null, correctIndex:null,
+    explanation:`import로 패키지를 가져옵니다.` },
+  { id:`X08`, type:`multiple_choice`, difficulty:`easy`, title:`this`,
+    question:`현재 객체를 가리키는 키워드는?`,
+    answer:{ JAVA:["this"], PYTHON:["self"], CPP:["this"] },
+    options:["this", "self", "me", "current"], correctIndex:0,
+    explanation:`Java/C++은 this, Python은 self를 사용합니다.` },
+  { id:`X09`, type:`fill_blank`, difficulty:`easy`, title:`switch-case`,
+    question:`switch (n) { case 1: _____; case 2: ... } // case 실행 후 다음 case로 넘어가지 않게`,
+    answer:{ JAVA:["break"], PYTHON:["break"], CPP:["break"] },
+    options:null, correctIndex:null,
+    explanation:`break로 case를 탈출합니다.` },
+  { id:`X10`, type:`multiple_choice`, difficulty:`easy`, title:`void`,
+    question:`값을 반환하지 않는 메소드의 반환 타입은?`,
+    answer:{ JAVA:["void"], PYTHON:["None"], CPP:["void"] },
+    options:["int", "void", "null", "None"], correctIndex:1,
+    explanation:`void는 반환값이 없음을 의미합니다.` },
+  { id:`M01`, type:`fill_blank`, difficulty:`medium`, title:`배열 길이`,
+    question:`int[] arr = {3, 1, 4, 1, 5};
+for (int i = 0; i < arr._____; i++) { ... }`,
+    answer:{ JAVA:["length"], PYTHON:["len(arr)"], CPP:["size()"] },
+    options:null, correctIndex:null,
+    explanation:`배열을 순회할 때는 length/len/size를 사용합니다.` },
+  { id:`M02`, type:`fill_blank`, difficulty:`medium`, title:`소수 판별`,
+    question:`int n = 11;
+boolean isPrime = true;
+for (int i = 2; i < n; i++) {
+    if (n % i == _____) { isPrime = _____; break; }
+}`,
+    answer:{ JAVA:["0", "false"], PYTHON:["0", "False"], CPP:["0", "false"] },
+    options:null, correctIndex:null,
+    explanation:`2부터 n-1까지 나누어 떨어지면 소수가 아닙니다.` },
+  { id:`M03`, type:`multiple_choice`, difficulty:`medium`, title:`버블정렬 1회전`,
+    question:`int[] a = {5, 2, 8, 1, 3}을 버블정렬(오름차순) 1회전 후 배열 상태는?`,
+    answer:{ JAVA:["2,5,1,3,8"], PYTHON:["2,5,1,3,8"], CPP:["2,5,1,3,8"] },
+    options:["2,5,1,3,8", "1,2,3,5,8", "5,2,8,1,3", "8,5,3,2,1"], correctIndex:0,
+    explanation:`버블정렬 1회전 시 가장 큰 값(8)이 맨 뒤로 이동합니다.` },
+  { id:`M04`, type:`fill_blank`, difficulty:`medium`, title:`팩토리얼`,
+    question:`int n = 5;
+int result = 1;
+for (int i = _____; i <= n; i++) {
+    result _____= i;
+}`,
+    answer:{ JAVA:["2", "*"], PYTHON:["2", "*"], CPP:["2", "*"] },
+    options:null, correctIndex:null,
+    explanation:`1부터 n까지의 곱. 2부터 n까지 차례대로 곱합니다.` },
+  { id:`M05`, type:`fill_blank`, difficulty:`medium`, title:`문자열 뒤집기`,
+    question:`String s = "hello";
+String rev = "";
+for (int i = s._____() - 1; i >= 0; i_____) {
+    rev += s.charAt(i);
+}`,
+    answer:{ JAVA:["length", "--"], PYTHON:["len", " -= 1"], CPP:["length", "--"] },
+    options:null, correctIndex:null,
+    explanation:`문자열 끝에서부터 한 글자씩 가져와 새 문자열을 만듭니다.` },
+  { id:`M06`, type:`short_answer`, difficulty:`medium`, title:`이진수 변환`,
+    question:`10진수 13을 2진수로 변환한 값은? (숫자만)`,
+    answer:{ JAVA:["1101"], PYTHON:["1101"], CPP:["1101"] },
+    options:null, correctIndex:null,
+    explanation:`13 = 8+4+1 = 1101₂` },
+  { id:`M07`, type:`multiple_choice`, difficulty:`medium`, title:`while 반복 횟수`,
+    question:`int i=0; while(i<10) { i+=2; } 반복문은 몇 번 실행되나요?`,
+    answer:{ JAVA:["5"], PYTHON:["5"], CPP:["5"] },
+    options:["5", "10", "6", "4"], correctIndex:0,
+    explanation:`i값: 0→2→4→6→8→10(종료). 총 5번 실행됩니다.` },
+  { id:`M08`, type:`short_answer`, difficulty:`medium`, title:`문자열 replace`,
+    question:`String s = "aabbcc"; s.replace("a","x")의 결과는?`,
+    answer:{ JAVA:["xxbbcc"], PYTHON:["xxbbcc"], CPP:["xxbbcc"] },
+    options:null, correctIndex:null,
+    explanation:`replace()는 모든 일치하는 문자를 대체합니다.` },
+  { id:`M09`, type:`multiple_choice`, difficulty:`medium`, title:`피보나치`,
+    question:`피보나치 수열 0,1,1,2,3,5,... 의 6번째(0-index) 값은?`,
+    answer:{ JAVA:["8"], PYTHON:["8"], CPP:["8"] },
+    options:["5", "8", "13", "6"], correctIndex:1,
+    explanation:`0→1→1→2→3→5→8. 6번째는 8입니다.` },
+  { id:`M10`, type:`short_answer`, difficulty:`medium`, title:`배열 합계`,
+    question:`int[] a = {2,4,6,8}; 모든 요소의 합은?`,
+    answer:{ JAVA:["20"], PYTHON:["20"], CPP:["20"] },
+    options:null, correctIndex:null,
+    explanation:`2+4+6+8 = 20입니다.` },
+  { id:`M11`, type:`fill_blank`, difficulty:`medium`, title:`배열 정렬`,
+    question:`Arrays._____(arr); // Java 배열을 오름차순으로 정렬하는 메소드`,
+    answer:{ JAVA:["sort"], PYTHON:["sorted"], CPP:["sort"] },
+    options:null, correctIndex:null,
+    explanation:`Arrays.sort()로 배열을 정렬합니다.` },
+  { id:`M12`, type:`multiple_choice`, difficulty:`medium`, title:`최댓값`,
+    question:`Math._____(3, 7, 2)의 결과는?`,
+    answer:{ JAVA:["7"], PYTHON:["7"], CPP:["7"] },
+    options:["3", "7", "2", "10"], correctIndex:1,
+    explanation:`Math.max()는 최댓값을 반환합니다.` },
+  { id:`M13`, type:`fill_blank`, difficulty:`medium`, title:`문자열 길이`,
+    question:`String s = "hello";
+int len = s._____(); // 문자열의 길이를 구하는 메소드`,
+    answer:{ JAVA:["length"], PYTHON:["len"], CPP:["length"] },
+    options:null, correctIndex:null,
+    explanation:`length()/len()으로 문자열 길이를 구합니다.` },
+  { id:`M14`, type:`multiple_choice`, difficulty:`medium`, title:`문자열 분할`,
+    question:`"a,b,c".split(",")의 결과 길이는?`,
+    answer:{ JAVA:["3"], PYTHON:["3"], CPP:["3"] },
+    options:["2", "3", "4", "1"], correctIndex:1,
+    explanation:`split()은 구분자로 문자열을 분할합니다.` },
+  { id:`M15`, type:`fill_blank`, difficulty:`medium`, title:`문자열 인덱스`,
+    question:`String s = "programming";
+char c = s._____(0); // 0번째 문자를 가져오는 메소드`,
+    answer:{ JAVA:["charAt"], PYTHON:["[0]"], CPP:["at"] },
+    options:null, correctIndex:null,
+    explanation:`charAt(인덱스)로 해당 위치 문자를 가져옵니다.` },
+  { id:`M16`, type:`multiple_choice`, difficulty:`medium`, title:`List 추가`,
+    question:`ArrayList에서 맨 끝에 요소를 추가하는 메소드는?`,
+    answer:{ JAVA:["add"], PYTHON:["append"], CPP:["push_back"] },
+    options:["insert", "append", "add", "push"], correctIndex:2,
+    explanation:`Java의 ArrayList는 add()를 사용합니다.` },
+  { id:`M17`, type:`fill_blank`, difficulty:`medium`, title:`List 크기`,
+    question:`ArrayList<Integer> list = new ArrayList<>();
+list.add(1); list.add(2);
+int size = list._____(); // 리스트의 크기를 구하는 메소드`,
+    answer:{ JAVA:["size"], PYTHON:["len"], CPP:["size"] },
+    options:null, correctIndex:null,
+    explanation:`size()로 컬렉션의 크기를 구합니다.` },
+  { id:`M18`, type:`multiple_choice`, difficulty:`medium`, title:`문자열 포함`,
+    question:`String s = "abcdef"; s.contains("cd")의 결과는?`,
+    answer:{ JAVA:["true"], PYTHON:["True"], CPP:["true"] },
+    options:["true", "false", "True", "False"], correctIndex:0,
+    explanation:`contains()는 부분 문자열 포함 여부를 반환합니다.` },
+  { id:`M19`, type:`fill_blank`, difficulty:`medium`, title:`문자열 변환`,
+    question:`int num = 42;
+String s = String._____(num); // 숫자를 문자열로 변환하는 메소드`,
+    answer:{ JAVA:["valueOf"], PYTHON:["str"], CPP:["to_string"] },
+    options:null, correctIndex:null,
+    explanation:`valueOf() 또는 toString()으로 변환합니다.` },
+  { id:`M20`, type:`multiple_choice`, difficulty:`medium`, title:`문자열 비교`,
+    question:`Java에서 문자열 내용을 비교할 때 사용하는 메소드는?`,
+    answer:{ JAVA:["equals"], PYTHON:["=="], CPP:["=="] },
+    options:["==", "equals", "compare", "match"], correctIndex:1,
+    explanation:`Java에서는 equals()로 내용을 비교합니다.` },
+  { id:`X11`, type:`fill_blank`, difficulty:`medium`, title:`StringBuilder`,
+    question:`StringBuilder sb = new StringBuilder();
+sb._____("hello"); // 문자열을 끝에 추가하는 메소드`,
+    answer:{ JAVA:["append"], PYTHON:["append"], CPP:["append"] },
+    options:null, correctIndex:null,
+    explanation:`append()로 문자열을 추가합니다.` },
+  { id:`X12`, type:`multiple_choice`, difficulty:`medium`, title:`substring`,
+    question:`"hello".substring(1, 3)의 결과는?`,
+    answer:{ JAVA:["el"], PYTHON:["el"], CPP:["el"] },
+    options:["el", "ell", "hel", "lo"], correctIndex:0,
+    explanation:`substring(1,3)은 1번 인덱스부터 3번 전까지, 즉 "el"입니다.` },
+  { id:`X13`, type:`fill_blank`, difficulty:`medium`, title:`toCharArray`,
+    question:`String s = "abc";
+char[] arr = s._____(); // 문자열을 문자 배열로 변환하는 메소드`,
+    answer:{ JAVA:["toCharArray"], PYTHON:["list"], CPP:["c_str"] },
+    options:null, correctIndex:null,
+    explanation:`toCharArray()로 문자열을 char 배열로 변환합니다.` },
+  { id:`X14`, type:`multiple_choice`, difficulty:`medium`, title:`indexOf`,
+    question:`"banana".indexOf("na")의 결과는?`,
+    answer:{ JAVA:["2"], PYTHON:["2"], CPP:["2"] },
+    options:["1", "2", "3", "4"], correctIndex:1,
+    explanation:`"na"가 처음 등장하는 인덱스는 2입니다.` },
+  { id:`X15`, type:`fill_blank`, difficulty:`medium`, title:`trim`,
+    question:`String s = "  hello  ";
+String t = s._____(); // 양쪽 공백을 제거하는 메소드`,
+    answer:{ JAVA:["trim"], PYTHON:["strip"], CPP:["trim"] },
+    options:null, correctIndex:null,
+    explanation:`trim()/strip()으로 양쪽 공백을 제거합니다.` },
+  { id:`X16`, type:`multiple_choice`, difficulty:`medium`, title:`parseInt`,
+    question:`Integer.parseInt("123")의 결과는?`,
+    answer:{ JAVA:["123"], PYTHON:["123"], CPP:["123"] },
+    options:["123", "\"123\"", "NaN", "오류"], correctIndex:0,
+    explanation:`parseInt()는 문자열을 정수로 변환합니다.` },
+  { id:`X17`, type:`fill_blank`, difficulty:`medium`, title:`Collections.sort`,
+    question:`List<Integer> list = Arrays.asList(3,1,4);
+Collections._____(list); // 리스트를 정렬하는 메소드`,
+    answer:{ JAVA:["sort"], PYTHON:["sort"], CPP:["sort"] },
+    options:null, correctIndex:null,
+    explanation:`Collections.sort()로 List를 정렬합니다.` },
+  { id:`X18`, type:`multiple_choice`, difficulty:`medium`, title:`Math.min`,
+    question:`Math.min(10, 5, 8)의 결과는?`,
+    answer:{ JAVA:["5"], PYTHON:["5"], CPP:["5"] },
+    options:["10", "5", "8", "3"], correctIndex:1,
+    explanation:`Math.min()은 최솟값을 반환합니다.` },
+  { id:`X19`, type:`fill_blank`, difficulty:`medium`, title:`equalsIgnoreCase`,
+    question:`String a = "Hello";
+boolean same = a._____("hello"); // 대소문자 구분 없이 비교하는 메소드`,
+    answer:{ JAVA:["equalsIgnoreCase"], PYTHON:["lower()=="], CPP:["strcasecmp"] },
+    options:null, correctIndex:null,
+    explanation:`equalsIgnoreCase()는 대소문자를 무시하고 비교합니다.` },
+  { id:`X20`, type:`multiple_choice`, difficulty:`medium`, title:`replaceAll`,
+    question:`"aabbaabb".replaceAll("a", "x")의 결과는?`,
+    answer:{ JAVA:["xxbbxxbb"], PYTHON:["xxbbxxbb"], CPP:["xxbbxxbb"] },
+    options:["xxbbxxbb", "xxbbaabb", "aabbaabb", "xxbbaaxb"], correctIndex:0,
+    explanation:`replaceAll()은 모든 일치하는 문자열을 대체합니다.` },
+  { id:`H01`, type:`multiple_choice`, difficulty:`hard`, title:`포인터 결과`,
+    question:`C++에서 int a=10; int* p=&a; cout<<*p; 의 출력값은?`,
+    answer:{ JAVA:["10"], PYTHON:["10"], CPP:["10"] },
+    options:["10", "주소값", "a", "오류 발생"], correctIndex:0,
+    explanation:`*p는 p가 가리키는 주소의 값을 반환합니다.` },
+  { id:`H02`, type:`short_answer`, difficulty:`hard`, title:`2진수 변환`,
+    question:`10진수 10을 2진수로 변환하면? (숫자만)`,
+    answer:{ JAVA:["1010"], PYTHON:["1010"], CPP:["1010"] },
+    options:null, correctIndex:null,
+    explanation:`10 = 8+2 = 1010₂ 입니다.` },
+  { id:`H03`, type:`multiple_choice`, difficulty:`hard`, title:`시간복잡도`,
+    question:`버블 정렬의 평균 시간복잡도는?`,
+    answer:{ JAVA:["O(n²)"], PYTHON:["O(n²)"], CPP:["O(n²)"] },
+    options:["O(n)", "O(n log n)", "O(n²)", "O(2ⁿ)"], correctIndex:2,
+    explanation:`버블 정렬은 이중 반복문으로 O(n²)입니다.` },
+  { id:`H04`, type:`fill_blank`, difficulty:`hard`, title:`참조 반환`,
+    question:`int& ref = x; ref = 5; // x의 값은? (숫자만)`,
+    answer:{ JAVA:["5"], PYTHON:["5"], CPP:["5"] },
+    options:null, correctIndex:null,
+    explanation:`참조 변수 ref는 x의 별칭입니다.` },
+  { id:`H05`, type:`multiple_choice`, difficulty:`hard`, title:`DFS 자료구조`,
+    question:`그래프를 DFS로 방문할 때 사용하는 자료구조는?`,
+    answer:{ JAVA:["Stack"], PYTHON:["스택"], CPP:["Stack"] },
+    options:["Queue", "Stack", "Heap", "Array"], correctIndex:1,
+    explanation:`DFS는 스택(또는 재귀호출)을 사용합니다.` },
+  { id:`H06`, type:`short_answer`, difficulty:`hard`, title:`산술 결과`,
+    question:`int a=7, b=3; a/b + a%b 의 결과값은? (숫자만)`,
+    answer:{ JAVA:["3"], PYTHON:["3"], CPP:["3"] },
+    options:null, correctIndex:null,
+    explanation:`7/3=2, 7%3=1, 2+1=3 입니다.` },
+  { id:`H07`, type:`multiple_choice`, difficulty:`hard`, title:`DP 핵심`,
+    question:`동적계획법(DP)의 핵심 특징은?`,
+    answer:{ JAVA:["Memoization"], PYTHON:["메모이제이션"], CPP:["Memoization"] },
+    options:["분할정복", "메모이제이션", "백트래킹", "브루트포스"], correctIndex:1,
+    explanation:`DP는 계산 결과를 저장(메모이제이션)하여 중복 계산을 피합니다.` },
+  { id:`H08`, type:`short_answer`, difficulty:`hard`, title:`비트연산`,
+    question:`5 & 3 의 결과값은? (비트 AND) (숫자만)`,
+    answer:{ JAVA:["1"], PYTHON:["1"], CPP:["1"] },
+    options:null, correctIndex:null,
+    explanation:`5=101₂, 3=011₂, AND 결과는 001₂=1 입니다.` },
+  { id:`H09`, type:`fill_blank`, difficulty:`hard`, title:`포인터 연산`,
+    question:`int arr[] = {1,2,3}; cout << *(arr+1); // 출력값은? (숫자만)`,
+    answer:{ JAVA:["2"], PYTHON:["2"], CPP:["2"] },
+    options:null, correctIndex:null,
+    explanation:`arr+1은 두번째 요소를 가리키며 값은 2입니다.` },
+  { id:`H10`, type:`short_answer`, difficulty:`hard`, title:`정렬 결과`,
+    question:`{3,1,4,1,5}를 버블정렬 1회전 후 배열은? (쉼표로 구분)`,
+    answer:{ JAVA:["1,3,1,4,5"], PYTHON:["1,3,1,4,5"], CPP:["1,3,1,4,5"] },
+    options:null, correctIndex:null,
+    explanation:`1회전 시 가장 큰 5가 끝으로 이동합니다.` },
+  { id:`H11`, type:`multiple_choice`, difficulty:`hard`, title:`이진탐색 전제`,
+    question:`이진 탐색이 동작하려면 데이터가 어떤 상태여야 하나?`,
+    answer:{ JAVA:["정렬된 상태"], PYTHON:["정렬된 상태"], CPP:["정렬된 상태"] },
+    options:["정렬된 상태", "랜덤 상태", "역순 상태", "중복 없는 상태"], correctIndex:0,
+    explanation:`이진 탐색은 정렬된 데이터에서만 사용할 수 있습니다.` },
+  { id:`H12`, type:`short_answer`, difficulty:`hard`, title:`이진탐색 복잡도`,
+    question:`이진 탐색의 시간복잡도는? (예: O(log n))`,
+    answer:{ JAVA:["O(log n)"], PYTHON:["O(log n)"], CPP:["O(log n)"] },
+    options:null, correctIndex:null,
+    explanation:`탐색 범위를 절반씩 줄여 O(log n)입니다.` },
+  { id:`H13`, type:`fill_blank`, difficulty:`hard`, title:`비트 시프트`,
+    question:`1 << _____ 는 8이다. (숫자만)`,
+    answer:{ JAVA:["3"], PYTHON:["3"], CPP:["3"] },
+    options:null, correctIndex:null,
+    explanation:`1을 3번 왼쪽 시프트하면 8입니다.` },
+  { id:`H14`, type:`multiple_choice`, difficulty:`hard`, title:`BFS`,
+    question:`무가중치 그래프에서 최단 경로를 찾을 때 사용하는 탐색은?`,
+    answer:{ JAVA:["BFS"], PYTHON:["BFS"], CPP:["BFS"] },
+    options:["DFS", "BFS", "DP", "Greedy"], correctIndex:1,
+    explanation:`무가중치 그래프에서는 BFS가 최단 경로를 보장합니다.` },
+  { id:`H15`, type:`short_answer`, difficulty:`hard`, title:`ASCII`,
+    question:`문자 \`A\`의 ASCII 값은? (숫자만)`,
+    answer:{ JAVA:["65"], PYTHON:["65"], CPP:["65"] },
+    options:null, correctIndex:null,
+    explanation:`대문자 A의 ASCII 코드는 65입니다.` },
+  { id:`H16`, type:`fill_blank`, difficulty:`hard`, title:`모듈러`,
+    question:`17 % 5 = _____ (숫자만)`,
+    answer:{ JAVA:["2"], PYTHON:["2"], CPP:["2"] },
+    options:null, correctIndex:null,
+    explanation:`17 = 15 + 2 이므로 나머지는 2입니다.` },
+  { id:`H17`, type:`multiple_choice`, difficulty:`hard`, title:`키-값 저장`,
+    question:`키-값 쌍을 저장하는 자료구조는?`,
+    answer:{ JAVA:["HashMap"], PYTHON:["dict"], CPP:["map"] },
+    options:["Stack", "Queue", "Map", "Array"], correctIndex:2,
+    explanation:`HashMap/dict/map은 키-값 쌍을 저장합니다.` },
+  { id:`H18`, type:`short_answer`, difficulty:`hard`, title:`스택 오버플로우`,
+    question:`재귀 호출이 너무 깊어질 때 발생하는 오류는? (영문)`,
+    answer:{ JAVA:["stack overflow"], PYTHON:["stack overflow"], CPP:["stack overflow"] },
+    options:null, correctIndex:null,
+    explanation:`호출 스택이 넘치면 StackOverflowError가 발생합니다.` },
+  { id:`H19`, type:`fill_blank`, difficulty:`hard`, title:`비트 AND`,
+    question:`5 & 3 = _____ (숫자만)`,
+    answer:{ JAVA:["1"], PYTHON:["1"], CPP:["1"] },
+    options:null, correctIndex:null,
+    explanation:`5=101, 3=011, AND 결과는 001=1입니다.` },
+  { id:`H20`, type:`multiple_choice`, difficulty:`hard`, title:`DP 핵심`,
+    question:`동적계획법의 핵심은?`,
+    answer:{ JAVA:["중복 계산 저장"], PYTHON:["중복 계산 저장"], CPP:["중복 계산 저장"] },
+    options:["중복 계산 저장", "무한 반복", "랜덤 탐색", "파일 입출력"], correctIndex:0,
+    explanation:`중복 계산을 저장해 재사용합니다.` },
+  { id:`X21`, type:`multiple_choice`, difficulty:`hard`, title:`퀵정렬 평균`,
+    question:`퀵 정렬의 평균 시간복잡도는?`,
+    answer:{ JAVA:["O(n log n)"], PYTHON:["O(n log n)"], CPP:["O(n log n)"] },
+    options:["O(n)", "O(n log n)", "O(n²)", "O(2ⁿ)"], correctIndex:1,
+    explanation:`퀵 정렬의 평균 시간복잡도는 O(n log n)입니다.` },
+  { id:`X22`, type:`short_answer`, difficulty:`hard`, title:`힙`,
+    question:`최소값을 O(1)에 조회할 수 있는 자료구조는? (영문)`,
+    answer:{ JAVA:["heap"], PYTHON:["heap"], CPP:["heap"] },
+    options:null, correctIndex:null,
+    explanation:`Min-Heap은 루트에 최소값이 있어 O(1) 조회가 가능합니다.` },
+  { id:`X23`, type:`fill_blank`, difficulty:`hard`, title:`다익스트라`,
+    question:`양의 가중치 그래프에서 최단 경로를 찾는 알고리즘은 _____ 알고리즘이다.`,
+    answer:{ JAVA:["Dijkstra"], PYTHON:["Dijkstra"], CPP:["Dijkstra"] },
+    options:null, correctIndex:null,
+    explanation:`다익스트라 알고리즘은 양의 가중치 그래프에서 사용됩니다.` },
+  { id:`X24`, type:`multiple_choice`, difficulty:`hard`, title:`O(1) 접근`,
+    question:`임의의 인덱스에 O(1)로 접근 가능한 자료구조는?`,
+    answer:{ JAVA:["Array"], PYTHON:["Array"], CPP:["Array"] },
+    options:["LinkedList", "Array", "Tree", "Stack"], correctIndex:1,
+    explanation:`배열은 인덱스를 통한 O(1) 임의 접근이 가능합니다.` },
+  { id:`X25`, type:`fill_blank`, difficulty:`hard`, title:`우선순위 큐`,
+    question:`PriorityQueue는 _____ 자료구조를 기반으로 구현된다.`,
+    answer:{ JAVA:["Heap"], PYTHON:["Heap"], CPP:["Heap"] },
+    options:null, correctIndex:null,
+    explanation:`PriorityQueue는 힙(Heap)을 기반으로 합니다.` },
+  { id:`X26`, type:`multiple_choice`, difficulty:`hard`, title:`Set 특징`,
+    question:`HashSet의 특징은?`,
+    answer:{ JAVA:["중복 불가"], PYTHON:["중복 불가"], CPP:["중복 불가"] },
+    options:["중복 가능", "중복 불가", "정렬 보장", "순서 보장"], correctIndex:1,
+    explanation:`HashSet은 중복을 허용하지 않습니다.` },
+  { id:`X27`, type:`fill_blank`, difficulty:`hard`, title:`인터페이스 구현`,
+    question:`class MyList _____ List { ... } // 인터페이스를 구현할 때 사용하는 키워드`,
+    answer:{ JAVA:["implements"], PYTHON:["(List)"], CPP:[": public"] },
+    options:null, correctIndex:null,
+    explanation:`Java는 implements, Python은 상속, C++은 : public을 사용합니다.` },
+  { id:`X28`, type:`multiple_choice`, difficulty:`hard`, title:`AVL 트리`,
+    question:`AVL 트리는 어떤 성질을 만족하는 이진 탐색 트리인가?`,
+    answer:{ JAVA:["균형"], PYTHON:["균형"], CPP:["균형"] },
+    options:["균형", "완전", "포화", "이상"], correctIndex:0,
+    explanation:`AVL 트리는 균형 이진 탐색 트리입니다.` },
+  { id:`X29`, type:`fill_blank`, difficulty:`hard`, title:`Comparator`,
+    question:`Collections.sort(list, new _____() { ... }); // 정렬 기준을 커스텀하게 지정하는 인터페이스`,
+    answer:{ JAVA:["Comparator"], PYTHON:["key"], CPP:["compare"] },
+    options:null, correctIndex:null,
+    explanation:`Comparator 인터페이스로 정렬 기준을 정의합니다.` },
+  { id:`X30`, type:`multiple_choice`, difficulty:`hard`, title:`플로이드-워셜`,
+    question:`모든 쌍 최단 경로를 구하는 알고리즘은?`,
+    answer:{ JAVA:["Floyd-Warshall"], PYTHON:["Floyd-Warshall"], CPP:["Floyd-Warshall"] },
+    options:["Dijkstra", "Floyd-Warshall", "Prim", "Kruskal"], correctIndex:1,
+    explanation:`Floyd-Warshall은 모든 정점 쌍 간 최단 경로를 구합니다.` },
+];
 
-const problems = {
-  '쉬움': [
-    {
-      id: 'E01',
-      title: 'A+B',
-      desc: '두 정수 A와 B를 입력받은 다음, A+B를 출력하는 프로그램을 작성하시오.',
-      inputExample: '1 2',
-      outputExample: '3',
-      solutionJAVA: `import java.util.Scanner;
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int a = sc.nextInt();
-        int b = sc.nextInt();
-        System.out.println(a + b);
-    }
-}`
-    },
-    {
-      id: 'E02',
-      title: '별 찍기 - 1',
-      desc: '첫째 줄에는 별 1개, 둘째 줄에는 별 2개, N번째 줄에는 별 N개를 찍는 문제를 만들어 보세요.',
-      inputExample: '5',
-      outputExample: '*\n**\n***\n****\n*****',
-      solutionJAVA: `import java.util.Scanner;
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        for (int i = 1; i <= n; i++) {
-            for (int j = 0; j < i; j++) System.out.print("*");
-            System.out.println();
-        }
-    }
-}`
-    },
-    {
-      id: 'E03',
-      title: '구구단',
-      desc: 'N을 입력받은 뒤, 구구단 N단을 출력하는 프로그램을 작성하시오.',
-      inputExample: '2',
-      outputExample: '2 * 1 = 2\n2 * 2 = 4\n...\n2 * 9 = 18',
-      solutionJAVA: `import java.util.Scanner;
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        for (int i = 1; i <= 9; i++)
-            System.out.println(n + " * " + i + " = " + n * i);
-    }
-}`
-    },
-    {
-      id: 'E04',
-      title: '최댓값',
-      desc: '9개의 서로 다른 자연수가 주어질 때, 이들 중 최댓값을 찾고 그 최댓값이 몇 번째 수인지를 구하는 프로그램을 작성하시오.',
-      inputExample: '3\n29\n38\n12\n57\n74\n40\n85\n61',
-      outputExample: '85\n8',
-      solutionJAVA: `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int max = 0, idx = 0;
-        for (int i = 1; i <= 9; i++) {
-            int n = sc.nextInt();
-            if (n > max) {
-                max = n;
-                idx = i;
-            }
-        }
-        System.out.println(max);
-        System.out.println(idx);
-    }
-}`
-    },
-    {
-      id: 'E05',
-      title: 'OX퀴즈',
-      desc: 'OX퀴즈의 결과가 주어졌을 때, 점수를 구하는 프로그램을 작성하시오. 연속으로 맞추면 가산점이 붙습니다.',
-      inputExample: 'OOXXOXXOOO',
-      outputExample: '10',
-      solutionJAVA: `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String s = sc.next();
-        int score = 0, combo = 0;
-        for (char c : s.toCharArray()) {
-            if (c == 'O') {
-                combo++;
-                score += combo;
-            } else {
-                combo = 0;
-            }
-        }
-        System.out.println(score);
-    }
-}`
-    },
-    {
-      id: 'E06',
-      title: '평균은 넘겠지',
-      desc: '학생들의 점수가 주어졌을 때, 평균을 넘는 학생의 비율을 반올림하여 소수점 셋째 자리까지 출력하시오.',
-      inputExample: '5\n50 50 70 80 100',
-      outputExample: '40.000%',
-      solutionJAVA: `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int[] scores = new int[n];
-        int sum = 0;
-        for (int i = 0; i < n; i++) {
-            scores[i] = sc.nextInt();
-            sum += scores[i];
-        }
-        double avg = (double) sum / n;
-        int cnt = 0;
-        for (int s : scores) if (s > avg) cnt++;
-        System.out.println(String.format("%.3f%%", 100.0 * cnt / n));
-    }
-}`
-    },
-    {
-      id: 'E07',
-      title: '알파벳 찾기',
-      desc: '알파벳 소문자로만 이루어진 단어 S가 주어졌을 때, 각 알파벳이 단어에 포함되어 있는지 아닌지를 구하는 프로그램을 작성하시오.',
-      inputExample: 'baekjoon',
-      outputExample: '1 0 -1 ...',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String s = sc.next();
-        int[] pos = new int[26];
-        Arrays.fill(pos, -1);
-        for (int i = 0; i < s.length(); i++) {
-            int idx = s.charAt(i) - 'a';
-            if (pos[idx] == -1) pos[idx] = i;
-        }
-        for (int p : pos) System.out.print(p + " ");
-    }
-}`
-    },
-    {
-      id: 'E08',
-      title: '문자열 반복',
-      desc: '문자열 S를 입력받은 후에, 각 문자를 R번 반복해 새 문자열 P를 만든 후 출력하는 프로그램을 작성하시오.',
-      inputExample: '3 ABC',
-      outputExample: 'AAABBBCCC',
-      solutionJAVA: `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int r = sc.nextInt();
-        String s = sc.next();
-        StringBuilder sb = new StringBuilder();
-        for (char c : s.toCharArray())
-            for (int i = 0; i < r; i++) sb.append(c);
-        System.out.println(sb);
-    }
-}`
-    },
-    {
-      id: 'E09',
-      title: '단어의 개수',
-      desc: '영어 대소문자와 공백으로 이루어진 문자열이 주어진다. 이 문자열에는 몇 개의 단어가 있을까?',
-      inputExample: 'The Curious Case of Benjamin Button',
-      outputExample: '6',
-      solutionJAVA: `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String s = sc.nextLine().trim();
-        if (s.isEmpty()) { System.out.println(0); return; }
-        int cnt = 1;
-        for (char c : s.toCharArray()) if (c == ' ') cnt++;
-        System.out.println(cnt);
-    }
-}`
-    },
-    {
-      id: 'E10',
-      title: '상수',
-      desc: '상근이의 동생 상수는 수학을 잘 하지만 수를 거꾸로 읽는 버릇이 있다. 두 수를 거꾸로 읽어 더 큰 수를 출력하시오.',
-      inputExample: '734 893',
-      outputExample: '437',
-      solutionJAVA: `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int a = Integer.parseInt(new StringBuilder(sc.next()).reverse().toString());
-        int b = Integer.parseInt(new StringBuilder(sc.next()).reverse().toString());
-        System.out.println(Math.max(a, b));
-    }
-}`
-    }
-  ],
-  '보통': [
-    {
-      id: 'M01',
-      title: '체스판 다시 칠하기',
-      desc: '8x8 체스판을 만드는데, 입력으로 주어지는 MxN 보드를 잘라 8x8로 만들 때 다시 칠해야 하는 정사각형 개수의 최솟값을 구하시오.',
-      inputExample: '8 8\nWBWBWBWB\nBWBWBWBW\n...',
-      outputExample: '0',
-      solutionJAVA: `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt(), m = sc.nextInt();
-        sc.nextLine();
-        char[][] board = new char[n][m];
-        for (int i = 0; i < n; i++) {
-            String line = sc.nextLine();
-            for (int j = 0; j < m; j++)
-                board[i][j] = line.charAt(j);
-        }
-        int min = 64;
-        for (int r = 0; r <= n - 8; r++) {
-            for (int c = 0; c <= m - 8; c++) {
-                int cntW = 0, cntB = 0;
-                for (int i = 0; i < 8; i++) {
-                    for (int j = 0; j < 8; j++) {
-                        char w = ((i + j) % 2 == 0) ? 'W' : 'B';
-                        char b = ((i + j) % 2 == 0) ? 'B' : 'W';
-                        if (board[r + i][c + j] != w) cntW++;
-                        if (board[r + i][c + j] != b) cntB++;
-                    }
-                }
-                min = Math.min(min, Math.min(cntW, cntB));
-            }
-        }
-        System.out.println(min);
-    }
-}`
-    },
-    {
-      id: 'M03',
-      title: '분해합',
-      desc: '어떤 자연수 N이 주어졌을 때, N의 분해합은 N과 N을 이루는 각 자리수의 합이다. N을 입력했을 때 가장 작은 생성자를 구하시오.',
-      inputExample: '216',
-      outputExample: '198',
-      solutionJAVA: `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int result = 0;
-        for (int i = 1; i < n; i++) {
-            int sum = i, temp = i;
-            while (temp > 0) {
-                sum += temp % 10;
-                temp /= 10;
-            }
-            if (sum == n) { result = i; break; }
-        }
-        System.out.println(result);
-    }
-}`
-    },
-    {
-      id: 'M04',
-      title: '블랙잭',
-      desc: 'N장의 카드 중 3장을 골라 합이 M을 넘지 않으면서 M과 최대한 가깝게 만드는 값을 구하시오.',
-      inputExample: '5 21\n5 6 7 8 9',
-      outputExample: '21',
-      solutionJAVA: `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt(), m = sc.nextInt();
-        int[] cards = new int[n];
-        for (int i = 0; i < n; i++) cards[i] = sc.nextInt();
-        int max = 0;
-        for (int i = 0; i < n - 2; i++)
-            for (int j = i + 1; j < n - 1; j++)
-                for (int k = j + 1; k < n; k++) {
-                    int sum = cards[i] + cards[j] + cards[k];
-                    if (sum <= m && sum > max) max = sum;
-                }
-        System.out.println(max);
-    }
-}`
-    },
-    {
-      id: 'M05',
-      title: '스택 수열',
-      desc: '1부터 n까지의 수를 스택에 넣었다가 뽑아 늘어놓음으로써, 주어진 수열을 만들 수 있는지 확인하고 연산을 출력하시오.',
-      inputExample: '8\n4 3 6 8 7 5 2 1',
-      outputExample: '+ + + + - - + + - + + - - - - -',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int[] seq = new int[n];
-        for (int i = 0; i < n; i++) seq[i] = sc.nextInt();
-        Stack<Integer> stack = new Stack<>();
-        StringBuilder sb = new StringBuilder();
-        int cur = 1;
-        for (int x : seq) {
-            while (cur <= x) {
-                stack.push(cur++);
-                sb.append("+\\n");
-            }
-            if (!stack.isEmpty() && stack.peek() == x) {
-                stack.pop();
-                sb.append("-\\n");
-            } else {
-                System.out.println("NO");
-                return;
-            }
-        }
-        System.out.print(sb);
-    }
-}`
-    },
-    {
-      id: 'M06',
-      title: '프린터 큐',
-      desc: '중요도가 높은 문서를 먼저 인쇄하는 프린터에서, 특정 문서가 몇 번째로 인쇄되는지 알아내시오.',
-      inputExample: '1\n4 2\n1 2 3 4',
-      outputExample: '2',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int t = sc.nextInt();
-        while (t-- > 0) {
-            int n = sc.nextInt(), m = sc.nextInt();
-            Queue<int[]> q = new LinkedList<>();
-            PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
-            for (int i = 0; i < n; i++) {
-                int p = sc.nextInt();
-                q.offer(new int[]{i, p});
-                pq.offer(p);
-            }
-            int cnt = 0;
-            while (!q.isEmpty()) {
-                int[] cur = q.poll();
-                if (cur[1] == pq.peek()) {
-                    pq.poll();
-                    cnt++;
-                    if (cur[0] == m) { System.out.println(cnt); break; }
-                } else {
-                    q.offer(cur);
-                }
-            }
-        }
-    }
-}`
-    },
-    {
-      id: 'M07',
-      title: '공통 명단',
-      desc: '두 개의 명단이 주어질 때, 두 명단에 모두 등장하는 이름을 사전순으로 출력하시오.',
-      inputExample: '3 4\nohhenrie\n...',
-      outputExample: '2\n...',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt(), m = sc.nextInt();
-        sc.nextLine();
-        Set<String> set = new HashSet<>();
-        for (int i = 0; i < n; i++) set.add(sc.nextLine());
-        List<String> result = new ArrayList<>();
-        for (int i = 0; i < m; i++) {
-            String name = sc.nextLine();
-            if (set.contains(name)) result.add(name);
-        }
-        Collections.sort(result);
-        System.out.println(result.size());
-        for (String s : result) System.out.println(s);
-    }
-}`
-    },
-    {
-      id: 'M08',
-      title: '나이순 정렬',
-      desc: '회원들을 나이가 증가하는 순으로, 나이가 같으면 먼저 가입한 사람이 앞에 오는 순서로 정렬하는 프로그램을 작성하시오.',
-      inputExample: '3\n21 Junkyu\n21 Dohyun\n20 Sunyoung',
-      outputExample: '20 Sunyoung\n21 Junkyu\n21 Dohyun',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        String[][] arr = new String[n][2];
-        for (int i = 0; i < n; i++) {
-            arr[i][0] = sc.next();
-            arr[i][1] = sc.next();
-        }
-        Arrays.sort(arr, (a, b) -> Integer.parseInt(a[0]) - Integer.parseInt(b[0]));
-        for (String[] p : arr) System.out.println(p[0] + " " + p[1]);
-    }
-}`
-    },
-    {
-      id: 'M09',
-      title: '좌표 정렬하기',
-      desc: '2차원 평면 위의 점 N개가 주어진다. 좌표를 x좌표가 증가하는 순으로, x좌표가 같으면 y좌표가 증가하는 순서로 정렬한 다음 출력하는 프로그램을 작성하시오.',
-      inputExample: '5\n3 4\n1 1\n1 -1\n2 2\n3 3',
-      outputExample: '1 -1\n1 1\n2 2\n3 3\n3 4',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int[][] pts = new int[n][2];
-        for (int i = 0; i < n; i++) {
-            pts[i][0] = sc.nextInt();
-            pts[i][1] = sc.nextInt();
-        }
-        Arrays.sort(pts, (a, b) -> a[0] == b[0] ? a[1] - b[1] : a[0] - b[0]);
-        for (int[] p : pts) System.out.println(p[0] + " " + p[1]);
-    }
-}`
-    },
-    {
-      id: 'M10',
-      title: '수 찾기',
-      desc: 'N개의 정수 A[1], A[2], ..., A[N]이 주어져 있을 때, 이 안에 X라는 정수가 존재하는지 알아내는 프로그램을 작성하시오.',
-      inputExample: '5\n4 1 5 2 3\n5\n1 3 7 9 5',
-      outputExample: '1\n1\n0\n0\n1',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int[] arr = new int[n];
-        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();
-        Arrays.sort(arr);
-        int m = sc.nextInt();
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < m; i++) {
-            if (Arrays.binarySearch(arr, sc.nextInt()) >= 0)
-                sb.append("1\\n");
-            else
-                sb.append("0\\n");
-        }
-        System.out.print(sb);
-    }
-}`
-    },
-    {
-      id: 'M02',
-      title: '직사각형에서 탈출',
-      desc: '현재 (x, y)에 있을 때 직사각형의 경계선까지 가는 거리의 최솟값을 구하시오.',
-      inputExample: '6 2 10 3',
-      outputExample: '1',
-      solutionJAVA: `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int x = sc.nextInt(), y = sc.nextInt();
-        int w = sc.nextInt(), h = sc.nextInt();
-        System.out.println(Math.min(Math.min(x, w - x), Math.min(y, h - y)));
-    }
-}`
-    }
-  ],
-  '어려움': [
-    {
-      id: 'H01',
-      title: '토마토',
-      desc: '창고에 보관되는 토마토가 모두 익을 때까지의 최소 날짜를 구하시오. 익은 토마토는 인접한 곳의 토마토에 영향을 준다.',
-      inputExample: '6 4\n0 0 0 0 0 0\n0 0 0 0 0 0\n0 0 0 0 0 0\n0 0 0 0 0 1',
-      outputExample: '8',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    static int m, n, h;
-    static int[][][] box;
-    static int[] dx = {1, -1, 0, 0, 0, 0};
-    static int[] dy = {0, 0, 1, -1, 0, 0};
-    static int[] dz = {0, 0, 0, 0, 1, -1};
-
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        m = sc.nextInt(); n = sc.nextInt(); h = sc.nextInt();
-        box = new int[h][n][m];
-        Queue<int[]> q = new LinkedList<>();
-        int raw = 0;
-        for (int z = 0; z < h; z++)
-            for (int y = 0; y < n; y++)
-                for (int x = 0; x < m; x++) {
-                    box[z][y][x] = sc.nextInt();
-                    if (box[z][y][x] == 1) q.add(new int[]{z, y, x});
-                    else if (box[z][y][x] == 0) raw++;
-                }
-        if (raw == 0) { System.out.println(0); return; }
-        int days = -1;
-        while (!q.isEmpty()) {
-            int size = q.size();
-            for (int i = 0; i < size; i++) {
-                int[] cur = q.poll();
-                for (int d = 0; d < 6; d++) {
-                    int nz = cur[0] + dz[d], ny = cur[1] + dy[d], nx = cur[2] + dx[d];
-                    if (nz >= 0 && nz < h && ny >= 0 && ny < n && nx >= 0 && nx < m && box[nz][ny][nx] == 0) {
-                        box[nz][ny][nx] = 1;
-                        q.add(new int[]{nz, ny, nx});
-                        raw--;
-                    }
-                }
-            }
-            days++;
-        }
-        System.out.println(raw == 0 ? days : -1);
-    }
-}`
-    },
-    {
-      id: 'H02',
-      title: 'Z',
-      desc: '2^N × 2^N인 2차원 배열을 Z모양으로 탐색할 때, r행 c열을 몇 번째로 방문하는지 출력하는 프로그램을 작성하시오.',
-      inputExample: '2 3 1',
-      outputExample: '11',
-      solutionJAVA: `import java.util.Scanner;
-
-public class Main {
-    static int r, c, cnt = 0;
-
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        r = sc.nextInt();
-        c = sc.nextInt();
-        solve(0, 0, (int) Math.pow(2, n));
-        System.out.println(cnt);
-    }
-
-    static void solve(int x, int y, int size) {
-        if (size == 1) return;
-        int half = size / 2;
-        int area = half * half;
-        if (r < x + half && c < y + half) {
-            solve(x, y, half);
-        } else if (r < x + half && c >= y + half) {
-            cnt += area;
-            solve(x, y + half, half);
-        } else if (r >= x + half && c < y + half) {
-            cnt += area * 2;
-            solve(x + half, y, half);
-        } else {
-            cnt += area * 3;
-            solve(x + half, y + half, half);
-        }
-    }
-}`
-    },
-    {
-      id: 'H03',
-      title: '연구소',
-      desc: 'N×M인 지도에서 0은 빈 칸, 1은 벽, 2는 바이러스이다. 벽을 꼭 3개 세워 바이러스가 퍼질 수 없는 안전 영역의 최대 크기를 구하시오.',
-      inputExample: '4 6\n... (연구소 지도)',
-      outputExample: '9',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    static int n, m, max = 0;
-    static int[][] map;
-
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        n = sc.nextInt(); m = sc.nextInt();
-        map = new int[n][m];
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < m; j++)
-                map[i][j] = sc.nextInt();
-        wall(0);
-        System.out.println(max);
-    }
-
-    static void wall(int cnt) {
-        if (cnt == 3) { virus(); return; }
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < m; j++)
-                if (map[i][j] == 0) {
-                    map[i][j] = 1;
-                    wall(cnt + 1);
-                    map[i][j] = 0;
-                }
-    }
-
-    static void virus() {
-        int[][] copy = new int[n][m];
-        Queue<int[]> q = new LinkedList<>();
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < m; j++) {
-                copy[i][j] = map[i][j];
-                if (copy[i][j] == 2) q.offer(new int[]{i, j});
-            }
-        int[] dx = {0, 0, -1, 1}, dy = {-1, 1, 0, 0};
-        while (!q.isEmpty()) {
-            int[] cur = q.poll();
-            for (int d = 0; d < 4; d++) {
-                int nx = cur[0] + dx[d], ny = cur[1] + dy[d];
-                if (nx >= 0 && ny >= 0 && nx < n && ny < m && copy[nx][ny] == 0) {
-                    copy[nx][ny] = 2;
-                    q.offer(new int[]{nx, ny});
-                }
-            }
-        }
-        int safe = 0;
-        for (int[] row : copy) for (int v : row) if (v == 0) safe++;
-        if (safe > max) max = safe;
-    }
-}`
-    },
-    {
-      id: 'H04',
-      title: '토마토',
-      desc: '창고에 보관된 토마토들이 며칠이 지나면 다 익게 되는지 최소 일수를 구하는 프로그램을 작성하시오. 3차원 배열을 고려하세요.',
-      inputExample: '5 3 1\n... (3D 창고)',
-      outputExample: '-1',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int m = sc.nextInt(), n = sc.nextInt(), h = sc.nextInt();
-        int[][][] box = new int[h][n][m];
-        Queue<int[]> q = new LinkedList<>();
-        int unripe = 0;
-        for (int i = 0; i < h; i++)
-            for (int j = 0; j < n; j++)
-                for (int k = 0; k < m; k++) {
-                    box[i][j][k] = sc.nextInt();
-                    if (box[i][j][k] == 1) q.offer(new int[]{i, j, k});
-                    else if (box[i][j][k] == 0) unripe++;
-                }
-        if (unripe == 0) { System.out.println(0); return; }
-        int[] dz = {0, 0, 0, 0, -1, 1}, dx = {0, 0, -1, 1, 0, 0}, dy = {-1, 1, 0, 0, 0, 0};
-        int days = 0;
-        while (!q.isEmpty()) {
-            int size = q.size();
-            for (int s = 0; s < size; s++) {
-                int[] cur = q.poll();
-                for (int d = 0; d < 6; d++) {
-                    int nz = cur[0] + dz[d], nx = cur[1] + dx[d], ny = cur[2] + dy[d];
-                    if (nz >= 0 && nx >= 0 && ny >= 0 && nz < h && nx < n && ny < m && box[nz][nx][ny] == 0) {
-                        box[nz][nx][ny] = 1;
-                        unripe--;
-                        q.offer(new int[]{nz, nx, ny});
-                    }
-                }
-            }
-            days++;
-        }
-        System.out.println(unripe == 0 ? days - 1 : -1);
-    }
-}`
-    },
-    {
-      id: 'H05',
-      title: '벽 부수고 이동하기',
-      desc: 'N×M의 행렬에서 (1,1)에서 (N,M)으로 이동할 때 최단 경로를 구하시오. 벽을 한 개까지 부술 수 있습니다.',
-      inputExample: '6 4\n0100\n1110\n1000\n0000\n0111\n0000',
-      outputExample: '15',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt(), m = sc.nextInt();
-        sc.nextLine();
-        int[][] map = new int[n][m];
-        for (int i = 0; i < n; i++) {
-            String line = sc.nextLine();
-            for (int j = 0; j < m; j++)
-                map[i][j] = line.charAt(j) - '0';
-        }
-        int[][][] dist = new int[n][m][2];
-        for (int[][] a : dist) for (int[] b : a) Arrays.fill(b, -1);
-        Queue<int[]> q = new LinkedList<>();
-        q.offer(new int[]{0, 0, 0});
-        dist[0][0][0] = 1;
-        int[] dx = {0, 0, -1, 1}, dy = {-1, 1, 0, 0};
-        while (!q.isEmpty()) {
-            int[] cur = q.poll();
-            int x = cur[0], y = cur[1], b = cur[2];
-            if (x == n - 1 && y == m - 1) {
-                System.out.println(dist[x][y][b]);
-                return;
-            }
-            for (int d = 0; d < 4; d++) {
-                int nx = x + dx[d], ny = y + dy[d];
-                if (nx < 0 || ny < 0 || nx >= n || ny >= m) continue;
-                if (map[nx][ny] == 0 && dist[nx][ny][b] == -1) {
-                    dist[nx][ny][b] = dist[x][y][b] + 1;
-                    q.offer(new int[]{nx, ny, b});
-                }
-                if (map[nx][ny] == 1 && b == 0 && dist[nx][ny][1] == -1) {
-                    dist[nx][ny][1] = dist[x][y][b] + 1;
-                    q.offer(new int[]{nx, ny, 1});
-                }
-            }
-        }
-        System.out.println(-1);
-    }
-}`
-    },
-    {
-      id: 'H06',
-      title: '가장 긴 증가하는 부분 수열 2',
-      desc: '수열 A가 주어졌을 때, 가장 긴 증가하는 부분 수열의 길이를 구하시오. O(N log N) 풀이를 권장합니다.',
-      inputExample: '6\n10 20 10 30 20 50',
-      outputExample: '4',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int[] arr = new int[n];
-        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();
-        List<Integer> lis = new ArrayList<>();
-        for (int x : arr) {
-            int pos = Collections.binarySearch(lis, x);
-            if (pos < 0) pos = -(pos + 1);
-            if (pos == lis.size()) lis.add(x);
-            else lis.set(pos, x);
-        }
-        System.out.println(lis.size());
-    }
-}`
-    },
-    {
-      id: 'H07',
-      title: 'LCS',
-      desc: 'LCS(Longest Common Subsequence, 최장 공통 부분 수열) 문제는 두 수열이 주어졌을 때, 모두의 부분 수열이 되는 수열 중 가장 긴 것을 찾는 문제이다.',
-      inputExample: 'ACAYKP\nCAPCAK',
-      outputExample: '4',
-      solutionJAVA: `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String a = sc.nextLine(), b = sc.nextLine();
-        int[][] dp = new int[a.length() + 1][b.length() + 1];
-        for (int i = 1; i <= a.length(); i++)
-            for (int j = 1; j <= b.length(); j++)
-                if (a.charAt(i - 1) == b.charAt(j - 1))
-                    dp[i][j] = dp[i - 1][j - 1] + 1;
-                else
-                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
-        System.out.println(dp[a.length()][b.length()]);
-    }
-}`
-    },
-    {
-      id: 'H08',
-      title: '외판원 순회',
-      desc: '외판원이 한 도시에서 출발해 N개의 모든 도시를 한 번씩 방문하고 다시 원래 도시로 돌아오는 최소 비용을 구하시오. (TSP)',
-      inputExample: '4\n0 10 15 20\n5 0 9 10\n6 13 0 12\n8 8 9 0',
-      outputExample: '35',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    static int n;
-    static int[][] w, dp;
-    static final int INF = 16_000_000;
-
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        n = sc.nextInt();
-        w = new int[n][n];
-        dp = new int[n][1 << n];
-        for (int i = 0; i < n; i++) {
-            Arrays.fill(dp[i], -1);
-            for (int j = 0; j < n; j++)
-                w[i][j] = sc.nextInt();
-        }
-        System.out.println(tsp(0, 1));
-    }
-
-    static int tsp(int cur, int visited) {
-        if (visited == (1 << n) - 1)
-            return w[cur][0] == 0 ? INF : w[cur][0];
-        if (dp[cur][visited] != -1) return dp[cur][visited];
-        dp[cur][visited] = INF;
-        for (int next = 0; next < n; next++) {
-            if ((visited & (1 << next)) != 0 || w[cur][next] == 0) continue;
-            dp[cur][visited] = Math.min(dp[cur][visited],
-                tsp(next, visited | (1 << next)) + w[cur][next]);
-        }
-        return dp[cur][visited];
-    }
-}`
-    },
-    {
-      id: 'H09',
-      title: '네트워크 복구',
-      desc: 'N개의 컴퓨터와 M개의 회선이 주어질 때, 슈퍼컴퓨터가 다른 컴퓨터들과 통신하게 하기 위해 복구해야 하는 회선의 개수와 회선 번호를 구하시오.',
-      inputExample: '4 5\n... (간선 정보)',
-      outputExample: '3\n1 2\n2 4\n1 3',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    static class Edge implements Comparable<Edge> {
-        int to, cost;
-        Edge(int to, int cost) { this.to = to; this.cost = cost; }
-        public int compareTo(Edge o) { return this.cost - o.cost; }
-    }
-
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt(), m = sc.nextInt();
-        List<Edge>[] graph = new List[n + 1];
-        for (int i = 1; i <= n; i++) graph[i] = new ArrayList<>();
-        for (int i = 0; i < m; i++) {
-            int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();
-            graph[a].add(new Edge(b, c));
-            graph[b].add(new Edge(a, c));
-        }
-        int[] dist = new int[n + 1], prev = new int[n + 1];
-        Arrays.fill(dist, Integer.MAX_VALUE);
-        dist[1] = 0;
-        PriorityQueue<Edge> pq = new PriorityQueue<>();
-        pq.offer(new Edge(1, 0));
-        while (!pq.isEmpty()) {
-            Edge cur = pq.poll();
-            if (cur.cost > dist[cur.to]) continue;
-            for (Edge e : graph[cur.to]) {
-                if (dist[e.to] > dist[cur.to] + e.cost) {
-                    dist[e.to] = dist[cur.to] + e.cost;
-                    prev[e.to] = cur.to;
-                    pq.offer(new Edge(e.to, dist[e.to]));
-                }
-            }
-        }
-        int cnt = 0;
-        for (int i = 2; i <= n; i++) if (prev[i] != 0) cnt++;
-        System.out.println(cnt);
-        for (int i = 2; i <= n; i++)
-            if (prev[i] != 0) System.out.println(prev[i] + " " + i);
-    }
-}`
-    },
-    {
-      id: 'H10',
-      title: '최소비용 구하기 2',
-      desc: 'n개의 도시와 m개의 버스가 주어졌을 때, A에서 B까지 가는데 드는 최소 비용과 최소 비용을 갖는 경로에 포함된 도시의 개수, 도시를 순서대로 출력하시오.',
-      inputExample: '5\n8\n... (간선 정보)\n1 5',
-      outputExample: '7\n4\n1 2 3 5',
-      solutionJAVA: `import java.util.*;
-
-public class Main {
-    static class Edge implements Comparable<Edge> {
-        int to, cost;
-        Edge(int to, int cost) { this.to = to; this.cost = cost; }
-        public int compareTo(Edge o) { return this.cost - o.cost; }
-    }
-
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt(), m = sc.nextInt();
-        List<Edge>[] graph = new List[n + 1];
-        for (int i = 1; i <= n; i++) graph[i] = new ArrayList<>();
-        for (int i = 0; i < m; i++) {
-            int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();
-            graph[a].add(new Edge(b, c));
-        }
-        int start = sc.nextInt(), end = sc.nextInt();
-        int[] dist = new int[n + 1], prev = new int[n + 1];
-        Arrays.fill(dist, Integer.MAX_VALUE);
-        dist[start] = 0;
-        PriorityQueue<Edge> pq = new PriorityQueue<>();
-        pq.offer(new Edge(start, 0));
-        while (!pq.isEmpty()) {
-            Edge cur = pq.poll();
-            if (cur.cost > dist[cur.to]) continue;
-            for (Edge e : graph[cur.to]) {
-                if (dist[e.to] > dist[cur.to] + e.cost) {
-                    dist[e.to] = dist[cur.to] + e.cost;
-                    prev[e.to] = cur.to;
-                    pq.offer(new Edge(e.to, dist[e.to]));
-                }
-            }
-        }
-        System.out.println(dist[end]);
-        Stack<Integer> path = new Stack<>();
-        for (int v = end; v != 0; v = prev[v]) path.push(v);
-        System.out.println(path.size());
-        while (path.size() > 1) System.out.print(path.pop() + " ");
-        System.out.println(path.pop());
-    }
-}`
-    }
-  ]
-};
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = problems;
+}
