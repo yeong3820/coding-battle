@@ -32,7 +32,7 @@
         body { background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 16px 16px; }
         body::after { content:""; position:fixed; inset:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 2px); pointer-events:none; z-index:9999; }
 
-        .page-container { display:flex; flex-direction:column; height:100vh; padding:10px 18px 8px; gap:6px; position:relative; z-index:10; max-width:1280px; margin:0 auto; overflow:hidden; }
+        .page-container { display:flex; flex-direction:column; height:100vh; padding:5px 18px 5px; gap:4px; position:relative; z-index:10; max-width:1280px; margin:0 auto; overflow:hidden; }
 
         .pixel-card-header { background: var(--px-surface-light); border:4px solid var(--px-border); border-bottom:none; padding:6px 12px; font-size:20px; color:var(--px-success); text-shadow:2px 2px 0 #000; display:flex; align-items:center; justify-content:space-between; }
         .pixel-card { background: var(--px-surface); border:4px solid var(--px-border); box-shadow: var(--px-shadow-hard); padding:10px; }
@@ -53,7 +53,7 @@
         .pixel-text-danger { color: var(--px-danger); text-shadow: 2px 2px 0 #000; }
         .pixel-text-success { color: var(--px-success); text-shadow: 2px 2px 0 #000; }
 
-        .room-list-grid { display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap:8px; flex: 1 1 0; min-height: 200px; }
+        .room-list-grid { display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap:8px; flex: 1 1 0; min-height: 140px; }
         .room-slot { background: #3d566e; border: 4px solid var(--px-border); box-shadow: var(--px-shadow-hard); padding: 8px 10px; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.06s, box-shadow 0.06s, opacity 0.06s, filter 0.06s; gap: 3px; }
         .room-slot.full { opacity: 0.65; cursor: not-allowed; }
         .room-slot.started { background: #243447; border-color: #243447; opacity: 0.85; filter: saturate(0.7) brightness(0.85); cursor: not-allowed; }
@@ -126,14 +126,25 @@
         .modal-select-new:focus { border-color: var(--px-primary); outline:2px dashed var(--px-warning); outline-offset:2px; }
 
         .inventory-panel { background: var(--px-surface); border:4px solid var(--px-border); box-shadow: var(--px-shadow-hard); padding:7px; display:flex; flex-direction:column; gap:2px; width:100%; }
-        .inventory-title { font-size:16px; color:var(--px-warning); text-shadow:2px 2px 0 #000; text-align:center; padding-bottom:3px; border-bottom:2px dashed #475569; }
-        .gold-row { display:flex; justify-content:space-between; align-items:center; padding:3px 5px; background:#1a1e21; border:3px solid var(--px-border); }
+        .inventory-title { font-size:16px; color:var(--px-warning); text-shadow:2px 2px 0 #000; text-align:left; padding:3px 8px; border:2px solid var(--px-warning); display:inline-block; width:fit-content; margin-bottom:4px; }
+        .gold-row { display:flex; justify-content:center; align-items:center; padding:4px 8px; background:#1a1e21; border:3px solid var(--px-border); gap:16px; }
         .gold-label { font-size:15px; color:var(--px-primary); }
         .gold-val { font-size:17px; color:var(--px-warning); text-shadow:1px 1px 0 #000; }
-        .item-row { display:flex; justify-content:space-between; align-items:center; padding:2px 5px; border-bottom:2px dashed #475569; }
-        .item-name { font-size:13px; color:#ddd; display:flex; align-items:center; gap:3px; }
-        .item-count { font-size:13px; color:var(--px-success); text-shadow:1px 1px 0 #000; }
+        .item-row { display:flex; justify-content:center; align-items:center; padding:3px 8px; border-bottom:2px dashed #475569; gap:16px; }
+        .item-name { font-size:15px; color:#ddd; display:flex; align-items:center; gap:3px; }
+        .item-count { font-size:15px; color:var(--px-success); text-shadow:1px 1px 0 #000; }
         .item-hint { font-size:10px; color:#888; text-align:center; padding-top:1px; }
+
+        .roulette-wheel-wrap { position:relative; width:300px; height:300px; margin:12px auto 16px; padding-top:22px; }
+        .roulette-wheel { position:absolute; top:22px; left:0; width:300px; height:300px; border-radius:50%; overflow:hidden; transition: transform 3.0s cubic-bezier(0.17,0.67,0.12,0.99); clip-path:circle(50%); }
+        .roulette-arrow { position:absolute; top:4px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent; border-top:24px solid var(--px-warning); z-index:5; filter:drop-shadow(2px 2px 0 #000); }
+        .roulette-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:50px; height:50px; border-radius:50%; background:var(--px-surface-light); z-index:3; display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow:0 0 0 3px #000; }
+        .title-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 6px; border:2px solid #555; font-size:12px; color:#aaa; }
+        .title-badge.equipped { border-color:var(--px-warning); background:rgba(247,213,29,0.12); color:var(--px-warning); }
+        .title-item { display:flex; align-items:center; justify-content:space-between; padding:6px 10px; background:#1a1e21; border:2px solid var(--px-border); margin-bottom:4px; }
+        .title-item.owned { border-color:var(--px-success); }
+        .title-item.equipped { border-color:var(--px-warning); background:rgba(247,213,29,0.08); }
+        .title-item.locked { opacity:0.4; }
 
         ::-webkit-scrollbar { width: 14px; }
         ::-webkit-scrollbar-track { background: var(--px-surface); border-left: 2px solid #000; }
@@ -148,14 +159,35 @@
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <script src="js/problems.js"></script>
     <script type="text/babel">
+    const TITLE_DEFS = [
+        { id:'rookie', name:'코딩 입문자', desc:'첫 승리 달성', icon:'🌱', check:(s)=>s.totalWins>=1 },
+        { id:'streak3', name:'코딩 박사', desc:'3연속 우승', icon:'🎓', check:(s)=>s.consecutiveWins>=3 },
+        { id:'streak5', name:'알고리즘 마스터', desc:'5연속 우승', icon:'👑', check:(s)=>s.consecutiveWins>=5 },
+        { id:'veteran', name:'베테랑 코더', desc:'누적 10승 달성', icon:'⚔️', check:(s)=>s.totalWins>=10 },
+        { id:'perfect', name:'퍼펙트 솔버', desc:'한 판 전문제 정답', icon:'💎', check:(s)=>s.perfectGame },
+        { id:'java_master', name:'자바 장인', desc:'JAVA 5승', icon:'☕', check:(s)=>(s.langWins?.JAVA||0)>=5 },
+        { id:'python_master', name:'파이썬 고수', desc:'PYTHON 5승', icon:'🐍', check:(s)=>(s.langWins?.PYTHON||0)>=5 },
+        { id:'cpp_master', name:'C++ 달인', desc:'CPP 5승', icon:'⚡', check:(s)=>(s.langWins?.CPP||0)>=5 },
+        { id:'speedster', name:'스피드스터', desc:'평균 30초 미만', icon:'🚀', check:(s)=>s.avgSpeed>0&&s.avgSpeed<30 },
+        { id:'all_rounder', name:'올라운더', desc:'모든 언어 1승', icon:'🌟', check:(s)=>(s.langWins?.JAVA||0)>0&&(s.langWins?.PYTHON||0)>0&&(s.langWins?.CPP||0)>0 },
+    ];
+    const TITLES_KEY = 'rocky_titles';
+    const loadTitles = () => { try { return JSON.parse(localStorage.getItem(TITLES_KEY))||{ owned:[], equipped:null, stats:{ totalWins:0, consecutiveWins:0, totalGames:0, perfectGame:false, avgSpeed:0, langWins:{} } }; } catch(e) { return { owned:[], equipped:null, stats:{ totalWins:0, consecutiveWins:0, totalGames:0, perfectGame:false, avgSpeed:0, langWins:{} } }; } };
+    const saveTitles = (d) => localStorage.setItem(TITLES_KEY, JSON.stringify(d));
+    const getEquippedTitle = (d) => { if (!d?.equipped) return null; return TITLE_DEFS.find(t => t.id === d.equipped) || null; };
+
     function LobbyApp() {
         const { useState, useEffect, useRef } = React;
         const getSolution = (problem) => {
-            if (problem?.solutionJAVA) return problem.solutionJAVA;
             if (!problem?.title) return '// 정답이 준비되지 않았습니다.';
-            const all = [].concat(problems['쉬움'] || [], problems['보통'] || [], problems['어려움'] || []);
-            const match = all.find(p => p.title === problem.title);
-            return match?.solutionJAVA || '// 정답이 준비되지 않았습니다.';
+            const lang = problem.lang || 'JAVA';
+            const answer = problem.answer?.[lang];
+            if (answer && Array.isArray(answer)) return answer.join('\n');
+            if (Array.isArray(problems)) {
+                const match = problems.find(p => p.title === problem.title);
+                if (match?.answer?.[lang]) return match.answer[lang].join('\n');
+            }
+            return '// 정답이 준비되지 않았습니다.';
         };
         const [showModal, setShowModal] = useState(false);
         const [showPracticeModal, setShowPracticeModal] = useState(false);
@@ -163,11 +195,11 @@
         const [activeTab, setActiveTab] = useState('일반');
         const [playerMode, setPlayerMode] = useState('1/N');
         const [roomTitle, setRoomTitle] = useState('');
-        const [difficulty, setDifficulty] = useState('보통');
-        const [language, setLanguage] = useState('JAVA');
+        const [difficulty, setDifficulty] = useState('');
+        const [language, setLanguage] = useState('');
         const [roomPwd, setRoomPwd] = useState('');
-        const [problemCount, setProblemCount] = useState('5');
-        const [maxPlayers, setMaxPlayers] = useState('8');
+        const [problemCount, setProblemCount] = useState('');
+        const [maxPlayers, setMaxPlayers] = useState('');
         const [chatMessages, setChatMessages] = useState([]);
         const [chatMsg, setChatMsg] = useState('');
         const [chatMode, setChatMode] = useState('ALL');
@@ -189,12 +221,39 @@
             catch { return 10000; }
         });
         const [itemInventory, setItemInventory] = useState(() => {
-            try {
-                const stored = localStorage.getItem('rocky_items');
-                return stored ? { line: 2, symbol: 2, buildLimit: 2, paint: 2, ...JSON.parse(stored) } : { line: 2, symbol: 2, buildLimit: 2, paint: 2 };
-            } catch { return { line: 2, symbol: 2, buildLimit: 2, paint: 2 }; }
+            try { const stored = localStorage.getItem('rocky_items'); return stored ? { paint:40, revealLength:40, revealPrev:40, lightning:40, timeReduce:40, scribble:40, blankBreak:40, ...JSON.parse(stored) } : { paint:40, revealLength:40, revealPrev:40, lightning:40, timeReduce:40, scribble:40, blankBreak:40 }; }
+            catch { return { paint:40, revealLength:40, revealPrev:40, lightning:40, timeReduce:40, scribble:40, blankBreak:40 }; }
         });
-        const [showItemShop, setShowItemShop] = useState(false);
+        const [showTitleModal, setShowTitleModal] = useState(false);
+        const [titleData, setTitleData] = useState(() => loadTitles());
+        const [users, setUsers] = useState(() => [
+            { name: '알고리즘노인', rank: '플래티넘', title: 'streak3' },
+            { name: '코딩초보', rank: '브론즈', title: null },
+            { name: 'java_master', rank: '골드', title: 'java_master' },
+            { name: 'python_king', rank: '다이아', title: 'python_master' },
+            { name: 'rocky_user', rank: '플래티넘', title: (() => { try { const d = JSON.parse(localStorage.getItem('rocky_titles')); return d?.equipped || null; } catch(e) { return null; } })() },
+            { name: 'Cpp왕초보', rank: '실버', title: null },
+            { name: 'AI코더', rank: '마스터', title: 'streak5' },
+            { name: '버그헌터', rank: '골드', title: 'veteran' },
+            { name: '초고수', rank: '다이아', title: 'all_rounder' },
+            { name: '주니어개발자', rank: '브론즈', title: 'rookie' },
+        ]);
+        const [showRoulette2, setShowRoulette2] = useState(false);
+        const [rouletteSpinning2, setRouletteSpinning2] = useState(false);
+        const [rouletteResult2, setRouletteResult2] = useState(null);
+        const [wheelDeg, setWheelDeg] = useState(0);
+        const rouletteItems = [
+            { type: 'paint', icon: '🎨', name: '페인트', rare: false },
+            { type: 'lightning', icon: '⚡', name: '번개', rare: false },
+            { type: 'timeReduce', icon: '⏱️', name: '시간감소', rare: false },
+            { type: 'revealLength', icon: '📏', name: '글자수', rare: false },
+            { type: 'revealPrev', icon: '🔍', name: '앞글자', rare: false },
+            { type: 'miss', icon: '💀', name: '꽝', rare: false },
+            { type: 'scribble', icon: '✏️', name: '낙서', rare: true },
+            { type: 'blankBreak', icon: '🔨', name: '빈칸깨기', rare: true }
+        ];
+        const segAngle = 360 / rouletteItems.length;
+        const segColors = ['#2d1f3d','#1a2d3d','#2d3d1f','#3d1a1a','#1a3d3d','#3d2d1a','#2d1a3d','#1a3d2d'];
 
         const defaultRooms = [
             { id: 2, title: '3대3 알고리즘 팀전', status: 'WAITING', players: '1/1', mode: '1/N', diff: '어려움', lang: 'PYTHON', time: '60분', pwd: '' },
@@ -202,6 +261,24 @@
             { id: 4, title: 'C++ 장인 구함 빠른 진행', status: 'STARTED', players: '1/N', mode: '1/N', diff: '보통', lang: 'C++', time: '15분', pwd: '' },
         ];
         const [rooms, setRooms] = useState(defaultRooms);
+        const spinRoulette = () => {
+            if (gold < 300 || rouletteSpinning2) return;
+            setGold(p => { const v = p - 300; localStorage.setItem('rocky_gold', String(v)); return v; });
+            setRouletteSpinning2(true); setRouletteResult2(null);
+            const targetIdx = Math.floor(Math.random() * rouletteItems.length);
+            const correction = 360 - targetIdx * segAngle - segAngle / 2;
+            const minTarget = wheelDeg + 360 * 8;
+            const base = Math.ceil((minTarget - correction) / 360) * 360;
+            const targetDeg = base + correction;
+            setWheelDeg(targetDeg);
+            setTimeout(() => {
+                const sel = rouletteItems[targetIdx];
+                if (sel.type === 'miss') { setRouletteResult2('💀 꽝! 아쉽습니다.'); }
+                else { setRouletteResult2(sel.icon + ' ' + sel.name + ' 획득!');
+                    setItemInventory(p => { const n = {...p, [sel.type]: (p[sel.type]||0)+1}; localStorage.setItem('rocky_items', JSON.stringify(n)); return n; }); }
+                setTimeout(() => { setRouletteSpinning2(false); }, 1200);
+            }, 3200);
+        };
 
         const normalizeCodeHistoryEntry = (entry) => {
             if (!entry || typeof entry !== 'object') return null;
@@ -322,19 +399,7 @@
             setCodeHistory(nextHistory);
         };
 
-        const itemPrices = { line: 50, symbol: 30, buildLimit: 70, paint: 80 };
-        const handleBuyItem = (type) => {
-            const price = itemPrices[type];
-            if (gold < price) return;
-            const nextGold = gold - price;
-            const nextItems = { ...itemInventory, [type]: itemInventory[type] + 1 };
-            setGold(nextGold);
-            setItemInventory(nextItems);
-            localStorage.setItem('rocky_gold', String(nextGold));
-            localStorage.setItem('rocky_items', JSON.stringify(nextItems));
-        };
-
-        const toggleHistorySelection = (historyId) => {
+const toggleHistorySelection = (historyId) => {
             setSelectedHistoryIds(prev => prev.includes(historyId)
                 ? prev.filter(id => id !== historyId)
                 : [...prev, historyId]);
@@ -369,13 +434,6 @@
         const totalPages = Math.max(1, Math.ceil(filteredRooms.length / roomsPerPage));
         const paginatedRooms = filteredRooms.slice(currentPage * roomsPerPage, (currentPage + 1) * roomsPerPage);
 
-        const users = [
-            { name: '알고리즘노인', rank: '플래티넘' },
-            { name: '코딩초보', rank: '브론즈' },
-            { name: 'java_master', rank: '골드' },
-            { name: 'python_king', rank: '다이아' },
-            { name: 'rocky_user', rank: '플래티넘' },
-        ];
 
         const tierOrder = { '마스터': 6, '다이아': 5, '플래티넘': 4, '골드': 3, '실버': 2, '브론즈': 1 };
         const tierIcons = {
@@ -415,6 +473,11 @@
 
         const handleConfirmCreate = () => {
             if (!roomTitle.trim()) { alert('방 제목을 입력해주세요!'); return; }
+            if (!difficulty) { alert('난이도를 선택해주세요!'); return; }
+            if (!language) { alert('언어를 선택해주세요!'); return; }
+            const finalDiff = difficulty;
+            const finalMax = maxPlayers || '8';
+            const finalCount = problemCount || '5';
             let currentDynamic = [];
             try {
                 const stored = localStorage.getItem('dynamicRooms');
@@ -432,12 +495,12 @@
                 id: newId, 
                 title: roomTitle, 
                 status: 'WAITING', 
-                players: playerMode === '1/1' ? '1/1' : `1/${maxPlayers}`, 
+                players: playerMode === '1/1' ? '1/1' : `1/${finalMax}`, 
                 mode: playerMode, 
                 diff: difficulty, 
                 lang: language, 
                 pwd: roomPwd, 
-                count: problemCount, 
+                count: finalCount, 
                 createdAt: Date.now() 
             };
             
@@ -552,38 +615,51 @@
                             </div>
                         </div>
                     </div>
-                    <div className="col-lg-4" style={{ display: 'flex', flexDirection: 'column' }}>
+                    <div className="col-lg-4" style={{ display: 'flex', flexDirection: 'column', minHeight:0 }}>
                         <div className="pixel-card d-flex flex-column justify-content-center align-items-center" style={{ padding: '10px', gap: '4px' }}>
-                            <div className="pixel-text-success" style={{ fontSize: '20px', letterSpacing: '2px' }}>PROFILE</div>
+                            <div style={{alignSelf:'flex-start'}}><div className="pixel-text-success" style={{ fontSize:'16px', border:'2px solid var(--px-success)', display:'inline-block', padding:'3px 10px', width:'fit-content' }}>PROFILE</div></div>
                             <div style={{ width: '54px', height: '54px', background: 'linear-gradient(135deg, #1a1030, #0a0a20)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', border: '4px solid var(--px-border)', boxShadow: 'var(--px-shadow-hard)', color: 'var(--px-primary)', textShadow: '2px 2px 0 #000' }}>ME</div>
                             <h3 style={{ color: '#eee', margin: '2px 0', fontSize: '17px' }}>rocky_user</h3>
+                            {(() => { const et = getEquippedTitle(titleData); return et ? <span className="title-badge equipped">{et.icon} {et.name}</span> : null; })()}
                             <div style={{ color: '#999', fontSize: '14px' }}>Lv.42 | 플래티넘 II</div>
-                            <button className="profile-btn" style={{ marginTop: '3px' }} onClick={openCodeHistory}>내 코드 보기</button>
+                            <div style={{display:'flex', gap:'4px', marginTop:'3px'}}><button className="profile-btn" style={{fontSize:'13px', padding:'4px 9px'}} onClick={openCodeHistory}>📋 매치 스토리</button><button className="profile-btn" style={{fontSize:'13px', padding:'4px 9px'}} onClick={() => setShowTitleModal(true)}>🏆 칭호</button></div>
                         </div>
-                        <div className="inventory-panel" style={{ marginTop: '8px' }}>
+                        <div className="inventory-panel" style={{ marginTop:'6px', maxHeight:'220px', overflowY:'auto' }}>
                             <div className="inventory-title">💰 아이템 &amp; 골드</div>
                             <div className="gold-row">
                                 <span className="gold-label">보유 골드</span>
                                 <span className="gold-val">{gold.toLocaleString()} G</span>
                             </div>
                             <div className="item-row">
-                                <span className="item-name">💣 수류탄 아이템</span>
-                                <span className="item-count">{itemInventory.line}개</span>
-                            </div>
-                            <div className="item-row">
-                                <span className="item-name">🔣 특수기호 아이템</span>
-                                <span className="item-count">{itemInventory.symbol}개</span>
-                            </div>
-                            <div className="item-row">
-                                <span className="item-name">🚫 빌드제한 아이템</span>
-                                <span className="item-count">{itemInventory.buildLimit}개</span>
-                            </div>
-                            <div className="item-row">
-                                <span className="item-name">🎨 페인트 아이템</span>
+                                <span className="item-name">🎨 페인트</span>
                                 <span className="item-count">{itemInventory.paint}개</span>
                             </div>
-                            <div className="item-hint">게임당 각 아이템 최대 2회</div>
-                            <button className="pixel-btn pixel-btn-primary" style={{width:'100%', fontSize:'13px', padding:'2px', marginTop:'2px'}} onClick={() => setShowItemShop(true)}>🛒 아이템 구매</button>
+                            <div className="item-row">
+                                <span className="item-name">⚡ 번개</span>
+                                <span className="item-count">{itemInventory.lightning}개</span>
+                            </div>
+                            <div className="item-row">
+                                <span className="item-name">⏱️ 시간감소</span>
+                                <span className="item-count">{itemInventory.timeReduce}개</span>
+                            </div>
+                            <div className="item-row">
+                                <span className="item-name">📏 글자수</span>
+                                <span className="item-count">{itemInventory.revealLength}개</span>
+                            </div>
+                            <div className="item-row">
+                                <span className="item-name">🔍 앞글자</span>
+                                <span className="item-count">{itemInventory.revealPrev}개</span>
+                            </div>
+                            <div className="item-row">
+                                <span className="item-name">⭐ ✏️ 낙서</span>
+                                <span className="item-count">{itemInventory.scribble}개</span>
+                            </div>
+                            <div className="item-row">
+                                <span className="item-name">⭐ 🔨 빈칸깨기</span>
+                                <span className="item-count">{itemInventory.blankBreak}개</span>
+                            </div>
+                            <div className="item-hint">1회 300G / ⭐레어 낮은 확률</div>
+                            <button className="pixel-btn" style={{width:'100%', fontSize:'13px', padding:'3px', marginTop:'2px', background:'#E67E22', color:'#000', textShadow:'none', borderColor:'#D35400'}} onClick={() => setShowRoulette2(true)}>🎰 룰렛 (300G)</button>
                         </div>
                     </div>
                 </div>
@@ -619,13 +695,14 @@
                         </div>
                     </div>
                     <div className="col-lg-4" style={{ display: 'flex', flexDirection: 'column' }}>
-                        <div className="pixel-card h-100 d-flex flex-column">
+                        <div className="pixel-card d-flex flex-column" style={{flex:1, minHeight:0}}>
+                            <div style={{fontSize:'14px', color:'var(--px-primary)', textAlign:'left', border:'2px solid var(--px-primary)', display:'inline-block', padding:'2px 8px', marginBottom:'4px', width:'fit-content'}}>👥 유저 목록</div>
                             <div className="d-flex gap-2 mb-1">
                                 <button className={`tab-btn ${activeTab === '일반' ? 'active' : ''}`} onClick={() => setActiveTab('일반')}>일반</button>
                                 <button className={`tab-btn ${activeTab === '랭킹' ? 'active' : ''}`} onClick={() => setActiveTab('랭킹')}>랭킹</button>
                             </div>
-                            <div className="flex-grow-1" style={{ overflowY: 'auto', minHeight: 0 }}>
-                                <table className="data-table">
+                            <div style={{ overflowY:'auto', flex:'1 1 0', minHeight:0 }}>
+                                <table className="data-table" style={{color:'#ddd'}}>
                                     <thead><tr><th>티어</th><th>닉네임</th></tr></thead>
                                     <tbody>
                                         {getSortedUsers().map((u, i) => (
@@ -634,7 +711,7 @@
                                                     <span className="tier-icon-wrap">{tierIcons[u.rank] || '⭐'}</span>
                                                     {u.rank}
                                                 </td>
-                                                <td>{u.name}</td>
+                                                <td>{u.name === 'rocky_user' ? <strong style={{color:'var(--px-warning)'}}>{u.name}</strong> : u.name}{u.name === 'rocky_user' ? (() => { const et = getEquippedTitle(titleData); return et ? <span style={{marginLeft:'6px', fontSize:'11px', color:'var(--px-warning)'}}>{et.icon} {et.name}</span> : null; })() : (u.title && TITLE_DEFS.find(t => t.id === u.title) ? <span style={{marginLeft:'6px', fontSize:'11px', color:'var(--px-warning)'}}>{TITLE_DEFS.find(t => t.id === u.title).icon} {TITLE_DEFS.find(t => t.id === u.title).name}</span> : null)}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -645,8 +722,45 @@
                 </div>
             </div>
 
+            {showTitleModal && (
+                <div className="modal-overlay" onClick={() => setShowTitleModal(false)}>
+                    <div className="modal-content" onClick={e => e.stopPropagation()} style={{maxWidth:'550px'}}>
+                        <h3 className="text-center pixel-text-warning" style={{ marginBottom:'10px', fontSize:'22px' }}>🏆 칭호 관리</h3>
+                        {(() => { const et = getEquippedTitle(titleData); return et ? <div style={{textAlign:'center', marginBottom:'10px'}}><span style={{color:'#aaa'}}>장착 중: </span><span className="title-badge equipped">{et.icon} {et.name}</span></div> : <div style={{textAlign:'center', color:'#666', marginBottom:'10px'}}>장착된 칭호 없음</div>; })()}
+                        <div style={{maxHeight:'380px', overflowY:'auto'}}>
+                            {TITLE_DEFS.map(td => {
+                                const owned = titleData.owned.includes(td.id);
+                                const equipped = titleData.equipped === td.id;
+                                var cls = "title-item";
+                                if (owned) cls += " owned";
+                                if (equipped) cls += " equipped";
+                                if (!owned) cls += " locked";
+                                return (
+                                    <div key={td.id} className={cls}>
+                                        <div>
+                                            <span style={{fontSize:'18px'}}>{td.icon}</span>
+                                            <span style={{marginLeft:'6px', color:owned?'#fff':'#555'}}>{td.name}</span>
+                                            <div style={{fontSize:'12px', color:'#888', marginTop:'2px'}}>{td.desc}</div>
+                                        </div>
+                                        {owned && (
+                                            <button className="profile-btn" style={{fontSize:'12px', padding:'3px 8px'}}
+                                                onClick={() => { var d = {...titleData}; d.equipped = equipped ? null : td.id; setTitleData(d); saveTitles(d); }}>
+                                                {equipped?'해제':'장착'}
+                                            </button>
+                                        )}
+                                    </div>
+                                );
+                            })}
+                        </div>
+                        <div className="d-flex justify-content-end mt-3">
+                            <button className="pixel-btn pixel-btn-secondary" onClick={() => setShowTitleModal(false)}>닫기</button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             {showModal && (
-                <div className="modal-overlay" onClick={() => setShowModal(false)}>
+                <div className="modal-overlay" onClick={() => { setShowModal(false); setDifficulty(''); setLanguage(''); setMaxPlayers(''); setProblemCount(''); }}>
                     <div className="modal-content" onClick={e => e.stopPropagation()}>
                         <h3 className="text-center pixel-text-primary" style={{ marginBottom: '16px', fontSize: '22px' }}>CREATE ROOM</h3>
                         <div className="d-flex justify-content-between gap-3 mb-4">
@@ -660,16 +774,16 @@
                         </div>
                         <div className="d-flex gap-3 mb-3">
                             <select className="modal-select-new flex-grow-1" value={difficulty} onChange={e => setDifficulty(e.target.value)}>
-                                <option value="쉬움">난이도 (쉬움)</option><option value="보통">난이도 (보통)</option><option value="어려움">난이도 (어려움)</option>
+                                <option value="" disabled>난이도</option><option value="쉬움">쉬움</option><option value="보통">보통</option><option value="어려움">어려움</option>
                             </select>
                             <select className="modal-select-new flex-grow-1" value={language} onChange={e => setLanguage(e.target.value)}>
-                                <option value="JAVA">언어 (JAVA)</option><option value="PYTHON">언어 (PYTHON)</option><option value="C++">언어 (C++)</option>
+                                <option value="" disabled>언어</option><option value="JAVA">JAVA</option><option value="PYTHON">PYTHON</option><option value="C++">C++</option><option value="RANDOM">🎲 랜덤</option>
                             </select>
                         </div>
                         <div className="d-flex gap-3 mb-3">
                             {playerMode === '1/N' ? (
                                 <select className="modal-select-new flex-grow-1" value={maxPlayers} onChange={e => setMaxPlayers(e.target.value)}>
-                                    <option value="2">최대 2명</option>
+                                    <option value="" disabled>인원 수</option>
                                     <option value="3">최대 3명</option>
                                     <option value="4">최대 4명</option>
                                     <option value="5">최대 5명</option>
@@ -679,6 +793,7 @@
                                 </select>
                             ) : null}
                             <select className="modal-select-new flex-grow-1" value={problemCount} onChange={e => setProblemCount(e.target.value)}>
+                                <option value="" disabled>문제 수</option>
                                 <option value="3">문제 3개</option>
                                 <option value="4">문제 4개</option>
                                 <option value="5">문제 5개</option>
@@ -695,7 +810,7 @@
                         </div>
                         <div className="d-flex justify-content-end gap-3">
                             <button className="pixel-btn pixel-btn-primary" style={{ minWidth: '120px' }} onClick={handleConfirmCreate}>생성하기</button>
-                            <button className="pixel-btn pixel-btn-secondary" style={{ minWidth: '120px' }} onClick={() => setShowModal(false)}>나가기</button>
+                            <button className="pixel-btn pixel-btn-secondary" style={{ minWidth: '120px' }} onClick={() => { setShowModal(false); setDifficulty(''); setLanguage(''); setMaxPlayers(''); setProblemCount(''); }}>나가기</button>
                         </div>
                     </div>
                 </div>
@@ -757,37 +872,26 @@
                 </div>
             )}
 
-            {showItemShop && (
-                <div className="modal-overlay" onClick={() => setShowItemShop(false)}>
-                    <div className="modal-content" onClick={e => e.stopPropagation()} style={{maxWidth:'440px', padding:'16px'}}>
-                        <h3 className="text-center pixel-text-primary" style={{ marginBottom: '12px', fontSize: '22px' }}>🛒 아이템 구매</h3>
-                        <div style={{ marginBottom: '6px', fontSize: '14px', color: 'var(--px-warning)', textAlign: 'center' }}>보유 골드: {gold.toLocaleString()} G</div>
-                        {[
-                            { type: 'line', icon: '💣', name: '수류탄 아이템', desc: '해당 줄 삭제' },
-                            { type: 'symbol', icon: '🔣', name: '특수기호 아이템', desc: '특수기호 추가/삭제' },
-                            { type: 'buildLimit', icon: '🚫', name: '빌드제한 아이템', desc: '상대 빌드 5회 제한' },
-                            { type: 'paint', icon: '🎨', name: '페인트 아이템', desc: '랜덤 페인트 스플래시' }
-                        ].map(item => (
-                            <div key={item.type} className="item-option" style={{display:'flex', alignItems:'center', gap:'8px', marginBottom:'6px'}}>
-                                <div className="item-icon">{item.icon}</div>
-                                <div className="item-info" style={{flex:1}}>
-                                    <div className="item-name">{item.name}</div>
-                                    <div className="item-desc">{item.desc}</div>
-                                    <div style={{fontSize:'12px', color:'var(--px-success)', marginTop:'2px'}}>보유: {itemInventory[item.type]}개</div>
-                                </div>
-                                <div style={{display:'flex', flexDirection:'column', alignItems:'center', gap:'4px'}}>
-                                    <span style={{fontSize:'14px', color:'var(--px-warning)'}}>{itemPrices[item.type]}G</span>
-                                    <button
-                                        className="pixel-btn pixel-btn-primary"
-                                        style={{fontSize:'12px', padding:'2px 8px'}}
-                                        onClick={() => handleBuyItem(item.type)}
-                                        disabled={gold < itemPrices[item.type]}
-                                    >구매</button>
-                                </div>
+            {showRoulette2 && (
+                <div className="modal-overlay" onClick={() => { if (!rouletteSpinning2) { setShowRoulette2(false); setRouletteResult2(null); } }}>
+                    <div className="modal-content" onClick={e => e.stopPropagation()} style={{maxWidth:'540px', padding:'24px'}}>
+                        <h3 className="text-center pixel-text-primary" style={{ marginBottom:'8px', fontSize:'22px' }}>🎰 아이템 룰렛</h3>
+                        <div style={{ marginBottom:'8px', fontSize:'14px', color:'var(--px-warning)', textAlign:'center' }}>보유 골드: {gold.toLocaleString()} G | 1회: 300 G</div>
+                        <div className="roulette-wheel-wrap">
+                            <div className="roulette-arrow"></div>
+                            <div className="roulette-wheel" style={{ transform: `rotate(${wheelDeg}deg)`, background: `conic-gradient(${segColors.map((c,i) => `${c} ${i*segAngle}deg ${(i+1)*segAngle}deg`).join(',')})` }}>
+                                {rouletteItems.map((item, idx) => {
+                                    const angle = idx * segAngle + segAngle / 2;
+                                    const r = 100;
+                                    return (<div key={idx} style={{position:'absolute', top:'50%', left:'50%', transform:`translate(-50%,-50%) rotate(${angle}deg) translateY(-${r}px)`, fontSize:'22px', textShadow:'1px 1px 0 #000', pointerEvents:'none'}}>{item.icon}</div>);
+                                })}
+                                <div className="roulette-center">🎰</div>
                             </div>
-                        ))}
-                        <div className="text-center" style={{marginTop:'10px'}}>
-                            <button className="pixel-btn pixel-btn-secondary" onClick={() => setShowItemShop(false)}>닫기</button>
+                        </div>
+                        {rouletteResult2 && (<div style={{textAlign:'center', marginBottom:'10px', color:rouletteResult2.includes('꽝')?'var(--px-danger)':'var(--px-success)', fontSize:'18px', textShadow:'2px 2px 0 #000'}}>{rouletteResult2}</div>)}
+                        <div style={{display:'flex', gap:'8px', justifyContent:'center'}}>
+                            <button className="pixel-btn" style={{background:'#E67E22', color:'#000', textShadow:'none', borderColor:'#D35400'}} onClick={spinRoulette} disabled={gold<300||rouletteSpinning2}>{rouletteSpinning2?'돌리는 중...':'🎰 돌리기 (300G)'}</button>
+                            <button className="pixel-btn pixel-btn-secondary" onClick={() => { if(!rouletteSpinning2) { setShowRoulette2(false); setRouletteResult2(null); } }}>닫기</button>
                         </div>
                     </div>
                 </div>
@@ -845,13 +949,12 @@
                                 </div>
                                 <div className="pixel-card" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
                                     <div className="pixel-card-header" style={{ justifyContent: 'center' }}>
-                                        <span style={{ color: 'var(--px-success)' }}>SUBMITTED CODE</span>
+                                        <span style={{ color: 'var(--px-warning)' }}>📋 {selectedHistoryProblem?.title || '문제'}</span>
                                     </div>
                                     <div style={{ padding: '8px 10px', color: '#ccc', fontSize: '16px', lineHeight: 1.6 }}>
                                         <div>언어: {selectedHistory?.lang || 'UNKNOWN'}</div>
                                         <div>제출 시각: {selectedHistory ? new Date(selectedHistory.submittedAt).toLocaleString() : '-'}</div>
-                                        <div>문제: {selectedHistoryProblem?.title || '저장된 문제 없음'}</div>
-                                        <div style={{ marginTop: '8px' }}>코드:</div>
+                                        {selectedHistoryProblem?.question && <div style={{ marginTop: '6px', fontSize: '18px', color: '#ddd', lineHeight: 1.5 }}>{selectedHistoryProblem.question}</div>}
                                     </div>
                                     {selectedHistoryProblems.length > 1 && (
                                         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', padding: '0 8px' }}>
@@ -873,11 +976,7 @@
                                             ))}
                                         </div>
                                     )}
-                                    <div style={{ flex: 1, minHeight: 0, overflow: 'auto', background: '#1a1e21', border: '4px solid var(--px-border)', boxShadow: 'var(--px-inset-light)', padding: '10px' }}>
-                                        <pre style={{ margin: 0, whiteSpace: 'pre-wrap', wordBreak: 'break-all', fontFamily: 'var(--font-pixel)', fontSize: '16px', color: 'var(--px-text)' }}>
-                                            {selectedHistoryCode}
-                                        </pre>
-                                    </div>
+                                    <div style={{flex:0, minHeight:0}}></div>
                                     <div className="pixel-card-header" style={{ justifyContent: 'center', borderTop: '4px solid var(--px-border)', padding: '4px 12px', fontSize: '16px' }}>
                                         <span style={{ color: 'var(--px-success)' }}>✅ CORRECT ANSWER</span>
                                     </div>

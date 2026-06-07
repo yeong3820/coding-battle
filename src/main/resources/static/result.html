@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rocky BATTLE RESULT</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/gh/neodunggeunmo/neodunggeunmo@latest/style.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
@@ -27,7 +26,7 @@
 
         * { box-sizing: border-box; image-rendering: pixelated; border-radius: 0 !important; }
         ::selection { background: var(--px-primary); color: var(--px-text); }
-        html, body { margin:0; padding:0; background: var(--px-bg); font-family: var(--font-pixel); color: var(--px-text); line-height:1.4; height:100vh; overflow:hidden; font-size: 20px; }
+        html, body { margin:0; padding:0; background: var(--px-bg); font-family: var(--font-pixel); color: var(--px-text); line-height:1.4; height:100vh; overflow:hidden; font-size: 22px; }
         body { background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 16px 16px; }
         body::after { content:""; position:fixed; inset:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 2px); pointer-events:none; z-index:9999; }
 
@@ -47,8 +46,8 @@
         .pixel-btn-primary:hover { background: #4DAEF4; }
         .pixel-btn-success { background: var(--px-success); color: #000; text-shadow: none; }
         .pixel-btn-success:hover { background: #B0E05D; }
-        .pixel-btn-secondary { background: #636e72; text-shadow: 2px 2px 0 rgba(0,0,0,0.3); }
-        .pixel-btn-secondary:hover { background: #7f8c8d; }
+        .pixel-btn-secondary { background: #4a5568; text-shadow: 2px 2px 0 rgba(0,0,0,0.3); }
+        .pixel-btn-secondary:hover { background: #5a6578; }
 
         .pixel-text-primary { color: var(--px-primary); text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
         .pixel-text-success { color: var(--px-success); text-shadow: 2px 2px 0 #000; }
@@ -108,6 +107,8 @@
         .online-user-row:last-child { border-bottom:none; }
         .online-user-avatar { font-size:2.2rem; width:48px; text-align:center; }
         .online-user-name { font-size:20px; color:#fff; }
+        .title-badge-sm { display:inline-flex; align-items:center; gap:4px; padding:1px 6px; border:2px solid #555; font-size:12px; color:#aaa; margin-left:6px; }
+        .title-badge-sm.equipped { border-color:var(--px-warning); background:rgba(247,213,29,0.12); color:var(--px-warning); }
         .online-indicator { font-size:20px; color:var(--px-success); margin-left:auto; }
 
         .bottom-grid { display:grid; grid-template-columns: 1fr 180px; gap:8px; flex-shrink:0; height: auto; }
@@ -156,6 +157,14 @@
         .example-box .label { color: var(--px-primary); font-size:16px; margin-bottom:4px; }
         .problem-title { color: var(--px-warning); font-size:18px; margin-bottom:6px; text-shadow:2px 2px 0 #000; }
 
+        .result-popup-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:4000; display:flex; align-items:center; justify-content:center; animation: fadeIn 0.3s; }
+        .result-popup-box { background: var(--px-surface); border:4px solid var(--px-warning); box-shadow: var(--px-shadow-hard); padding:24px; max-width:500px; width:90%; text-align:center; }
+        .result-popup-msg { font-size:22px; color:var(--px-warning); margin-bottom:12px; text-shadow:2px 2px 0 #000; }
+        .result-popup-sub { font-size:16px; color:#ccc; margin-bottom:16px; line-height:1.6; }
+        .result-popup-title { display:inline-block; background:rgba(247,213,29,0.15); border:2px solid var(--px-warning); padding:4px 10px; margin:3px; font-size:14px; color:var(--px-warning); }
+        .title-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border:2px solid; font-size:13px; }
+        .title-badge.equipped { border-color:var(--px-warning); background:rgba(247,213,29,0.12); color:var(--px-warning); }
+
         ::-webkit-scrollbar { width: 14px; }
         ::-webkit-scrollbar-track { background: var(--px-surface); border-left: 2px solid #000; }
         ::-webkit-scrollbar-thumb { background: var(--px-primary); border: 2px solid #000; }
@@ -169,17 +178,45 @@
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <script src="js/problems.js"></script>
 <script type="text/babel">
+    const TITLE_DEFS = [
+        { id:'rookie', name:'코딩 입문자', desc:'첫 승리 달성', icon:'🌱', check:(stats)=>stats.totalWins>=1 },
+        { id:'streak3', name:'코딩 박사', desc:'3연속 우승', icon:'🎓', check:(stats)=>stats.consecutiveWins>=3 },
+        { id:'streak5', name:'알고리즘 마스터', desc:'5연속 우승', icon:'👑', check:(stats)=>stats.consecutiveWins>=5 },
+        { id:'veteran', name:'베테랑 코더', desc:'누적 10승 달성', icon:'⚔️', check:(stats)=>stats.totalWins>=10 },
+        { id:'perfect', name:'퍼펙트 솔버', desc:'한 판에서 전문제 정답', icon:'💎', check:(stats)=>stats.perfectGame },
+        { id:'java_master', name:'자바 장인', desc:'JAVA로 5승', icon:'☕', check:(stats)=>(stats.langWins?.JAVA||0)>=5 },
+        { id:'python_master', name:'파이썬 고수', desc:'PYTHON으로 5승', icon:'🐍', check:(stats)=>(stats.langWins?.PYTHON||0)>=5 },
+        { id:'cpp_master', name:'C++ 달인', desc:'CPP로 5승', icon:'⚡', check:(stats)=>(stats.langWins?.CPP||0)>=5 },
+        { id:'speedster', name:'스피드스터', desc:'평균 풀이시간 30초 미만', icon:'🚀', check:(stats)=>stats.avgSpeed>0&&stats.avgSpeed<30 },
+        { id:'all_rounder', name:'올라운더', desc:'모든 언어로 1승 이상', icon:'🌟', check:(stats)=>(stats.langWins?.JAVA||0)>0&&(stats.langWins?.PYTHON||0)>0&&(stats.langWins?.CPP||0)>0 },
+    ];
+    const TITLES_KEY = 'rocky_titles';
+    function loadTitles() { try { return JSON.parse(localStorage.getItem(TITLES_KEY))||{ owned:[], equipped:null, stats:{ totalWins:0, consecutiveWins:0, totalGames:0, perfectGame:false, avgSpeed:0, langWins:{} } }; } catch(e) { return { owned:[], equipped:null, stats:{ totalWins:0, consecutiveWins:0, totalGames:0, perfectGame:false, avgSpeed:0, langWins:{} } }; } }
+    function saveTitles(d) { localStorage.setItem(TITLES_KEY, JSON.stringify(d)); }
+    function checkNewTitles(data, matchStats) {
+        const newTitles = [];
+        TITLE_DEFS.forEach(td => { if (!data.owned.includes(td.id) && td.check(matchStats)) { data.owned.push(td.id); newTitles.push(td); } });
+        return newTitles;
+    }
+    function getEquippedTitle(data) { if (!data.equipped) return null; return TITLE_DEFS.find(t => t.id === data.equipped) || null; }
+    function getOwnedTitles(data) { return TITLE_DEFS.filter(t => data.owned.includes(t.id)); }
+
+
     function ResultApp() {
         const { useState, useEffect, useRef } = React;
         const params = new URLSearchParams(window.location.search);
         const roomId = params.get('roomId') || '';
         const CODE_HISTORY_KEY = 'codeHistory_rocky_user';
         const getSolution = (problem) => {
-            if (problem?.solutionJAVA) return problem.solutionJAVA;
             if (!problem?.title) return '// 정답이 준비되지 않았습니다.';
-            const all = [].concat(problems['쉬움'] || [], problems['보통'] || [], problems['어려움'] || []);
-            const match = all.find(p => p.title === problem.title);
-            return match?.solutionJAVA || '// 정답이 준비되지 않았습니다.';
+            const lang = problem.lang || 'JAVA';
+            const answer = problem.answer?.[lang];
+            if (answer && Array.isArray(answer)) return answer.join('\n');
+            if (Array.isArray(problems)) {
+                const match = problems.find(p => p.title === problem.title);
+                if (match?.answer?.[lang]) return match.answer[lang].join('\n');
+            }
+            return '// 정답이 준비되지 않았습니다.';
         };
         const [isAiOpen, setIsAiOpen] = useState(false);
         const [isCodeModalOpen, setIsCodeModalOpen] = useState(false);
@@ -220,53 +257,103 @@
             const seen = new Set();
             const roundTime = demoState?.roundSeconds || 600;
             const finalRemaining = demoState?.remaining ?? 0;
+
+            // Helper to compute ingameScore for a player
+            const computeIngameScore = (solvedProblems, comboBase = 0) => {
+                const count = solvedProblems.length;
+                if (count === 0) return 0;
+                // Score = sum of (1000 + 100 * i) for i=0..count-1 = count*1000 + 100*(0+1+...+count-1)
+                // = count*1000 + 100*(count*(count-1)/2)
+                return count * 1000 + 100 * (count * (count - 1) / 2);
+            };
+
+            // Helper to get solveTimes array and compute total solve time
+            const getSolveTimesForPlayer = (playerId, u) => {
+                if (playerId === 'rocky_user' || playerId === 'me') {
+                    // From submission or demoState
+                    const times = submission?.solveTimes || demoState?.solveTimes || {};
+                    return Object.values(times);
+                }
+                // For bots, use bot's solveScheduleByProblem as proxy
+                if (demoBots) {
+                    const bot = demoBots.find(b => b.id === playerId);
+                    if (bot && Array.isArray(bot.solveScheduleByProblem)) {
+                        const solved = bot.solvedProblems || [];
+                        return solved.map(idx => bot.solveScheduleByProblem[idx] || 0);
+                    }
+                }
+                return [];
+            };
+
             roomUsers.forEach((u) => {
                 const id = u.id || '';
                 if (seen.has(id)) return;
                 seen.add(id);
                 const isMe = id === 'me' || (u.name && u.name.includes('rocky_user'));
                 const solvedProblems = Array.isArray(u.solvedProblems) ? u.solvedProblems : [];
-                const solvedThisRound = isMe
-                    ? (demoState?.currentProblemLocked || solvedProblems.includes(submission?.currentIndex ?? solvedProblems[solvedProblems.length - 1] ?? -1))
-                    : false;
-                const score = isMe
-                    ? computeDemoScore(1000, solvedProblems.length, finalRemaining, roundTime, solvedThisRound)
-                    : parseScore(u.score);
+
+                let ingameScore = 0;
+                let ratingScore = 1000;
+                let solveTimesArr = [];
+
+                if (isMe) {
+                    // Player: use data from submission or demoState
+                    ingameScore = submission?.ingameScore ?? demoState?.ingameScore ?? 0;
+                    ratingScore = submission?.myRatingScore ?? 1000;
+                    solveTimesArr = getSolveTimesForPlayer('rocky_user', u);
+                } else {
+                    // Other users: use stored score or compute
+                    ingameScore = u.ingameScore ?? computeIngameScore(solvedProblems);
+                    ratingScore = u.score ? parseScore(u.score) : 1000;
+                    solveTimesArr = getSolveTimesForPlayer(id, u);
+                }
+
+                const totalSolveTime = solveTimesArr.reduce((sum, t) => sum + (t || 0), 0);
+
                 list.push({
                     id: isMe ? 'rocky_user' : id,
-                    name: u.name || (isMe ? 'rocky_user (나)' : id),
+                    name: u.name || (isMe ? 'rocky_user' : id),
                     avatar: u.avatar || '👤',
-                    score,
-                    delta: 0
+                    ingameScore,
+                    ratingScore,
+                    totalSolveTime,
+                    delta: Math.floor(ingameScore / 10)
                 });
             });
             demoBots.forEach((bot) => {
                 if (seen.has(bot.id)) return;
                 seen.add(bot.id);
                 const botSolved = Array.isArray(bot.solvedProblems) ? bot.solvedProblems : [];
-                const botRemaining = Array.isArray(bot.solveScheduleByProblem) && botSolved.length > 0
-                    ? bot.solveScheduleByProblem[botSolved[botSolved.length - 1]] || 0
-                    : 0;
-                const score = computeDemoScore(bot.score || 1000, botSolved.length, botRemaining, roundTime, true);
+                const botScore = bot.ingameScore ?? computeIngameScore(botSolved);
+                const solveTimesArr = Array.isArray(bot.solveScheduleByProblem)
+                    ? botSolved.map(idx => bot.solveScheduleByProblem[idx] || 0)
+                    : [];
+                const totalSolveTime = solveTimesArr.reduce((sum, t) => sum + (t || 0), 0);
                 list.push({
                     id: bot.id,
                     name: bot.name,
                     avatar: bot.avatar || '🤖',
-                    score,
-                    delta: 0
+                    ingameScore: botScore,
+                    ratingScore: bot.ratingScore || 1000,
+                    totalSolveTime,
+                    delta: Math.floor(botScore / 10)
                 });
             });
             if (list.length === 0) {
-                list.push({ id: 'rocky_user', name: 'rocky_user (나)', score: 1000, delta: 0, avatar: '😎' });
-                list.push({ id: 'elder', name: '알고리즘깎는노인', score: 1420, delta: 0, avatar: '👴' });
+                list.push({ id: 'rocky_user', name: 'rocky_user', ingameScore: 0, ratingScore: 1000, totalSolveTime: 0, delta: 0, avatar: '😎' });
+                list.push({ id: 'elder', name: '알고리즘깎는노인', ingameScore: 2500, ratingScore: 1420, totalSolveTime: 0, delta: 250, avatar: '👴' });
             }
-            list.sort((a, b) => b.score - a.score);
-            const topScore = list[0]?.score || 1000;
-            list.forEach((p, i) => { p.rank = i + 1; p.delta = p.score - topScore; });
+            // Sort by ingameScore DESC, then by totalSolveTime ASC (lower time = better rank)
+            list.sort((a, b) => {
+                if (b.ingameScore !== a.ingameScore) return b.ingameScore - a.ingameScore;
+                return a.totalSolveTime - b.totalSolveTime;
+            });
+            const topScore = list[0]?.ingameScore || 0;
+            list.forEach((p, i) => { p.rank = i + 1; });
             return list;
         })();
 
-        const myScore = allPlayers.find(p => p.id === 'rocky_user')?.score || 1000;
+        const myScore = allPlayers.find(p => p.id === 'rocky_user')?.ingameScore || 0;
         const earnedGold = Math.floor(myScore / 10);
         useEffect(() => {
             try {
@@ -276,6 +363,55 @@
             } catch (e) {
                 console.error('골드 저장 실패:', e);
             }
+        }, []);
+
+        const myRank = allPlayers.findIndex(p => p.id === 'rocky_user') + 1;
+        const rankBorderColor = myRank === 1 ? 'var(--px-warning)' : myRank === allPlayers.length ? 'var(--px-danger)' : 'var(--px-success)';
+        const rankGlow = myRank === 1 ? '0 0 0 4px #000, 0 0 30px rgba(247,213,29,0.3)' : myRank === allPlayers.length ? '0 0 0 4px #000, 0 0 30px rgba(231,110,85,0.3)' : '0 0 0 4px #000, 0 0 30px rgba(146,204,65,0.3)';
+        const isWin = myRank <= Math.ceil(allPlayers.length / 2);
+        const totalSolved = Array.isArray(submission.codes) ? submission.codes.filter(c => c && c.trim()).length : 0;
+        const lang = submission.lang || demoState?.lang || 'JAVA';
+        const matchStats = { totalWins: 0, consecutiveWins: 0, totalGames: 1, perfectGame: totalSolved >= (submission.problems?.length || 1), avgSpeed: 0, langWins: {} };
+
+        const [resultPopup, setResultPopup] = useState({ show: false, mainMsg: '', detailLines: [], newTitles: [] });
+
+        useEffect(() => {
+            const prev = loadTitles();
+            const newStats = { ...prev.stats };
+            newStats.totalGames += 1;
+            if (isWin) {
+                newStats.totalWins = (prev.stats.totalWins || 0) + 1;
+                newStats.consecutiveWins = (prev.stats.consecutiveWins || 0) + 1;
+                newStats.langWins = { ...prev.stats.langWins, [lang]: ((prev.stats.langWins||{})[lang]||0) + 1 };
+            } else {
+                newStats.consecutiveWins = 0;
+            }
+            if (matchStats.perfectGame) newStats.perfectGame = true;
+            const updated = { ...prev, stats: newStats };
+            const newTitles = checkNewTitles(updated, newStats);
+            saveTitles(updated);
+
+            const totalPlayers = allPlayers.length;
+            let mainMsg = '';
+            const detailLines = [];
+
+            if (myRank === 1) {
+                mainMsg = `🎉 축하합니다! 당신은 ${totalPlayers}명 중 1등입니다!`;
+            } else if (myRank === totalPlayers) {
+                mainMsg = '꼴등입니다.';
+                detailLines.push('분발하셔야 겠어요.');
+            } else {
+                mainMsg = `당신은 ${totalPlayers}명 중 ${myRank}등입니다.`;
+            }
+
+            if (isWin && newStats.consecutiveWins >= 3) {
+                detailLines.push(`🔥 ${newStats.consecutiveWins}연속 우승!`);
+            }
+            if (matchStats.perfectGame && myRank !== totalPlayers) detailLines.push('모든 문제를 완벽히 풀었습니다! 👏');
+            if (totalSolved === 0 && myRank === totalPlayers) detailLines.push('한 문제도 풀지 못했습니다. 기본기를 다시 다져보세요.');
+
+            setResultPopup({ show: true, mainMsg, detailLines, newTitles });
+            localStorage.setItem('rocky_new_titles', JSON.stringify(newTitles.map(t => t.id)));
         }, []);
 
         const winners = allPlayers.slice(0, Math.max(1, Math.ceil(allPlayers.length / 2)));
@@ -441,7 +577,7 @@
                 </div>
                 <div className={`result-grid ${isVersusMany ? 'versus-many' : ''}`}>
                     {isVersusMany ? (
-                        <div className="ranking-panel">
+                        <div className="ranking-panel" style={{borderColor: rankBorderColor, boxShadow: rankGlow}}>
                             <div className="rank-title">RANKING</div>
                             <div className="player-list">
                                 {allPlayers.map((p) => (
@@ -450,8 +586,9 @@
                                         <div className="player-avatar">{p.avatar}</div>
                                         <div className="player-nickname">{p.name}</div>
                                         <div className="player-score-info">
-                                            <span style={{fontSize:'14px',color:'#aaa'}}>{p.delta === 0 ? 'TOP' : `${p.delta > 0 ? '+' : ''}${p.delta}`}</span>
-                                            <span className="score-val">{p.score} PTS</span>
+                                            <span style={{fontSize:'14px',color:'#aaa'}}>{p.totalSolveTime > 0 ? `${p.totalSolveTime.toFixed(1)}s` : ''}</span>
+                                            <span className="score-val">{p.ingameScore.toLocaleString()} PTS</span>
+                                            <span style={{fontSize:'12px',color:'var(--px-text-muted)'}}>레이팅 {p.ratingScore}{p.delta > 0 ? ` +${p.delta}` : ''}</span>
                                         </div>
                                     </div>
                                 ))}
@@ -470,8 +607,9 @@
                                         <div className="player-avatar">{p.avatar}</div>
                                         <div className="player-nickname">{p.name}</div>
                                         <div className="player-score-info">
-                                            현재 점수
-                                            <span className="score-val">{p.score} PTS</span>
+                                            <span style={{fontSize:'14px',color:'#aaa'}}>{p.totalSolveTime > 0 ? `${p.totalSolveTime.toFixed(1)}s` : ''}</span>
+                                            <span className="score-val">{p.ingameScore.toLocaleString()} PTS</span>
+                                            <span style={{fontSize:'12px',color:'var(--px-text-muted)'}}>레이팅 {p.ratingScore}{p.delta > 0 ? ` +${p.delta}` : ''}</span>
                                         </div>
                                     </div>
                                 ))}
@@ -489,8 +627,9 @@
                                         <div className="player-avatar">{p.avatar}</div>
                                         <div className="player-nickname">{p.name}</div>
                                         <div className="player-score-info">
-                                            현재 점수
-                                            <span className="score-val">{p.score} PTS</span>
+                                            <span style={{fontSize:'14px',color:'#aaa'}}>{p.totalSolveTime > 0 ? `${p.totalSolveTime.toFixed(1)}s` : ''}</span>
+                                            <span className="score-val">{p.ingameScore.toLocaleString()} PTS</span>
+                                            <span style={{fontSize:'12px',color:'var(--px-text-muted)'}}>레이팅 {p.ratingScore}{p.delta > 0 ? ` +${p.delta}` : ''}</span>
                                         </div>
                                     </div>
                                 ))}
@@ -521,7 +660,7 @@
                                 onlineUsers.map((u, idx) => (
                                     <div className="online-user-row" key={idx}>
                                         <div className="online-user-avatar">{u.avatar || '👤'}</div>
-                                        <div className="online-user-name">{u.name || 'Unknown'}</div>
+                                        <div className="online-user-name"><span style={u.id === 'me' || (u.name && u.name.includes('rocky_user')) ? {fontWeight:'bold', color:'var(--px-warning)'} : {}}>{(u.name || 'Unknown').replace(' (나)', '')}</span>{(() => { const d = loadTitles(); const t = getEquippedTitle(d); return t ? <span className="title-badge-sm equipped">{t.icon} {t.name}</span> : null; })()}</div>
                                         <div className="online-indicator">●</div>
                                     </div>
                                 ))
@@ -580,6 +719,28 @@
                     </div>
                 </div>
 
+                {resultPopup.show && (
+                    <div className="result-popup-overlay" onClick={() => setResultPopup(p => ({...p, show:false}))}>
+                        <div className="result-popup-box" onClick={e => e.stopPropagation()} style={{borderColor: rankBorderColor}}>
+                            <div className="result-popup-msg" style={resultPopup.mainMsg.includes('꼴등') ? {color:'var(--px-danger)'} : {}}>{resultPopup.mainMsg}</div>
+                            {resultPopup.detailLines.length > 0 && (
+                                <div className="result-popup-sub">
+                                    {resultPopup.detailLines.map((line, i) => (
+                                        <div key={i} style={line.includes('연속 우승') ? {color:'var(--px-warning)', fontSize:'22px', textShadow:'2px 2px 0 #000', marginBottom:'4px'} : {marginBottom:'4px'}}>{line}</div>
+                                    ))}
+                                </div>
+                            )}
+                            {resultPopup.newTitles.length > 0 && (
+                                <div style={{marginBottom:'14px'}}>
+                                    <div style={{fontSize:'18px', color:'var(--px-success)', marginBottom:'6px'}}>🏆 새로운 칭호 {resultPopup.newTitles.length}개를 획득했습니다!</div>
+                                    {resultPopup.newTitles.map(t => <span key={t.id} className="result-popup-title">{t.icon} {t.name}</span>)}
+                                </div>
+                            )}
+                            <button className="pixel-btn pixel-btn-primary" onClick={() => setResultPopup(p => ({...p, show:false}))}>확인</button>
+                        </div>
+                    </div>
+                )}
+
                 {isCodeModalOpen && (
                     <div className="code-modal-overlay" onClick={() => setIsCodeModalOpen(false)}>
                         <div className="code-modal-content" onClick={e => e.stopPropagation()}>
@@ -599,9 +760,14 @@
                                     </div>
                                     <div className="code-modal-problem">
                                         <div className="problem-title">{modalProblems[modalProblemIndex]?.title || ''}</div>
-                                        <div>{modalProblems[modalProblemIndex]?.description || ''}</div>
-                                        <div className="example-box"><div className="label">INPUT</div><div>{modalProblems[modalProblemIndex]?.input || ''}</div></div>
-                                        <div className="example-box"><div className="label">OUTPUT</div><div>{modalProblems[modalProblemIndex]?.output || ''}</div></div>
+                                        <div style={{marginBottom:'8px', whiteSpace:'pre-wrap'}}>{modalProblems[modalProblemIndex]?.question || ''}</div>
+                                        {modalProblems[modalProblemIndex]?.options && (
+                                            <div className="example-box">
+                                                <div className="label">OPTIONS</div>
+                                                <div>{modalProblems[modalProblemIndex].options.map((o, i) => `${i+1}. ${o}`).join(' | ')}</div>
+                                            </div>
+                                        )}
+                                        <div className="example-box"><div className="label">EXPLANATION</div><div>{modalProblems[modalProblemIndex]?.explanation || ''}</div></div>
                                     </div>
                                 </div>
                                 <div className="code-modal-panel pixel-card" style={{display:'flex', flexDirection:'column'}}>

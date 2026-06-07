@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>ROCKY WAITING ROOM</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/gh/neodunggeunmo/neodunggeunmo@latest/style.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
@@ -31,7 +33,7 @@
 
         * { box-sizing: border-box; image-rendering: pixelated; border-radius: 0 !important; }
         ::selection { background: var(--px-primary); color: var(--px-text); }
-        html, body { margin:0; padding:0; background: var(--px-bg); font-family: var(--font-pixel); color: var(--px-text); line-height:1.4; height:100vh; overflow:hidden; font-size: 20px; }
+        html, body { margin:0; padding:0; background: var(--px-bg); font-family: var(--font-pixel); color: var(--px-text); line-height:1.4; height:100vh; overflow:hidden; font-size: 22px; }
         body { background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 16px 16px; }
         body::after { content:""; position:fixed; inset:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 2px); pointer-events:none; z-index:9999; }
 
@@ -150,11 +152,11 @@
         /* Online Users */
         .online-user-card { background: var(--px-surface); border:4px solid var(--px-border); box-shadow: var(--px-shadow-hard); padding:8px; display:flex; flex-direction:column; gap:4px; flex-grow:1; min-height:0; }
         .online-user-header { font-size:20px; color:var(--px-primary); text-shadow:2px 2px 0 #000; margin-bottom:2px; text-align:center; }
-        .online-user-row { display:flex; align-items:center; gap:8px; padding:4px 6px; border-bottom:2px dashed #475569; }
+        .online-user-row { display:flex; align-items:center; gap:6px; padding:4px 6px; border-bottom:2px dashed #475569; }
         .online-user-row:last-child { border-bottom:none; }
-        .online-user-avatar { font-size:2.2rem; width:48px; text-align:center; }
-        .online-user-name { font-size:20px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-        .online-indicator { font-size:20px; color:var(--px-success); margin-left:auto; }
+        .online-user-avatar { font-size:1.5rem; width:40px; text-align:center; }
+        .online-user-name { font-size:14px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .online-indicator { font-size:16px; color:var(--px-success); margin-left:auto; }
 
         /* Scrollbar */
         ::-webkit-scrollbar { width: 14px; }
@@ -208,6 +210,22 @@
 <script src="js/problems.js"></script>
 
 <script type="text/babel">
+const TITLE_DEFS = [
+    { id:'rookie', name:'코딩 입문자', desc:'첫 승리 달성', icon:'🌱' },
+    { id:'streak3', name:'코딩 박사', desc:'3연속 우승', icon:'🎓' },
+    { id:'streak5', name:'알고리즘 마스터', desc:'5연속 우승', icon:'👑' },
+    { id:'veteran', name:'베테랑 코더', desc:'누적 10승 달성', icon:'⚔️' },
+    { id:'perfect', name:'퍼펙트 솔버', desc:'한 판 전문제 정답', icon:'💎' },
+    { id:'java_master', name:'자바 장인', desc:'JAVA 5승', icon:'☕' },
+    { id:'python_master', name:'파이썬 고수', desc:'PYTHON 5승', icon:'🐍' },
+    { id:'cpp_master', name:'C++ 달인', desc:'CPP 5승', icon:'⚡' },
+    { id:'speedster', name:'스피드스터', desc:'평균 30초 미만', icon:'🚀' },
+    { id:'all_rounder', name:'올라운더', desc:'모든 언어 1승', icon:'🌟' },
+];
+const TITLES_KEY = 'rocky_titles';
+const loadTitles = () => { try { return JSON.parse(localStorage.getItem(TITLES_KEY))||{ owned:[], equipped:null, stats:{ totalWins:0, consecutiveWins:0, totalGames:0, perfectGame:false, avgSpeed:0, langWins:{} } }; } catch(e) { return { owned:[], equipped:null, stats:{ totalWins:0, consecutiveWins:0, totalGames:0, perfectGame:false, avgSpeed:0, langWins:{} } }; } };
+const getEquippedTitle = (d) => { if (!d?.equipped) return null; return TITLE_DEFS.find(t => t.id === d.equipped) || null; };
+
     const { useState, useEffect, useRef } = React;
 
     function RoomApp() {
@@ -222,18 +240,17 @@
             { id: 'char3', icon: '🥷', label: '닌자' },
             { id: 'char4', icon: '🤖', label: '로봇' },
         ];
-        const safeProblems = typeof problems !== 'undefined' ? problems : { '쉬움': [], '보통': [], '어려움': [] };
+        const safeProblems = Array.isArray(problems) ? problems : [];
         const problemPoolByDiff = {
-            '쉬움': safeProblems['쉬움'] || [],
-            '보통': safeProblems['보통'] || [],
-            '어려움': safeProblems['어려움'] || []
+            '쉬움': safeProblems.filter(p => p.difficulty === 'easy'),
+            '보통': safeProblems.filter(p => p.difficulty === 'medium'),
+            '어려움': safeProblems.filter(p => p.difficulty === 'hard')
         };
         const mapProblem = (p) => ({
-            title: p.title,
-            description: p.desc,
-            input: p.inputExample,
-            output: p.outputExample,
-            solutionJAVA: p.solutionJAVA
+            id: p.id, type: p.type, difficulty: p.difficulty,
+            title: p.title, question: p.question, answer: p.answer,
+            options: p.options, correctIndex: p.correctIndex,
+            explanation: p.explanation
         });
         const diffToKorean = { 'EASY': '쉬움', 'NORMAL': '보통', 'HARD': '어려움', 'EXTREME': '어려움' };
 
@@ -349,56 +366,62 @@
 
         const handleStartGame = () => {
             const me = players[0];
-            if (!me.isHost) { alert('호스트만 게임을 시작할 수 있습니다.'); return; }
-            const sessionKey = roomId ? `battle-${roomId}` : 'battle-solo';
-            try {
-                ['battleDraft_' + sessionKey, 'battleDraftCode_' + sessionKey, 'battleDraftMeta_' + sessionKey, 'battleSubmittedProblems_' + sessionKey].forEach((key) => localStorage.removeItem(key));
-                fetch(`/api/v1/build/session/${encodeURIComponent(sessionKey)}`, { method: 'DELETE' }).catch(() => {});
-            } catch (e) {
-                console.error('이전 세션 정리 실패:', e);
-            }
-            const diffKor = diffToKorean[settings.diff.toUpperCase()] || '보통';
+            if (!me || !me.isHost) return;
+
+            const diffKor = diffToKorean[String(settings.diff || '').toUpperCase()] || '보통';
             const pool = problemPoolByDiff[diffKor] || [];
-            const count = parseInt(settings.count) || 5;
+            const count = Math.max(1, Math.min(10, parseInt(settings.count, 10) || 5));
             const selectedProblems = [];
             const poolCopy = [...pool];
-            for (let i = 0; i < count; i++) {
+
+            for (let i = 0; i < count; i += 1) {
                 if (poolCopy.length === 0) {
                     poolCopy.push(...pool);
                 }
+                if (poolCopy.length === 0) break;
                 const idx = Math.floor(Math.random() * poolCopy.length);
                 selectedProblems.push(mapProblem(poolCopy.splice(idx, 1)[0]));
             }
-            setSelectedProblem(selectedProblems[0].title);
-            setShowProblemModal(true);
-            setTimeout(() => {
+
+            try {
+                const sessionKey = roomId ? `battle-${roomId}` : 'battle-solo';
+                [
+                    'battleDraft_' + sessionKey,
+                    'battleDraftCode_' + sessionKey,
+                    'battleDraftMeta_' + sessionKey,
+                    'battleSubmittedProblems_' + sessionKey,
+                    'battleDemoState_' + sessionKey,
+                    'battleSubmission',
+                    'battleProblemData',
+                    'battleProblemTitle',
+                    'myBattleCode',
+                    'opponentBattleCode',
+                    'roomUsers',
+                    'battleProblems',
+                    'battleSettings'
+                ].forEach((key) => localStorage.removeItem(key));
+
                 localStorage.setItem('battleProblems', JSON.stringify(selectedProblems));
                 localStorage.setItem('battleSettings', JSON.stringify({
-                    roomId, lang: myLanguage, diff: settings.diff, count: String(count)
+                    roomId,
+                    lang: myLanguage,
+                    diff: settings.diff,
+                    count: String(selectedProblems.length || count),
+                    maxPlayers: String(settings.maxPlayers || parsedMaxPlayers),
+                    roomMode
                 }));
-                
-                // 동적 방(사용자가 생성한 방) 상태를 STARTED로 변경
+
                 const storedRooms = localStorage.getItem('dynamicRooms');
                 if (storedRooms) {
                     const dynamicRooms = JSON.parse(storedRooms);
-                    const updatedRooms = dynamicRooms.map(r => {
-                        if (String(r.id) === String(roomId)) {
-                            return { ...r, status: 'STARTED' };
-                        }
-                        return r;
-                    });
+                    const updatedRooms = Array.isArray(dynamicRooms)
+                        ? dynamicRooms.map(r => String(r.id) === String(roomId) ? { ...r, status: 'STARTED' } : r)
+                        : dynamicRooms;
                     localStorage.setItem('dynamicRooms', JSON.stringify(updatedRooms));
                 }
-
-                const p = new URLSearchParams({
-                    roomId: roomId,
-                    lang: myLanguage, char: myCharacter,
-                    diff: settings.diff, count: String(count),
-                    mode: roomMode,
-                    maxPlayers: roomMode === '1/1' ? '1' : String(settings.maxPlayers || '8')
-                });
-                window.location.href = `battle.html?${p.toString()}`;
-            }, 3000);
+            } catch (e) {
+                console.error('이전 전투 상태 정리 실패:', e);
+            }
         };
 
         const handleLeaveToLobby = () => {
@@ -586,7 +609,7 @@
                                                 p && (
                                                     <div className="online-user-row" key={idx} onClick={() => { setProfilePlayer(p); setProfilePlayerIndex(idx); setShowProfileModal(true); }} style={{cursor:'pointer'}}>
                                                         <div className="online-user-avatar">{idx === 0 ? characters.find(c=>c.id===myCharacter)?.icon : p.character}</div>
-                                                        <div className="online-user-name">{p.name || 'Unknown'}</div>
+                                                        <div className="online-user-name"><span style={idx === 0 ? {fontWeight:'bold', color:'var(--px-warning)'} : {}}>{(p.name || 'Unknown').replace(' (나)', '')}</span>{p.name !== 'Unknown' && (() => { try { const d = JSON.parse(localStorage.getItem('rocky_titles')); const t = TITLE_DEFS.find(td => td.id === d?.equipped); return t ? <span style={{marginLeft:'4px', fontSize:'10px', color:'var(--px-warning)', display:'inline-flex', alignItems:'center', gap:'2px'}}>{t.icon} {t.name}</span> : null; } catch(e) { return null; } })()}</div>
                                                         <div className="online-indicator">●</div>
                                                     </div>
                                                 )
@@ -595,18 +618,20 @@
                                     </div>
                                 </div>
                                 <div className="panel-section" style={{alignItems:'center'}}>
-                                    {players[0].isHost ? (
-                                        <button className="btn-ready" style={{width:'100%', background:'var(--px-success)', color:'#000', textShadow:'none'}} onClick={handleStartGame}>
+                                    {players[0] && players[0].isHost ? (
+                                        <a
+                                            href={`battle.html?fresh=1&roomId=${encodeURIComponent(roomId || '')}&lang=${encodeURIComponent(myLanguage || 'java')}&mode=${encodeURIComponent(roomMode || '1/1')}&count=${encodeURIComponent(settings.count || '5')}&maxPlayers=${encodeURIComponent(settings.maxPlayers || parsedMaxPlayers)}`}
+                                            className="btn-ready"
+                                            onClick={handleStartGame}
+                                            style={{width:'100%', background:'var(--px-success)', color:'#000', textShadow:'none', textDecoration:'none', display:'inline-flex', alignItems:'center', justifyContent:'center'}}
+                                        >
                                             START
-                                        </button>
+                                        </a>
                                     ) : (
                                         <>
                                             <div style={{display:'flex', gap:'8px', width:'100%'}}>
                                                 <button className={`btn-ready ${myIsReady ? 'is-ready' : ''}`} style={{flex:1}} onClick={handleMyReadyToggle}>
                                                     {myIsReady ? 'CANCEL' : 'READY'}
-                                                </button>
-                                                <button className="btn-ready" style={{flex:1, background:'var(--px-success)', color:'#000', textShadow:'none'}} onClick={handleStartGame}>
-                                                    START
                                                 </button>
                                             </div>
                                             <label className="auto-ready-toggle">
