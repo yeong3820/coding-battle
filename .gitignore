@@ -48,4 +48,4 @@ electron/dist/
 
 ### Project specific ###
 .omo/
-react_migration/
+architecture_and_react_migration.md
