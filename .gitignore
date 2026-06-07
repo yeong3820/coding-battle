@@ -45,3 +45,7 @@ out/
 ### Electron ###
 node_modules/
 electron/dist/
+
+### Project specific ###
+.omo/
+react_migration/
