@@ -30,7 +30,7 @@
         body::after { content:""; position:fixed; inset:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 2px); pointer-events:none; z-index:9999; }
         .page-container { display:flex; flex-direction:column; height:100vh; padding:20px 24px 24px; gap:12px; position:relative; z-index:10; }
         .pixel-card { background: var(--px-surface); border:4px solid var(--px-border); box-shadow: var(--px-shadow-hard); display:flex; flex-direction:column; }
-        .pixel-card-header { background: var(--px-surface-light); border:4px solid var(--px-border); border-bottom:none; padding:6px 12px; font-size:20px; display:flex; align-items:center; justify-content:space-between; }
+        .pixel-card-header { background: var(--px-surface-light); border:4px solid var(--px-border); border-bottom:none; border-left:none; border-right:none; margin:0 -4px; padding:6px 12px; font-size:18px; display:flex; align-items:center; justify-content:space-between; }
         .pixel-btn { display:inline-flex; align-items:center; justify-content:center; font-family:var(--font-pixel); font-size:18px; color:#fff; border:4px solid var(--px-border); outline:none; cursor:pointer; padding:8px 16px; position:relative; user-select:none; box-shadow: var(--px-shadow-hard); transition: transform 0.06s, box-shadow 0.06s; text-decoration:none; }
         .pixel-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000; }
         .pixel-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
@@ -51,8 +51,8 @@
         .result-wrong { color: var(--px-danger); text-shadow: 2px 2px 0 #000; }
         .explain-box { background: rgba(146, 204, 65, 0.1); border: 3px solid var(--px-success); padding: 10px; margin-top: 10px; }
         .answer-box { background: #1a1e21; border: 3px solid var(--px-border); padding: 10px; margin-top: 10px; box-shadow: var(--px-inset-light); }
-        .user-list { padding:8px; display:flex; flex-direction:column; gap:6px; overflow-y:auto; flex-grow:1; }
-        .user-item { background: #252f3f; border:3px solid var(--px-border); padding:6px; display:flex; align-items:center; gap:6px; box-shadow: var(--px-shadow-hard); cursor:pointer; }
+        .user-list { padding:0 4px; display:flex; flex-direction:column; gap:4px; overflow-y:auto; flex-grow:1; }
+        .user-item { background: #252f3f; border:2px solid var(--px-border); border-left:none; border-right:none; margin:0 -4px; padding:5px 8px; display:flex; align-items:center; gap:6px; box-shadow: var(--px-shadow-hard); cursor:pointer; }
         .user-item.me { border-color: var(--px-primary); }
         .user-item.solved { border-color: var(--px-success); }
         .user-item.wrong { border-color: var(--px-danger); }
@@ -502,7 +502,6 @@
                         <button className="pixel-btn pixel-btn-secondary" onClick={handleNext} disabled={currentIndex >= exercises.length - 1} style={{ padding: '4px 14px', fontSize: '16px' }}>&gt;</button>
                     </div>
                     <div style={{ display: 'flex', gap: '8px' }}>
-                        <button className="pixel-btn pixel-btn-secondary" onClick={() => setShowSetup(true)} style={{ padding: '6px 14px' }}>설정</button>
                         <button className="pixel-btn pixel-btn-danger" onClick={handleExit} style={{ padding: '6px 18px' }}>EXIT</button>
                     </div>
                 </div>

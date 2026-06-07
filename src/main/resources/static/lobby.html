@@ -140,10 +140,16 @@
         .roulette-arrow { position:absolute; top:4px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent; border-top:24px solid var(--px-warning); z-index:5; filter:drop-shadow(2px 2px 0 #000); }
         .roulette-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:50px; height:50px; border-radius:50%; background:var(--px-surface-light); z-index:3; display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow:0 0 0 3px #000; }
         .title-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 6px; border:2px solid #555; font-size:12px; color:#aaa; }
-        .title-badge.equipped { border-color:var(--px-warning); background:rgba(247,213,29,0.12); color:var(--px-warning); }
+        .title-badge.rarity-common { border-color:#aaa; background:rgba(170,170,170,0.08); color:#aaa; }
+        .title-badge.rarity-uncommon { border-color:var(--px-success); background:rgba(146,204,65,0.1); color:var(--px-success); }
+        .title-badge.rarity-rare { border-color:var(--px-primary); background:rgba(32,156,238,0.1); color:var(--px-primary); }
+        .title-badge.rarity-legendary { border-color:var(--px-warning); background:rgba(247,213,29,0.12); color:var(--px-warning); }
         .title-item { display:flex; align-items:center; justify-content:space-between; padding:6px 10px; background:#1a1e21; border:2px solid var(--px-border); margin-bottom:4px; }
-        .title-item.owned { border-color:var(--px-success); }
-        .title-item.equipped { border-color:var(--px-warning); background:rgba(247,213,29,0.08); }
+        .title-item.rarity-common { border-color:#aaa; }
+        .title-item.rarity-uncommon { border-color:var(--px-success); }
+        .title-item.rarity-rare { border-color:var(--px-primary); }
+        .title-item.rarity-legendary { border-color:var(--px-warning); }
+        .title-item.equipped { background:rgba(247,213,29,0.08); }
         .title-item.locked { opacity:0.4; }
 
         ::-webkit-scrollbar { width: 14px; }
@@ -160,16 +166,16 @@
 <script src="js/problems.js"></script>
     <script type="text/babel">
     const TITLE_DEFS = [
-        { id:'rookie', name:'코딩 입문자', desc:'첫 승리 달성', icon:'🌱', check:(s)=>s.totalWins>=1 },
-        { id:'streak3', name:'코딩 박사', desc:'3연속 우승', icon:'🎓', check:(s)=>s.consecutiveWins>=3 },
-        { id:'streak5', name:'알고리즘 마스터', desc:'5연속 우승', icon:'👑', check:(s)=>s.consecutiveWins>=5 },
-        { id:'veteran', name:'베테랑 코더', desc:'누적 10승 달성', icon:'⚔️', check:(s)=>s.totalWins>=10 },
-        { id:'perfect', name:'퍼펙트 솔버', desc:'한 판 전문제 정답', icon:'💎', check:(s)=>s.perfectGame },
-        { id:'java_master', name:'자바 장인', desc:'JAVA 5승', icon:'☕', check:(s)=>(s.langWins?.JAVA||0)>=5 },
-        { id:'python_master', name:'파이썬 고수', desc:'PYTHON 5승', icon:'🐍', check:(s)=>(s.langWins?.PYTHON||0)>=5 },
-        { id:'cpp_master', name:'C++ 달인', desc:'CPP 5승', icon:'⚡', check:(s)=>(s.langWins?.CPP||0)>=5 },
-        { id:'speedster', name:'스피드스터', desc:'평균 30초 미만', icon:'🚀', check:(s)=>s.avgSpeed>0&&s.avgSpeed<30 },
-        { id:'all_rounder', name:'올라운더', desc:'모든 언어 1승', icon:'🌟', check:(s)=>(s.langWins?.JAVA||0)>0&&(s.langWins?.PYTHON||0)>0&&(s.langWins?.CPP||0)>0 },
+        { id:'rookie', name:'코딩 입문자', desc:'첫 승리 달성', icon:'🌱', rarity:'common', check:(s)=>s.totalWins>=1 },
+        { id:'streak3', name:'코딩 박사', desc:'3연속 우승', icon:'🎓', rarity:'uncommon', check:(s)=>s.consecutiveWins>=3 },
+        { id:'streak5', name:'알고리즘 마스터', desc:'5연속 우승', icon:'👑', rarity:'rare', check:(s)=>s.consecutiveWins>=5 },
+        { id:'veteran', name:'베테랑 코더', desc:'누적 10승 달성', icon:'⚔️', rarity:'rare', check:(s)=>s.totalWins>=10 },
+        { id:'perfect', name:'퍼펙트 솔버', desc:'한 판 전문제 정답', icon:'💎', rarity:'legendary', check:(s)=>s.perfectGame },
+        { id:'java_master', name:'자바 장인', desc:'JAVA 5승', icon:'☕', rarity:'uncommon', check:(s)=>(s.langWins?.JAVA||0)>=5 },
+        { id:'python_master', name:'파이썬 고수', desc:'PYTHON 5승', icon:'🐍', rarity:'uncommon', check:(s)=>(s.langWins?.PYTHON||0)>=5 },
+        { id:'cpp_master', name:'C++ 달인', desc:'CPP 5승', icon:'⚡', rarity:'uncommon', check:(s)=>(s.langWins?.CPP||0)>=5 },
+        { id:'speedster', name:'스피드스터', desc:'평균 30초 미만', icon:'🚀', rarity:'rare', check:(s)=>s.avgSpeed>0&&s.avgSpeed<30 },
+        { id:'all_rounder', name:'올라운더', desc:'모든 언어 1승', icon:'🌟', rarity:'legendary', check:(s)=>(s.langWins?.JAVA||0)>0&&(s.langWins?.PYTHON||0)>0&&(s.langWins?.CPP||0)>0 },
     ];
     const TITLES_KEY = 'rocky_titles';
     const loadTitles = () => { try { return JSON.parse(localStorage.getItem(TITLES_KEY))||{ owned:[], equipped:null, stats:{ totalWins:0, consecutiveWins:0, totalGames:0, perfectGame:false, avgSpeed:0, langWins:{} } }; } catch(e) { return { owned:[], equipped:null, stats:{ totalWins:0, consecutiveWins:0, totalGames:0, perfectGame:false, avgSpeed:0, langWins:{} } }; } };
@@ -620,16 +626,19 @@ const toggleHistorySelection = (historyId) => {
                             <div style={{alignSelf:'flex-start'}}><div className="pixel-text-success" style={{ fontSize:'16px', border:'2px solid var(--px-success)', display:'inline-block', padding:'3px 10px', width:'fit-content' }}>PROFILE</div></div>
                             <div style={{ width: '54px', height: '54px', background: 'linear-gradient(135deg, #1a1030, #0a0a20)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', border: '4px solid var(--px-border)', boxShadow: 'var(--px-shadow-hard)', color: 'var(--px-primary)', textShadow: '2px 2px 0 #000' }}>ME</div>
                             <h3 style={{ color: '#eee', margin: '2px 0', fontSize: '17px' }}>rocky_user</h3>
-                            {(() => { const et = getEquippedTitle(titleData); return et ? <span className="title-badge equipped">{et.icon} {et.name}</span> : null; })()}
+                            {(() => { const et = getEquippedTitle(titleData); return et ? <span className={`title-badge rarity-${et.rarity}`}>{et.icon} {et.name}</span> : null; })()}
                             <div style={{ color: '#999', fontSize: '14px' }}>Lv.42 | 플래티넘 II</div>
                             <div style={{display:'flex', gap:'4px', marginTop:'3px'}}><button className="profile-btn" style={{fontSize:'13px', padding:'4px 9px'}} onClick={openCodeHistory}>📋 매치 스토리</button><button className="profile-btn" style={{fontSize:'13px', padding:'4px 9px'}} onClick={() => setShowTitleModal(true)}>🏆 칭호</button></div>
                         </div>
-                        <div className="inventory-panel" style={{ marginTop:'6px', maxHeight:'220px', overflowY:'auto' }}>
-                            <div className="inventory-title">💰 아이템 &amp; 골드</div>
-                            <div className="gold-row">
-                                <span className="gold-label">보유 골드</span>
-                                <span className="gold-val">{gold.toLocaleString()} G</span>
+                        <div className="inventory-panel" style={{ marginTop:'6px', maxHeight:'220px', display:'flex', flexDirection:'column' }}>
+                            <div style={{flexShrink:0}}>
+                                <div className="inventory-title">💰 아이템 &amp; 골드</div>
+                                <div className="gold-row">
+                                    <span className="gold-label">보유 골드</span>
+                                    <span className="gold-val">{gold.toLocaleString()} G</span>
+                                </div>
                             </div>
+                            <div style={{overflowY:'auto', flex:1, minHeight:0}}>
                             <div className="item-row">
                                 <span className="item-name">🎨 페인트</span>
                                 <span className="item-count">{itemInventory.paint}개</span>
@@ -660,6 +669,7 @@ const toggleHistorySelection = (historyId) => {
                             </div>
                             <div className="item-hint">1회 300G / ⭐레어 낮은 확률</div>
                             <button className="pixel-btn" style={{width:'100%', fontSize:'13px', padding:'3px', marginTop:'2px', background:'#E67E22', color:'#000', textShadow:'none', borderColor:'#D35400'}} onClick={() => setShowRoulette2(true)}>🎰 룰렛 (300G)</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -711,7 +721,7 @@ const toggleHistorySelection = (historyId) => {
                                                     <span className="tier-icon-wrap">{tierIcons[u.rank] || '⭐'}</span>
                                                     {u.rank}
                                                 </td>
-                                                <td>{u.name === 'rocky_user' ? <strong style={{color:'var(--px-warning)'}}>{u.name}</strong> : u.name}{u.name === 'rocky_user' ? (() => { const et = getEquippedTitle(titleData); return et ? <span style={{marginLeft:'6px', fontSize:'11px', color:'var(--px-warning)'}}>{et.icon} {et.name}</span> : null; })() : (u.title && TITLE_DEFS.find(t => t.id === u.title) ? <span style={{marginLeft:'6px', fontSize:'11px', color:'var(--px-warning)'}}>{TITLE_DEFS.find(t => t.id === u.title).icon} {TITLE_DEFS.find(t => t.id === u.title).name}</span> : null)}</td>
+                                                <td>{u.name === 'rocky_user' ? <strong style={{color:'var(--px-warning)'}}>{u.name}</strong> : u.name}{u.name === 'rocky_user' ? (() => { const et = getEquippedTitle(titleData); return et ? <span style={{marginLeft:'6px', fontSize:'11px'}} className={`title-badge rarity-${et.rarity}`}>{et.icon} {et.name}</span> : null; })() : (u.title && (() => { const td = TITLE_DEFS.find(t => t.id === u.title); return td ? <span style={{marginLeft:'6px', fontSize:'11px'}} className={`title-badge rarity-${td.rarity}`}>{td.icon} {td.name}</span> : null; })())}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -726,13 +736,12 @@ const toggleHistorySelection = (historyId) => {
                 <div className="modal-overlay" onClick={() => setShowTitleModal(false)}>
                     <div className="modal-content" onClick={e => e.stopPropagation()} style={{maxWidth:'550px'}}>
                         <h3 className="text-center pixel-text-warning" style={{ marginBottom:'10px', fontSize:'22px' }}>🏆 칭호 관리</h3>
-                        {(() => { const et = getEquippedTitle(titleData); return et ? <div style={{textAlign:'center', marginBottom:'10px'}}><span style={{color:'#aaa'}}>장착 중: </span><span className="title-badge equipped">{et.icon} {et.name}</span></div> : <div style={{textAlign:'center', color:'#666', marginBottom:'10px'}}>장착된 칭호 없음</div>; })()}
+                        {(() => { const et = getEquippedTitle(titleData); return et ? <div style={{textAlign:'center', marginBottom:'10px'}}><span style={{color:'#aaa'}}>장착 중: </span><span className={`title-badge rarity-${et.rarity}`}>{et.icon} {et.name}</span></div> : <div style={{textAlign:'center', color:'#666', marginBottom:'10px'}}>장착된 칭호 없음</div>; })()}
                         <div style={{maxHeight:'380px', overflowY:'auto'}}>
                             {TITLE_DEFS.map(td => {
                                 const owned = titleData.owned.includes(td.id);
                                 const equipped = titleData.equipped === td.id;
-                                var cls = "title-item";
-                                if (owned) cls += " owned";
+                                var cls = `title-item rarity-${td.rarity}`;
                                 if (equipped) cls += " equipped";
                                 if (!owned) cls += " locked";
                                 return (
@@ -809,7 +818,7 @@ const toggleHistorySelection = (historyId) => {
                             <input type="password" className="modal-input-new" value={roomPwd} onChange={e => setRoomPwd(e.target.value)} />
                         </div>
                         <div className="d-flex justify-content-end gap-3">
-                            <button className="pixel-btn pixel-btn-primary" style={{ minWidth: '120px' }} onClick={handleConfirmCreate}>생성하기</button>
+                            <button className="pixel-btn pixel-btn-primary" style={{ minWidth: '120px' }} onClick={handleConfirmCreate}>생성</button>
                             <button className="pixel-btn pixel-btn-secondary" style={{ minWidth: '120px' }} onClick={() => { setShowModal(false); setDifficulty(''); setLanguage(''); setMaxPlayers(''); setProblemCount(''); }}>나가기</button>
                         </div>
                     </div>
@@ -978,12 +987,13 @@ const toggleHistorySelection = (historyId) => {
                                     )}
                                     <div style={{flex:0, minHeight:0}}></div>
                                     <div className="pixel-card-header" style={{ justifyContent: 'center', borderTop: '4px solid var(--px-border)', padding: '4px 12px', fontSize: '16px' }}>
-                                        <span style={{ color: 'var(--px-success)' }}>✅ CORRECT ANSWER</span>
+                                        <span style={{ color: 'var(--px-success)' }}>✅ 정답 / 해설</span>
                                     </div>
-                                    <div style={{ flex: 1, minHeight: 0, overflow: 'auto', background: '#1a1e21', border: '4px solid var(--px-success)', boxShadow: 'var(--px-inset-light)', padding: '10px' }}>
-                                        <pre style={{ margin: 0, whiteSpace: 'pre-wrap', wordBreak: 'break-all', fontFamily: 'var(--font-pixel)', fontSize: '16px', color: 'var(--px-text)' }}>
-                                            {getSolution(selectedHistoryProblem)}
-                                        </pre>
+                                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', flex: 1, minHeight: 0 }}>
+                                        <div style={{ overflow: 'auto', background: '#1a1e21', border: '4px solid var(--px-success)', boxShadow: 'var(--px-inset-light)', padding: '10px' }}>
+                                            <pre style={{ margin: 0, whiteSpace: 'pre-wrap', wordBreak: 'break-all', fontFamily: 'var(--font-pixel)', fontSize: '14px', color: 'var(--px-text)' }}>{getSolution(selectedHistoryProblem)}</pre>
+                                        </div>
+                                        <div style={{ overflow: 'auto', background: '#1a1e21', border: '4px solid var(--px-warning)', boxShadow: 'var(--px-inset-light)', padding: '10px', fontSize: '15px', color: '#ddd', lineHeight: 1.5 }}>{selectedHistoryProblem?.explanation || '해설이 없습니다.'}</div>
                                     </div>
                                 </div>
                             </div>

@@ -211,16 +211,16 @@
 
 <script type="text/babel">
 const TITLE_DEFS = [
-    { id:'rookie', name:'코딩 입문자', desc:'첫 승리 달성', icon:'🌱' },
-    { id:'streak3', name:'코딩 박사', desc:'3연속 우승', icon:'🎓' },
-    { id:'streak5', name:'알고리즘 마스터', desc:'5연속 우승', icon:'👑' },
-    { id:'veteran', name:'베테랑 코더', desc:'누적 10승 달성', icon:'⚔️' },
-    { id:'perfect', name:'퍼펙트 솔버', desc:'한 판 전문제 정답', icon:'💎' },
-    { id:'java_master', name:'자바 장인', desc:'JAVA 5승', icon:'☕' },
-    { id:'python_master', name:'파이썬 고수', desc:'PYTHON 5승', icon:'🐍' },
-    { id:'cpp_master', name:'C++ 달인', desc:'CPP 5승', icon:'⚡' },
-    { id:'speedster', name:'스피드스터', desc:'평균 30초 미만', icon:'🚀' },
-    { id:'all_rounder', name:'올라운더', desc:'모든 언어 1승', icon:'🌟' },
+    { id:'rookie', name:'코딩 입문자', desc:'첫 승리 달성', icon:'🌱', rarity:'common' },
+    { id:'streak3', name:'코딩 박사', desc:'3연속 우승', icon:'🎓', rarity:'uncommon' },
+    { id:'streak5', name:'알고리즘 마스터', desc:'5연속 우승', icon:'👑', rarity:'rare' },
+    { id:'veteran', name:'베테랑 코더', desc:'누적 10승 달성', icon:'⚔️', rarity:'rare' },
+    { id:'perfect', name:'퍼펙트 솔버', desc:'한 판 전문제 정답', icon:'💎', rarity:'legendary' },
+    { id:'java_master', name:'자바 장인', desc:'JAVA 5승', icon:'☕', rarity:'uncommon' },
+    { id:'python_master', name:'파이썬 고수', desc:'PYTHON 5승', icon:'🐍', rarity:'uncommon' },
+    { id:'cpp_master', name:'C++ 달인', desc:'CPP 5승', icon:'⚡', rarity:'uncommon' },
+    { id:'speedster', name:'스피드스터', desc:'평균 30초 미만', icon:'🚀', rarity:'rare' },
+    { id:'all_rounder', name:'올라운더', desc:'모든 언어 1승', icon:'🌟', rarity:'legendary' },
 ];
 const TITLES_KEY = 'rocky_titles';
 const loadTitles = () => { try { return JSON.parse(localStorage.getItem(TITLES_KEY))||{ owned:[], equipped:null, stats:{ totalWins:0, consecutiveWins:0, totalGames:0, perfectGame:false, avgSpeed:0, langWins:{} } }; } catch(e) { return { owned:[], equipped:null, stats:{ totalWins:0, consecutiveWins:0, totalGames:0, perfectGame:false, avgSpeed:0, langWins:{} } }; } };
@@ -609,7 +609,7 @@ const getEquippedTitle = (d) => { if (!d?.equipped) return null; return TITLE_DE
                                                 p && (
                                                     <div className="online-user-row" key={idx} onClick={() => { setProfilePlayer(p); setProfilePlayerIndex(idx); setShowProfileModal(true); }} style={{cursor:'pointer'}}>
                                                         <div className="online-user-avatar">{idx === 0 ? characters.find(c=>c.id===myCharacter)?.icon : p.character}</div>
-                                                        <div className="online-user-name"><span style={idx === 0 ? {fontWeight:'bold', color:'var(--px-warning)'} : {}}>{(p.name || 'Unknown').replace(' (나)', '')}</span>{p.name !== 'Unknown' && (() => { try { const d = JSON.parse(localStorage.getItem('rocky_titles')); const t = TITLE_DEFS.find(td => td.id === d?.equipped); return t ? <span style={{marginLeft:'4px', fontSize:'10px', color:'var(--px-warning)', display:'inline-flex', alignItems:'center', gap:'2px'}}>{t.icon} {t.name}</span> : null; } catch(e) { return null; } })()}</div>
+                                                        <div className="online-user-name"><span style={idx === 0 ? {fontWeight:'bold', color:'var(--px-warning)'} : {}}>{(p.name || 'Unknown').replace(' (나)', '')}</span>{p.name !== 'Unknown' && (() => { try { const d = JSON.parse(localStorage.getItem('rocky_titles')); const t = TITLE_DEFS.find(td => td.id === d?.equipped); if (!t) return null; const rc = t.rarity === 'legendary' ? 'var(--px-warning)' : t.rarity === 'rare' ? 'var(--px-primary)' : t.rarity === 'uncommon' ? 'var(--px-success)' : '#aaa'; const bg = t.rarity === 'legendary' ? 'rgba(247,213,29,0.1)' : t.rarity === 'rare' ? 'rgba(32,156,238,0.1)' : t.rarity === 'uncommon' ? 'rgba(146,204,65,0.1)' : 'rgba(170,170,170,0.08)'; return <span style={{marginLeft:'4px', fontSize:'10px', color:rc, display:'inline-flex', alignItems:'center', gap:'2px', border:'1px solid '+rc, padding:'1px 4px', background:bg}}>{t.icon} {t.name}</span>; } catch(e) { return null; } })()}</div>
                                                         <div className="online-indicator">●</div>
                                                     </div>
                                                 )

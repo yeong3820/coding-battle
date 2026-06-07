@@ -108,7 +108,10 @@
         .online-user-avatar { font-size:2.2rem; width:48px; text-align:center; }
         .online-user-name { font-size:20px; color:#fff; }
         .title-badge-sm { display:inline-flex; align-items:center; gap:4px; padding:1px 6px; border:2px solid #555; font-size:12px; color:#aaa; margin-left:6px; }
-        .title-badge-sm.equipped { border-color:var(--px-warning); background:rgba(247,213,29,0.12); color:var(--px-warning); }
+        .title-badge-sm.rarity-common { border-color:#aaa; background:rgba(170,170,170,0.08); color:#aaa; }
+        .title-badge-sm.rarity-uncommon { border-color:var(--px-success); background:rgba(146,204,65,0.1); color:var(--px-success); }
+        .title-badge-sm.rarity-rare { border-color:var(--px-primary); background:rgba(32,156,238,0.1); color:var(--px-primary); }
+        .title-badge-sm.rarity-legendary { border-color:var(--px-warning); background:rgba(247,213,29,0.12); color:var(--px-warning); }
         .online-indicator { font-size:20px; color:var(--px-success); margin-left:auto; }
 
         .bottom-grid { display:grid; grid-template-columns: 1fr 180px; gap:8px; flex-shrink:0; height: auto; }
@@ -161,7 +164,11 @@
         .result-popup-box { background: var(--px-surface); border:4px solid var(--px-warning); box-shadow: var(--px-shadow-hard); padding:24px; max-width:500px; width:90%; text-align:center; }
         .result-popup-msg { font-size:22px; color:var(--px-warning); margin-bottom:12px; text-shadow:2px 2px 0 #000; }
         .result-popup-sub { font-size:16px; color:#ccc; margin-bottom:16px; line-height:1.6; }
-        .result-popup-title { display:inline-block; background:rgba(247,213,29,0.15); border:2px solid var(--px-warning); padding:4px 10px; margin:3px; font-size:14px; color:var(--px-warning); }
+        .result-popup-title { display:inline-block; border:2px solid var(--px-warning); padding:4px 10px; margin:3px; font-size:14px; }
+        .result-popup-title.rarity-common { border-color:#aaa; background:rgba(170,170,170,0.1); color:#aaa; }
+        .result-popup-title.rarity-uncommon { border-color:var(--px-success); background:rgba(146,204,65,0.12); color:var(--px-success); }
+        .result-popup-title.rarity-rare { border-color:var(--px-primary); background:rgba(32,156,238,0.12); color:var(--px-primary); }
+        .result-popup-title.rarity-legendary { border-color:var(--px-warning); background:rgba(247,213,29,0.15); color:var(--px-warning); }
         .title-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border:2px solid; font-size:13px; }
         .title-badge.equipped { border-color:var(--px-warning); background:rgba(247,213,29,0.12); color:var(--px-warning); }
 
@@ -179,16 +186,16 @@
 <script src="js/problems.js"></script>
 <script type="text/babel">
     const TITLE_DEFS = [
-        { id:'rookie', name:'코딩 입문자', desc:'첫 승리 달성', icon:'🌱', check:(stats)=>stats.totalWins>=1 },
-        { id:'streak3', name:'코딩 박사', desc:'3연속 우승', icon:'🎓', check:(stats)=>stats.consecutiveWins>=3 },
-        { id:'streak5', name:'알고리즘 마스터', desc:'5연속 우승', icon:'👑', check:(stats)=>stats.consecutiveWins>=5 },
-        { id:'veteran', name:'베테랑 코더', desc:'누적 10승 달성', icon:'⚔️', check:(stats)=>stats.totalWins>=10 },
-        { id:'perfect', name:'퍼펙트 솔버', desc:'한 판에서 전문제 정답', icon:'💎', check:(stats)=>stats.perfectGame },
-        { id:'java_master', name:'자바 장인', desc:'JAVA로 5승', icon:'☕', check:(stats)=>(stats.langWins?.JAVA||0)>=5 },
-        { id:'python_master', name:'파이썬 고수', desc:'PYTHON으로 5승', icon:'🐍', check:(stats)=>(stats.langWins?.PYTHON||0)>=5 },
-        { id:'cpp_master', name:'C++ 달인', desc:'CPP로 5승', icon:'⚡', check:(stats)=>(stats.langWins?.CPP||0)>=5 },
-        { id:'speedster', name:'스피드스터', desc:'평균 풀이시간 30초 미만', icon:'🚀', check:(stats)=>stats.avgSpeed>0&&stats.avgSpeed<30 },
-        { id:'all_rounder', name:'올라운더', desc:'모든 언어로 1승 이상', icon:'🌟', check:(stats)=>(stats.langWins?.JAVA||0)>0&&(stats.langWins?.PYTHON||0)>0&&(stats.langWins?.CPP||0)>0 },
+        { id:'rookie', name:'코딩 입문자', desc:'첫 승리 달성', icon:'🌱', rarity:'common', check:(stats)=>stats.totalWins>=1 },
+        { id:'streak3', name:'코딩 박사', desc:'3연속 우승', icon:'🎓', rarity:'uncommon', check:(stats)=>stats.consecutiveWins>=3 },
+        { id:'streak5', name:'알고리즘 마스터', desc:'5연속 우승', icon:'👑', rarity:'rare', check:(stats)=>stats.consecutiveWins>=5 },
+        { id:'veteran', name:'베테랑 코더', desc:'누적 10승 달성', icon:'⚔️', rarity:'rare', check:(stats)=>stats.totalWins>=10 },
+        { id:'perfect', name:'퍼펙트 솔버', desc:'한 판에서 전문제 정답', icon:'💎', rarity:'legendary', check:(stats)=>stats.perfectGame },
+        { id:'java_master', name:'자바 장인', desc:'JAVA로 5승', icon:'☕', rarity:'uncommon', check:(stats)=>(stats.langWins?.JAVA||0)>=5 },
+        { id:'python_master', name:'파이썬 고수', desc:'PYTHON으로 5승', icon:'🐍', rarity:'uncommon', check:(stats)=>(stats.langWins?.PYTHON||0)>=5 },
+        { id:'cpp_master', name:'C++ 달인', desc:'CPP로 5승', icon:'⚡', rarity:'uncommon', check:(stats)=>(stats.langWins?.CPP||0)>=5 },
+        { id:'speedster', name:'스피드스터', desc:'평균 풀이시간 30초 미만', icon:'🚀', rarity:'rare', check:(stats)=>stats.avgSpeed>0&&stats.avgSpeed<30 },
+        { id:'all_rounder', name:'올라운더', desc:'모든 언어로 1승 이상', icon:'🌟', rarity:'legendary', check:(stats)=>(stats.langWins?.JAVA||0)>0&&(stats.langWins?.PYTHON||0)>0&&(stats.langWins?.CPP||0)>0 },
     ];
     const TITLES_KEY = 'rocky_titles';
     function loadTitles() { try { return JSON.parse(localStorage.getItem(TITLES_KEY))||{ owned:[], equipped:null, stats:{ totalWins:0, consecutiveWins:0, totalGames:0, perfectGame:false, avgSpeed:0, langWins:{} } }; } catch(e) { return { owned:[], equipped:null, stats:{ totalWins:0, consecutiveWins:0, totalGames:0, perfectGame:false, avgSpeed:0, langWins:{} } }; } }
@@ -660,7 +667,7 @@
                                 onlineUsers.map((u, idx) => (
                                     <div className="online-user-row" key={idx}>
                                         <div className="online-user-avatar">{u.avatar || '👤'}</div>
-                                        <div className="online-user-name"><span style={u.id === 'me' || (u.name && u.name.includes('rocky_user')) ? {fontWeight:'bold', color:'var(--px-warning)'} : {}}>{(u.name || 'Unknown').replace(' (나)', '')}</span>{(() => { const d = loadTitles(); const t = getEquippedTitle(d); return t ? <span className="title-badge-sm equipped">{t.icon} {t.name}</span> : null; })()}</div>
+                                        <div className="online-user-name"><span style={u.id === 'me' || (u.name && u.name.includes('rocky_user')) ? {fontWeight:'bold', color:'var(--px-warning)'} : {}}>{(u.name || 'Unknown').replace(' (나)', '')}</span>{(() => { const d = loadTitles(); const t = getEquippedTitle(d); return t ? <span className={`title-badge-sm rarity-${t.rarity}`}>{t.icon} {t.name}</span> : null; })()}</div>
                                         <div className="online-indicator">●</div>
                                     </div>
                                 ))
@@ -733,7 +740,7 @@
                             {resultPopup.newTitles.length > 0 && (
                                 <div style={{marginBottom:'14px'}}>
                                     <div style={{fontSize:'18px', color:'var(--px-success)', marginBottom:'6px'}}>🏆 새로운 칭호 {resultPopup.newTitles.length}개를 획득했습니다!</div>
-                                    {resultPopup.newTitles.map(t => <span key={t.id} className="result-popup-title">{t.icon} {t.name}</span>)}
+                                    {resultPopup.newTitles.map(t => <span key={t.id} className={`result-popup-title rarity-${t.rarity}`}>{t.icon} {t.name}</span>)}
                                 </div>
                             )}
                             <button className="pixel-btn pixel-btn-primary" onClick={() => setResultPopup(p => ({...p, show:false}))}>확인</button>
