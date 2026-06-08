@@ -35,13 +35,14 @@ project-root/                                   # 프로젝트 루트
 │  │  ├─ lobby/                                 # 로비 전용 컴포넌트
 │  │  │  ├─ RoomList/                           # 방 목록 그리드
 │  │  │  ├─ RoomCard/                           # 개별 방 카드
-│  │  │  ├─ RoomCreateModal/                    # 방 생성 팝업
+│  │  │  ├─ RoomCreateModal/                    # 방 생성 팝업 (난이도/언어/인원/문제수 선택)
 │  │  │  ├─ ModeFilterModal/                    # 모드 필터 팝업
 │  │  │  ├─ PracticeModal/                      # 연습 모드 진입 팝업
-│  │  │  ├─ CodeHistoryModal/                   # 코드 히스토리 팝업
-│  │  │  ├─ ProfilePanel/                       # 프로필 패널
-│  │  │  ├─ InventoryPanel/                     # 골드/아이템 인벤토리 패널
-│  │  │  ├─ ItemShopModal/                      # 아이템 구매 팝업
+│  │  │  ├─ MatchStoryModal/                    # 매치 스토리 (코드+정답+해설 2컬럼)
+│  │  │  ├─ ProfilePanel/                       # 프로필 패널 (닉네임, 칭호 배지)
+│  │  │  ├─ InventoryPanel/                     # 골드/아이템 인벤토리 (고정 헤더, 스크롤 분리)
+│  │  │  ├─ RouletteWheel/                      # 룰렛 휠 (세그먼트 회전, 아이템/꽝 보상)
+│  │  │  ├─ TitleModal/                         # 칭호 관리 모달 (10종/4레어도 장착/해제)
 │  │  │  ├─ RankingBoard/                       # 랭킹 보드
 │  │  │  └─ LobbyChatPanel/                     # 로비 채팅
 │  │  ├─ room/                                  # 대기방 전용 컴포넌트
@@ -50,44 +51,46 @@ project-root/                                   # 프로젝트 루트
 │  │  │  ├─ PlayerSlot/                         # 개별 플레이어 슬롯
 │  │  │  ├─ CharacterSelect/                    # 캐릭터 선택
 │  │  │  ├─ BattleSettingsPanel/                # 배틀 설정 패널
-│  │  │  ├─ OnlineUserList/                     # 접속자 목록
+│  │  │  ├─ OnlineUserList/                     # 접속자 목록 (칭호 표시, 내 닉네임 bold)
 │  │  │  ├─ RoomActionBar/                      # 방 액션바
 │  │  │  ├─ StartGameOverlay/                   # 시작 카운트다운 오버레이
 │  │  │  ├─ RoomProfileModal/                   # 프로필 팝업
 │  │  │  └─ RoomChatPanel/                      # 대기방 채팅
 │  │  ├─ battle/                                # 배틀 전용 컴포넌트
-│  │  │  ├─ ProblemViewer/                      # 문제 본문과 예시
+│  │  │  ├─ ProblemViewer/                      # 문제 본문과 예시 (객관식/빈칸/주관식)
 │  │  │  ├─ CodeEditorPanel/                    # 코드 에디터 영역
 │  │  │  ├─ TerminalPanel/                      # 출력창과 상태
 │  │  │  ├─ BuildResizeHandle/                  # 출력창 리사이즈 손잡이
-│  │  │  ├─ BattleSummaryPanel/                 # 우측 요약 패널
-│  │  │  ├─ UserList/                           # 스코어보드 유저 리스트 + 체크박스
+│  │  │  ├─ TimerDisplay/                       # 타이머 + TIME LEFT/라운드제한시간 그룹
+│  │  │  ├─ BattleSummaryPanel/                 # 우측 요약 패널 (내등수/점수/콤보/아이템)
+│  │  │  ├─ UserList/                           # 스코어보드 유저 리스트 (score+time 순 정렬)
 │  │  │  ├─ BattleActionBar/                    # 문제 이동/저장/제출/종료 액션바
 │  │  │  ├─ BattleChatPanel/                    # 배틀 채팅
-│  │  │  ├─ GameOverOverlay/                    # 게임 종료 오버레이
+│  │  │  ├─ GameOverOverlay/                    # 게임 종료 오버레이 (allBotsSolved 또는 timeUp)
 │  │  │  ├─ OpponentPanelsContainer/            # 상대 패널 그리드 (1열/2열/확대모드)
 │  │  │  ├─ OpponentMiniPanel/                  # 미니 상대 패널 (헤더+코드+효과 아이콘)
 │  │  │  ├─ OpponentExpandedPanel/              # 확대 상대 패널 (줄 단위 div+ITEM 버튼)
-│  │  │  ├─ ItemSelectModal/                    # 아이템 선택 모달 (라인/특수기호/빌드제한)
+│  │  │  ├─ ItemSelectModal/                    # 아이템 선택 모달 (라인/특수기호/빌드제한/페인트)
 │  │  │  ├─ ItemSubModal/                       # 아이템 서브 모달 (수류탄/연막탄/섬광탄, 심볼 그리드)
 │  │  │  ├─ ItemRevealTimer/                    # 코드 공개 카운트다운 타이머
-│  │  │  └─ PaintCanvasOverlay/                 # Canvas 2D 페인트 오버레이 (blob/streak/drip/droplet)
+│  │  │  └─ PaintCanvasOverlay/                 # Canvas 2D 페인트 오버레이
 │  │  ├─ result/                                # 결과 전용 컴포넌트
+│  │  │  ├─ ResultPopup/                        # 결과 팝업 (등수별 멘트, 칭호 획득, 연속우승 강조)
 │  │  │  ├─ ResultStatePanel/                   # WIN/LOSE 상태 패널
 │  │  │  ├─ ResultPlayerList/                   # 플레이어 목록
-│  │  │  ├─ ResultRankingPanel/                 # 개인전 랭킹 패널 (1/N 모드)
-│  │  │  ├─ ResultCodeModal/                    # 코드 확인 모달
-│  │  │  ├─ PlayerCodesPanel/                   # PLAYER CODES 패널 (결과 페이지 오른쪽)
+│  │  │  ├─ ResultRankingPanel/                 # 개인전 랭킹 패널 (등수별 금/초록/빨강 테두리)
+│  │  │  ├─ ResultCodeModal/                    # 코드 확인 모달 (코드+정답+해설)
+│  │  │  ├─ PlayerCodesPanel/                   # PLAYER CODES 패널
 │  │  │  ├─ ResultChatPanel/                    # 결과 채팅
 │  │  │  ├─ ResultActionBar/                    # 다시하기/나가기 액션바
 │  │  │  ├─ AiReviewerPanel/                    # AI 리뷰어 플로팅 패널
-│  │  │  └─ OnlineUserList/                     # 접속자 목록
+│  │  │  └─ OnlineUserList/                     # 접속자 목록 (칭호 표시, 내 닉네임 bold)
 │  │  └─ practice/                              # 연습 전용 컴포넌트
-│  │     ├─ PracticeBlankInput/                 # 빈칸 정답 입력
+│  │     ├─ PracticeSetupModal/                 # 설정 모달 (언어/난이도/유형/문제수)
+│  │     ├─ PracticeProblemViewer/              # 문제 뷰어 (객관식/빈칸/주관식, problems.js 통합)
 │  │     ├─ PracticeCheckButton/                # 정답 확인 + 결과 표시
-│  │     ├─ PracticeHintButton/                 # 힌트 보기
-│  │     ├─ PracticeExplainBox/                 # 정답 + 해설 렌더링
-│  │     ├─ PracticeProgressPanel/              # O/X 상태 사이드바 + 진행도
+│  │     ├─ PracticeExplainBox/                 # 해설 렌더링
+│  │     ├─ PracticeProgressPanel/              # PROBLEM SET 사이드바 (O/X 상태 + 진행도)
 │  │     └─ PracticeNavigator/                  # 문제 이동 네비게이터
 │  ├─ hooks/                                    # 커스텀 훅
 │  │  ├─ useLocalStorage.js                     # localStorage 읽기/쓰기/삭제 — 모든 페이지
@@ -148,13 +151,14 @@ project-root/                                   # 프로젝트 루트
 
 - `RoomList` (방 목록): 방 목록 그리드
 - `RoomCard` (방 카드): 각 방 카드
-- `RoomCreateModal` (방 생성 모달): 방 생성 팝업
+- `RoomCreateModal` (방 생성 모달): 방 생성 팝업 (난이도/언어/인원수/문제수 placeholder 검증, 랜덤 언어 옵션)
 - `ModeFilterModal` (모드 필터 모달): 모드 필터 팝업
 - `PracticeModal` (연습 모달): 연습 모드 진입 팝업
-- `CodeHistoryModal` (코드 히스토리 모달): 제출 코드 히스토리 팝업
-- `ProfilePanel` (프로필 패널): 내 정보와 코드 보기 팝업
-- `InventoryPanel` (인벤토리 패널): 💰 아이템 & 골드 — 보유 골드, 아이템별 개수, `🛒 아이템 구매` 버튼
-- `ItemShopModal` (아이템 구매 모달): 아이템별 가격(라인 50G/특수기호 30G/빌드제한 70G), 구매 버튼, 골드 차감+아이템 증가
+- `MatchStoryModal` (매치 스토리): 배틀 제출 코드 히스토리. 좌측 목록 + 우측 코드/정답/해설 2컬럼. 문제 선택 버튼, 삭제 기능
+- `ProfilePanel` (프로필 패널): 내 닉네임(rocky_user bold), 장착 칭호 배지(레어도 색상), 레벨/티어, 매치 스토리/칭호 버튼
+- `InventoryPanel` (인벤토리 패널): 💰 아이템 & 골드 — 보유 골드(row 고정), 아이템별 개수(스크롤), 🎰 룰렛 버튼
+- `RouletteWheel` (룰렛 휠): conic-gradient 세그먼트 회전, 8종 아이템 + 💀 꽝 슬롯, 300G 소모
+- `TitleModal` (칭호 관리): TITLE_DEFS 10종 목록, 레어도별 테두리 색상, 장착/해제 토글, 실시간 반영
 - `RankingBoard` (랭킹 보드): 랭킹 리스트
 - `LobbyChatPanel` (로비 채팅): 로비 채팅
 
@@ -236,10 +240,11 @@ project-root/                                   # 프로젝트 루트
 | `#createRoomModal` | `RoomCreateModal` | 방 생성 UI는 로비에서만 필요. |
 | `#modeFilterModal` | `ModeFilterModal` | 모드 필터("1/1", "1/N" 등)는 로비 방 목록 전용. |
 | `#practiceModal` | `PracticeModal` | 연습 진입 팝업, 로비에서만 표시. |
-| `#codeHistoryModal` | `CodeHistoryModal` | 내 코드 보기, 현재는 로비에서만 접근 가능. 추후 타 페이지에서도 쓰더라도 구조가 다를 가능성 높음. |
-| 내 정보 프로필 영역 | `ProfilePanel` | 로비 화면 우측 상단 위치. room/battle/result에는 없음. |
-| `.inventory-panel` 골드/아이템 인벤토리 | `InventoryPanel` | $ 아이템 & 골드 — 보유 골드, 아이템별 개수, 구매 버튼. 로비 전용. |
-| 아이템 구매 팝업 | `ItemShopModal` | 아이템별 가격 표시 + 구매 버튼. `rocky_gold`, `rocky_items` 동기화. |
+| `#codeHistoryModal` | `MatchStoryModal` | 매치 스토리 — 배틀 결과를 코드+정답+해설 2컬럼으로 표시. `codeHistory_rocky_user` localStorage 기반. |
+| 내 정보 프로필 영역 | `ProfilePanel` | 로비 화면 우측 상단 위치. 닉네임 bold, 칭호 배지(레어도 색상). room/battle/result에는 없음. |
+| `.inventory-panel` 골드/아이템 인벤토리 | `InventoryPanel` | 💰 아이템 & 골드 — 보유 골드 고정, 아이템 목록 스크롤, 🎰 룰렛 버튼. 로비 전용. |
+| 룰렛 휠 팝업 | `RouletteWheel` | conic-gradient 세그먼트 회전, 아이템/꽝 보상, 300G 소모. `rocky_gold`, `rocky_items` 동기화. |
+| 칭호 관리 팝업 | `TitleModal` | TITLE_DEFS 10종 목록, 레어도별 색상, 장착/해제 토글. `rocky_titles` localStorage 기반. |
 | 랭킹 보드 영역 | `RankingBoard` | 로비 전용. 방/배틀/결과에는 없음. |
 | 로비 채팅 영역 | `LobbyChatPanel` | room/battle/result의 채팅과 구조 다름. 각 페이지 전용 채팅 유지. |
 
@@ -297,14 +302,13 @@ project-root/                                   # 프로젝트 루트
 
 | HTML 영역 | 컴포넌트 | 배치 근거 |
 |-----------|---------|----------|
-| 문제 본문 + 설명 | `PracticeProblemViewer` | 빈칸 `[1]`을 styled blank-box로 시각화하여 표시. |
-| 정답 입력 필드 | `PracticeBlankInput` | 빈칸에 들어갈 정답을 타이핑하는 input. Enter로 정답 확인. |
+| 설정 모달 (언어/난이도/유형/문제수) | `PracticeSetupModal` | 연습 시작 전 설정. PRACTICE SETUP 오버레이. |
+| 문제 본문 + 설명 | `PracticeProblemViewer` | `problems.js` 통합 문제풀 기반. 객관식/빈칸(`_____` split)/주관식 모두 지원. |
 | 정답 확인 버튼 | `PracticeCheckButton` | 정답/오답 표시 + 정답 보여주기 + 해설 표시 전환. |
-| 힌트 보기 버튼 | `PracticeHintButton` | 정답 확인 전에 힌트를 노출하는 토글 버튼. |
 | 해설 + 정답 표시 | `PracticeExplainBox` | 정답 확인 후 정답 + 해설을 렌더링하는 패널. |
-| 사이드바 문제 목록 | `PracticeProgressPanel` | O/X 정답/오답 상태 + 진행도 바 + 문제 클릭 이동. |
-| 하단 문제 이동 네비 | `PracticeNavigator` | < > 버튼 + 현재/전체 문제 표시 + EXIT 버튼. |
-| 코드 히스토리 | (없음) | 연습 모드는 더 이상 코드 히스토리에 저장하지 않음. |
+| 사이드바 문제 목록 | `PracticeProgressPanel` | PROBLEM SET — O/X 정답/오답 상태 + 진행도 바 + 문제 클릭 이동. 카드 끝까지 확장(margin:0 -4px). |
+| 하단 문제 이동 네비 | `PracticeNavigator` | < > 버튼 + 현재/전체 문제 표시 + EXIT 버튼. 상단 `설정 변경` 버튼으로 설정 재진입. |
+| 코드 히스토리 | (없음) | 연습 모드는 코드 히스토리에 저장하지 않음. |
 
 ### 공통 검토 (`components/common`)
 
@@ -327,7 +331,8 @@ Store는 나중에 API 호출(DB 연동)로 대체될 것을 가정하고, 각�
 
 | Store | 위치 | 책임 | 주요 상태 | localStorage 키 |
 |-------|------|------|----------|-----------------|
-| `userStore` | `src/store/userStore.js` | 유저 지속 데이터 (모든 페이지 공통) | `gold`, `items`, `profile`(이름/레벨/티어), `codeHistory` (PRACTICE 모드 제외) | `rocky_gold`, `rocky_items`, `codeHistory_rocky_user` |
+| `userStore` | `src/store/userStore.js` | 유저 지속 데이터 (모든 페이지 공통) | `gold`, `items`, `profile`(이름/레벨/티어), `titles`(owned/equipped/stats), `codeHistory` (PRACTICE 모드 제외) | `rocky_gold`, `rocky_items`, `rocky_titles`, `codeHistory_rocky_user` |
+| `battleStore` | `src/store/battleStore.js` | 배틀 핵심 메커니즘 | `problems`, `answers`, `currentIndex`, `battleBots`, `botSolves`, `solveTimes`, `remaining`, `demoSpectating`, `sidebarCollapsed`, `expandedOpponentId`, 모달 플래그(showSaveModal, showAdvanceModal 등) | `battleSubmission`, `battleDemoState_{sessionId}`, `battleDraft_*`, `roomUsers` |
 | `battleStore` | `src/store/battleStore.js` | 배틀 핵심 메커니즘 | `problems`, `answers`, `currentIndex`, `battleBots`, `botSolves`, `remaining`, `demoSpectating`, `sidebarCollapsed`, `expandedOpponentId`, 모달 플래그(showSaveModal, showAdvanceModal 등) | `battleSubmission`, `battleDemoState_{sessionId}`, `battleDraft_*`, `roomUsers` |
 | `itemStore` | `src/store/itemStore.js` | 아이템 상호작용 (battleStore와 분리) | `opponentEffects`, `buildLimits`, `itemInventory`(인게임), `attackState` | `rocky_items`(인게임 증감 후 동기화) |
 | `roomStore` | `src/store/roomStore.js` | 방 생명주기 | `roomId`, `settings`(mode/maxPlayers/lang/time), `players`, `ready` 상태 | `dynamicRooms`, `roomUsers`, `battleSettings` |
@@ -344,8 +349,9 @@ Store는 나중에 API 호출(DB 연동)로 대체될 것을 가정하고, 각�
 | 파일 | 위치 | 분류 기준 | 포함 내용 | 필요성 |
 |------|------|----------|-----------|--------|
 | `routes.js` | `src/constants/routes.js` | 페이지 경로 | `LOBBY: "/lobby"`, `ROOM: "/room"`, `BATTLE: "/battle"`, `RESULT: "/result"`, `PRACTICE: "/practice"` | 즉시 유용 — 현재 `window.location.href`에 하드코딩된 경로 중앙화 |
-| `storageKeys.js` | `src/constants/storageKeys.js` | localStorage 키 | `ROCKY_GOLD`, `ROCKY_ITEMS`, `BATTLE_SUBMISSION`, `BATTLE_DEMO_STATE`, `ROOM_USERS`, `CODE_HISTORY` 등 15여개 | 즉시 유용 — 타이포 방지, DB 전환 시 일괄 변경 가능 |
-| `itemTypes.js` | `src/constants/itemTypes.js` | 아이템 도메인 | `LINE`, `SYMBOL`, `BUILD_LIMIT`, `LINE_SUBTYPES`(grenade/smoke/flash), `ITEM_PRICES`(50/30/70) | 즉시 유용 — 로비 구매 + 배틀 모달에서 동시 참조 |
+| `storageKeys.js` | `src/constants/storageKeys.js` | localStorage 키 | `ROCKY_GOLD`, `ROCKY_ITEMS`, `ROCKY_TITLES`, `BATTLE_SUBMISSION`, `BATTLE_DEMO_STATE`, `ROOM_USERS`, `CODE_HISTORY` 등 15여개 | 즉시 유용 — 타이포 방지, DB 전환 시 일괄 변경 가능 |
+| `itemTypes.js` | `src/constants/itemTypes.js` | 아이템 도메인 | `LINE`, `SYMBOL`, `BUILD_LIMIT`, `PAINT`, `LINE_SUBTYPES`(grenade/smoke/flash), `ITEM_PRICES` | 즉시 유용 — 로비 인벤토리 + 배틀 모달에서 동시 참조 |
+| `titleTypes.js` | `src/constants/titleTypes.js` | 칭호 도메인 | `TITLE_DEFS`(10종, 획득 조건 check 함수, 레어도), `RARITY_COLORS`(common/uncommon/rare/legendary) | 즉시 유용 — 로비/방/결과 전 페이지에서 칭호 표시 |
 | `gameStatus.js` | `src/constants/gameStatus.js` | 방/게임 상태값 | `WAITING`, `PLAYING`, `FINISHED` | 미래 대비 — 현재는 `'WAITING'`/`'STARTED'` 문자열만 사용, WebSocket 도입 후 필요 |
 | `socketEvents.js` | `src/constants/socketEvents.js` | WebSocket 이벤트명 | `JOIN_ROOM`, `START_GAME`, `CODE_SUBMIT`, `SCORE_UPDATE`, `PROBLEM_ADVANCE`, `GAME_OVER`, `ITEM_USE`, `CHAT_MESSAGE` | 미래 대비 — 소켓 도입 시 서버/클라이언트 간 이벤트명 일치 보장 |
 
