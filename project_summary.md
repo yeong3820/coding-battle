@@ -37,10 +37,10 @@ rocky-build-server/
 │   │           ├── room.html               # 대기방
 │   │           ├── battle.html             # 코딩 대결
 │   │           ├── result.html             # 대결 결과
-│   │           └── practice.html           # 연습 모드 (빈칸 채우기)
+│   │           ├── practice.html           # 연습 모드 (problems.js 통합 문제풀)
 │   │           └── js/
-│   │               ├── problems.js         # 문제 데이터베이스
-│   │               └── practice-exercises.js # 연습 문제 (예약어/함수/메소드)
+│   │               ├── problems.js         # 문제 데이터베이스 (E01~H50, 150+ 문제)
+│   │               └── problems-answers.md # 문제 정답 문서
 │   └── test/
 │       └── java/com/springboot/rocky/      # 단위/통합 테스트
 ├── project_summary.md                      # 본 문서
@@ -366,4 +366,58 @@ rocky-build-server/
 | `itemInventory` | `{line, symbol, buildLimit}` – 남은 사용 횟수 |
 | `attackState` | `{active, phase, targetBotId, itemType, revealTimer, selectedLine}` |
 | `expandedOpponentId` | 현재 확대된 봇 ID (null이면 축소 그리드) |
+
+---
+
+## 9. React 마이그레이션 가이드
+
+### 9.1 백엔드 유지, 프론트엔드만 분리
+Spring Boot 백엔드는 그대로 유지한다. 프론트엔드(HTML/CSS/JS)만 React 프로젝트로 분리한다.
+
+**유지할 백엔드:** `BuildController.java`(코드 실행), `FileService.java`(파일 저장, React 상태 persistence로 확장), `DockerService.java`(Docker 샌드박스), `AppConfig.java`/`WebConfig.java`(설정). 추가로 storage API 엔드포인트 필요 (`localStorage_flow.md` 섹션 3.1 참조).
+
+### 9.2 파일 분류
+
+**React 프로젝트로 이전할 파일:**
+
+| 파일 | 새 위치 | 비고 |
+|---|---|---|
+| `js/problems.js` | `src/data/problems.js` | 문제 DB. 150+ 문제, answer[JAVA/PYTHON/CPP] 구조 |
+| `project_summary.md` | `docs/` | 프로젝트 요약 |
+| `localStorage_flow.md` | `docs/` | 상태 관리 완전판 |
+| `architecture_and_react_migration.md` | `docs/` | React 전환 구조 |
+| `AGENTS.md` | 프로젝트 루트 | 코딩 가이드라인 |
+| `.omo/plans/` | `docs/omo-plans/` | 설계 이력 |
+| `.omo/drafts/` | `docs/omo-drafts/` | 작업 초안 |
+| `.omo/notepads/` | `docs/omo-notepads/` | 작업 메모 |
+
+**이전하지 않을 파일:**
+
+| 파일 | 이유 |
+|---|---|
+| `*.html` (모든 페이지) | React 컴포넌트로 재작성 |
+| `src/main/java/**` | Spring Boot 백엔드, 독립 유지 |
+| `build.gradle`, `gradle/` | Java 빌드 도구 |
+| `electron/` | 별도 Electron 프로젝트 |
+| `bin/`, `build/` | 빌드 출력물 |
+| `.omo/run-continuation/` | 세션 데이터 (프로젝트 특정) |
+| `.omo/boulder.json` | Boulder 트래킹 (프로젝트 특정) |
+
+### 9.3 핵심 이전 체크리스트
+1. **문제 데이터**: `problems.js` → `src/data/problems.js`
+2. **CSS 변수**: `:root` CSS 변수 → `src/styles/variables.css`
+3. **픽셀 폰트**: NeoDunggeunmo, Galmuri9, Press Start 2P → `src/styles/fonts.css`
+4. **공통 컴포넌트**: Button, Card, Modal → `src/components/common/`
+5. **칭호 시스템**: `TITLE_DEFS` → `src/constants/titleTypes.js`
+6. **아이템 시스템**: 아이템 타입/가격 → `src/constants/itemTypes.js`
+7. **저장소 키**: 모든 localStorage 키 → `src/constants/storageKeys.js`
+8. **스토어**: 5개 store (user, battle, item, room, lobby) → `src/store/`
+9. **API 서비스**: `storageService.js` + build API → `src/services/`
+10. **페이지**: 5개 페이지 → `src/pages/lobby|room|battle|result|practice/`
+
+### 9.4 localStorage → 파일시스템 → DB 전환 로드맵
+```
+localStorage (현재) → fetch /api/v1/storage/* (React 초기) → DB (React 후기)
+```
+상세 API 명세와 파일 시스템 구조는 `localStorage_flow.md` 섹션 3 참조.
 

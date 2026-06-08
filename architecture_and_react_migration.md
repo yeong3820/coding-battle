@@ -453,3 +453,48 @@ WebSocket 도입은 아직 시작하지 않았으므로 기본 구조만 잡는�
 - `socket` (소켓) = WebSocket 연결/이벤트 관리 (미래 도입, 기본 구조만 준비)
 - `store` (스토어) = 전역 상태 저장소 — userStore(유저 지속 데이터), battleStore(배틀 메커니즘), itemStore(아이템 상호작용), roomStore(방 생명주기), lobbyStore(로비 탐색). 추후 DB 연동 시 API 호출로 대체
 - `electron` (일렉트론) = 데스크톱 래퍼 + CSS 고정
+
+---
+
+## React 프로젝트 이전 파일 목록
+
+### 옮길 파일
+
+| 현재 파일 | React 위치 | 설명 |
+|---|---|---|
+| `static/js/problems.js` | `src/data/problems.js` | 문제 DB (150+ 문제, E01~H50) |
+| `project_summary.md` | `docs/project-summary.md` | 프로젝트 요약 |
+| `localStorage_flow.md` | `docs/localStorage-flow.md` | 상태 관리 완전판 (API 명세 포함) |
+| `architecture_and_react_migration.md` | `docs/architecture-and-react-migration.md` | 본 문서 |
+| `AGENTS.md` | `AGENTS.md` | 코딩 가이드라인 |
+| `.omo/plans/*.md` | `docs/plans/` | 설계 결정 이력 |
+| `.omo/drafts/*.md` | `docs/drafts/` | 작업 초안 |
+| `.omo/notepads/*/` | `docs/notepads/` | 작업 메모 (decisions, issues, learnings) |
+
+### 옮기지 않을 파일
+
+| 파일 | 이유 |
+|---|---|
+| `*.html` (모든 정적 페이지) | React 컴포넌트로 재작성. 구조/로직만 참고 |
+| `src/main/java/**` | Spring Boot 백엔드. 독립 실행. API 호출만 |
+| `build.gradle`, `settings.gradle`, `gradlew`, `gradle/` | Java 빌드. React는 별도 빌드 도구 사용 |
+| `bin/`, `build/` | 빌드 출력물 |
+| `electron/` | 별도 Electron 프로젝트로 분리 |
+| `.omo/run-continuation/*.json` | 세션 연속성 데이터 (새 프로젝트에서 무의미) |
+| `.omo/boulder.json` | Boulder 작업 추적 (프로젝트 특정) |
+
+### OpenCode 세션
+
+`.omo/` 디렉토리 중 **설계 문서**(plans, drafts, notepads)는 React 프로젝트의 `docs/` 폴더로 이전하여 설계 결정 이력을 보존한다. **세션 데이터**(run-continuation)와 **자동화 트래킹**(boulder.json)은 프로젝트 특정 데이터이므로 이전하지 않는다.
+
+### HTML → React 핵심 로직 매핑
+
+각 HTML 파일의 `script type="text/babel"` 내 React 컴포넌트에서 추출할 핵심 로직:
+
+| HTML | 핵심 함수/상수 | React 위치 |
+|---|---|---|
+| `lobby.html` | `TITLE_DEFS`, `loadTitles`, `saveTitles`, `createRoom`, `spinRoulette`, `handleConfirmCreate`, 유저목록 정렬 | `pages/lobby/` + `services/titleService.js` |
+| `room.html` | 플레이어 슬롯 관리, `handleStartGame`, `battleSettings` | `pages/room/` + `services/roomService.js` |
+| `battle.html` | `persistBattleSession`, `persistBattleSubmission`, `handleSubmit`, 봇 시뮬레이션, 아이템 시스템, 게임 종료 로직, 순위 계산 | `pages/battle/` + `services/battleService.js` + `store/battleStore.js` |
+| `result.html` | `allPlayers` 정렬, `checkNewTitles`, 코드 히스토리 저장, `removeMyPresence` | `pages/result/` + `services/titleService.js` |
+| `practice.html` | `createExercisePool`, `startPractice`, 문제 풀이 로직 (객관식/빈칸/주관식) | `pages/practice/` + `services/practiceService.js` |
